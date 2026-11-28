@@ -1,3 +1,7 @@
+## 2026-11-28
+
+- Distinguish two similarly named Zed language servers in the Bend 2 editor guide and link their directory profiles.
+
 ## 2026-11-27
 
 - Show how bounded line reads distinguish blank lines, partial lines and end-of-file in native Bend 2.

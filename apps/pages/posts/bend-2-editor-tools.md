@@ -2,7 +2,7 @@
 title: "Bend 2 Editors: VS Code and LSP"
 description: "Choose Bend 2 editor tools by compiler setup: compare VS Code extensions, the standalone language server, version limits, and checks before you build."
 published_at: 2026-10-11
-updated_at: 2026-11-08
+updated_at: 2026-11-28
 keywords: [Bend 2 editor, Bend VS Code, Bend language server]
 topics: [Bend 2, Editor tools]
 author: Built with Bend
@@ -15,7 +15,7 @@ That distinction matters more than a screenshot of colored syntax. An editor can
 *Sources reviewed October 25, 2026: Nuxyel 1.0.1, kbrianps 0.1.3, published bend2-lsp 0.1.1 and the separate bend2-lsp source update described below. This is a source-and-documentation comparison, not a hands-on compatibility test or a ranking of every Bend extension.*
 
 <nav aria-label="On this page">
-<p><strong>In this guide:</strong> <a href="#choose">Choose a path</a> · <a href="#nuxyel">Nuxyel</a> · <a href="#kbrianps">Kbrianps</a> · <a href="#standalone">Standalone LSP</a> · <a href="#release-check">Check the server release</a> · <a href="#helix">Helix highlighting</a> · <a href="#other-paths">Neovim or browser</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#questions">Questions</a> · <a href="#method">Method</a></p>
+<p><strong>In this guide:</strong> <a href="#choose">Choose a path</a> · <a href="#nuxyel">Nuxyel</a> · <a href="#kbrianps">Kbrianps</a> · <a href="#standalone">Standalone LSP</a> · <a href="#release-check">Check the server release</a> · <a href="#helix">Helix highlighting</a> · <a href="#zed">Zed servers</a> · <a href="#other-paths">Neovim or browser</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#questions">Questions</a> · <a href="#method">Method</a></p>
 </nav>
 
 <span id="choose"></span>
@@ -127,6 +127,17 @@ The [reviewed configuration](https://github.com/davidawad/helix-bend/blob/093e20
 There is a revision difference to check before rebuilding: the installer pins grammar **`8ad225d`**, while its supplied `languages.toml` pins **`e25608d`**. A later grammar fetch can switch revisions. In our isolated check, fetching and building only the configured `bend2` grammar selected `e25608d`; the parser and highlight-query health checks still passed. That is a bounded second check, not evidence that both revisions behave identically or that all grammar tests pass.
 
 Start with the [versioned installation instructions](https://github.com/davidawad/helix-bend/blob/093e204a8a9b87cd16d3f0801252eb3e97321901/README.md#install), then merge the language entry and run `hx --health bend`. The [Helix language configuration reference](https://docs.helix-editor.com/languages.html) documents `use-grammars`; our second check used the top-level `use-grammars = { only = ["bend2"] }` selector to limit fetch/build to this grammar. Inspect your own health output. If highlighting works but diagnostics do not appear, first check whether a language server is configured; a loaded parser cannot supply compiler errors by itself.
+
+<span id="zed"></span>
+
+## Zed: which bend2-lsp are you running?
+
+Two Zed extensions look for a command named `bend2-lsp`, but they expect different programs. If highlighting works and diagnostics do not, identify the extension author before installing a server or changing your Bend code.
+
+- [ButterHost69’s Bend 2 for Zed](/projects/bend-2-for-zed-butterhost69/) expects Don2e4’s Node-based server. Its [setup instructions](https://github.com/ButterHost69/zed-bend2/blob/384e2b48dc7a3d5780ab7f177832cb9a5b6d5124/README.md) specify Node.js 26.9 or newer. The server bundles the compiler it uses for analysis; the Bend executable you use to run a program is separate.
+- [Stephen Reynolds’s Bend 2 for Zed](/projects/bend-2-for-zed-stephenreynolds/) expects Ilya Gulya’s Rust server, which uses an installed Bend compiler for diagnostics. The [extension source](https://github.com/stephenreynolds/zed-bend2-lsp/blob/4474573262735ab2ac46ee3899f20499e0a04178/src/lib.rs) checks the configured binary path, then searches the project environment’s `PATH`, then tries a pinned release download on supported platforms.
+
+If you switch extensions, check where your configured server path points. A matching executable name does not mean you have the intended server. We compared the two source revisions on November 28; we did not run either extension inside Zed.
 
 <span id="other-paths"></span>
 
