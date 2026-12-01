@@ -81,3 +81,7 @@ their worker finishes.
   or marketing decisions.
 - Validate one unique UTM through a fresh visit and signup before launching paid
   acquisition.
+
+### Guide-to-source intent
+
+`built_with_bend_article_source_clicked` counts clicks within published article bodies on plain GitHub repository roots or individual `.bend` files. It carries the public article identity and destination class (`repository` or `bend_file`), not the external URL, filename or link text. Documentation, releases, links with fragments or queries, and directory listing clicks are excluded. This measures a click, not a successful build or install.
