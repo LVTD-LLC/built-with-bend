@@ -177,3 +177,20 @@ test("HTMX navigation and history restore the matching public identity without s
   assert.equal(leave.properties.public_content_path, undefined);
   assert.equal(document.body.dataset.posthogPublicContentPath, undefined);
 });
+
+test("article source clicks exclude citations and never transmit target details", async () => {
+  const state = browser("");
+  sdkLoaded(window.posthog);
+  window.SaasAnalytics.pageviewContext = { enabled: true, route: "/blog/:slug", publicContentPath: "/blog/guide", publicContentType: "article" };
+  const { initPosthogOutbound } = await import("../frontend/src/js/modules/posthog-public-content.js");
+  initPosthogOutbound();
+  for (const href of ["https://github.com/org/sample", "https://github.com/org/sample/blob/main/secret.bend", "https://github.com/org/sample#install", "https://github.com/org/sample?token=x", "https://github.com/org/sample/blob/main/README.md", "https://example.org/org/sample"]) {
+    state.listeners.click({ target: { closest: selector => selector === "[data-article-body] a[href]" ? new URL(href) : null } });
+  }
+  assert.deepEqual(state.captures.map(e => e.properties.destination_kind), ["repository", "bend_file"]);
+  for (const captured of state.captures) {
+    assert.equal(captured.event, "built_with_bend_article_source_clicked");
+    assert.equal(sanitizePosthogEvent(captured).properties.public_content_path, "/blog/guide");
+  }
+  assert.doesNotMatch(JSON.stringify(state.captures), /github|secret|sample/);
+});

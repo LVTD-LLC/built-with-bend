@@ -18,9 +18,23 @@ export function publicContentProperties(context = window.SaasAnalytics?.pageview
 
 export function initPosthogOutbound() {
   document.addEventListener("click", (event) => {
+    const content = publicContentProperties();
+    if (content.public_content_type === "article") {
+      const link = event.target.closest?.("[data-article-body] a[href]");
+      if (!link || link.origin !== "https://github.com" || link.search || link.hash) return;
+      const repository = /^\/[\w.-]+\/[\w.-]+\/?$/.test(link.pathname);
+      const bendSource = /^\/[\w.-]+\/[\w.-]+\/blob\/.+\.bend$/.test(link.pathname);
+      if (!repository && !bendSource) return;
+      window.posthog?.capture?.("built_with_bend_article_source_clicked", {
+        ...content,
+        destination_kind: repository ? "repository" : "bend_file",
+        environment: window.SaasAnalytics?.environment || "unknown",
+        event_version: 1,
+      });
+      return;
+    }
     const element = event.target.closest?.("a[data-posthog-outbound]");
     const kind = element?.dataset.posthogOutbound;
-    const content = publicContentProperties();
     if (content.public_content_type !== "project" || !content.public_content_path || !["website", "repository", "source"].includes(kind)) return;
     window.posthog?.capture?.("built_with_bend_project_outbound_clicked", {
       ...content,

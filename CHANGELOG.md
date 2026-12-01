@@ -1,3 +1,7 @@
+## 2026-12-01
+
+- Distinguish direct article clicks on GitHub repositories and Bend source files from project-listing clicks, without recording destination URLs.
+
 ## 2026-11-28
 
 - Distinguish two similarly named Zed language servers in the Bend 2 editor guide and link their directory profiles.

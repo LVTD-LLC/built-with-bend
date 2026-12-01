@@ -86,7 +86,7 @@ export function sanitizePosthogEvent(event) {
     ...event,
     properties: {
       ...sanitizeProperties(event.properties, locationProperties),
-      ...(["$pageview", "$pageleave", "built_with_bend_project_outbound_clicked"].includes(event.event)
+      ...(["$pageview", "$pageleave", "built_with_bend_project_outbound_clicked", "built_with_bend_article_source_clicked"].includes(event.event)
         ? publicContentProperties() : {}),
     },
     ...(event.$set && { $set: sanitizeProperties(event.$set, locationProperties) }),
