@@ -373,3 +373,7 @@ with release sections grouped by ISO 8601 date headings (`## YYYY-MM-DD`).
 ## 2026-11-25
 
 - Published a tested explanation of Bendoom’s random table and linked it from the language and proof guides.
+
+## 2026-12-02
+
+- Published a Bend 2 map lookup guide with tested presence and fallback controls, linked from the package-import guide.
