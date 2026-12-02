@@ -14,3 +14,5 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 - 2026-11-04: `/blog/bend-2-http-server` owns local HTTP-server first-use and response-contract intent. Inbound: introductory guide, package guide and automatic blog index. Anchor variants: tested Bend 2 HTTP-server walkthrough; Bend 2 HTTP-server first-use guide; compare local Bend HTTP responses; Bendo wildcard hello; check a Bend response contract.
 
 - 2026-11-18: `/blog/bend-2-file-io` owns Base file-effect first use: exclusive create, handle cleanup, bounded read-back and failure controls. Inbound: introductory guide, package guide and automatic blog index. Leads to MyLSM, JendHub, Bend Packages and the library category without claiming those projects were runtime-tested.
+
+- 2026-12-02: `/blog/bend-2-map-lookup` owns Base map presence versus fallback intent. Inbound: package-import guide and automatic blog index. Next destinations: MyLSM, JendHub, library category.
