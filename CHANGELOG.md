@@ -1,3 +1,7 @@
+## 2026-12-03
+
+- Link the introduction’s opening Bendoom example to its project page and source.
+
 ## 2026-12-01
 
 - Distinguish direct article clicks on GitHub repositories and Bend source files from project-listing clicks, without recording destination URLs.
