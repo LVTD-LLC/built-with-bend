@@ -16,3 +16,5 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 - 2026-11-18: `/blog/bend-2-file-io` owns Base file-effect first use: exclusive create, handle cleanup, bounded read-back and failure controls. Inbound: introductory guide, package guide and automatic blog index. Leads to MyLSM, JendHub, Bend Packages and the library category without claiming those projects were runtime-tested.
 
 - 2026-12-02: `/blog/bend-2-map-lookup` owns Base map presence versus fallback intent. Inbound: package-import guide and automatic blog index. Next destinations: MyLSM, JendHub, library category.
+
+- 2026-12-07: `/blog/bend-2-formal-verification` owns Bend 2 formal-verification-in-practice intent (what real projects prove, trust and how to rerun them). `/blog/bend-2-proof-workflow` keeps first-law how-to intent. Inbound: introductory guide, proof guide and automatic blog index. Leads to 19 verification listings and the project directory.

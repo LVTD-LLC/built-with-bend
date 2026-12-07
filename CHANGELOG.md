@@ -381,3 +381,7 @@ with release sections grouped by ISO 8601 date headings (`## YYYY-MM-DD`).
 ## 2026-12-02
 
 - Published a Bend 2 map lookup guide with tested presence and fallback controls, linked from the package-import guide.
+
+## 2026-12-07
+
+- Published a dated rerun of 17 proof files from Bend 2 formal-verification projects, linked from the language and proof guides.
