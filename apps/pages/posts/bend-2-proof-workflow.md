@@ -2,7 +2,7 @@
 title: "Bend 2 Proofs: Check a Law and Test the Boundary"
 description: "Try a tested Bend 2 proof workflow with separate laws, failure controls, and an honest comparison of --check-only and --verdict."
 published_at: 2026-11-03
-updated_at: 2026-11-21
+updated_at: 2026-12-07
 author: Built with Bend
 keywords: [Bend 2 proofs, Bend 2 laws, Bend check-only, Bend verdict]
 topics: [Bend 2, Proofs, Developer tools]
@@ -238,7 +238,7 @@ Now move from the arithmetic exercise to an application. These source-reading ex
 
 **[MyLSM](/projects/mylsm/): separate fixtures from quantified laws.** Its [key laws](https://github.com/FabianVegaA/mylsm/blob/eefd74145aedbd331acca297ca781888a3f6d56c/laws/Keys.bend) place concrete comparison fixtures beside a general `key_cmp_refl` claim. Ask whether a statement covers a particular value or arbitrary inputs, then inspect its [matching witnesses](https://github.com/FabianVegaA/mylsm/blob/eefd74145aedbd331acca297ca781888a3f6d56c/proofs/KeysProof.bend). The project's [formal-verification notes](https://github.com/FabianVegaA/mylsm/blob/eefd74145aedbd331acca297ca781888a3f6d56c/docs/standards/formal-verification.md) distinguish those evidence categories and exclude the filesystem and C/JavaScript effects from its laws' guarantees.
 
-Follow the original repositories' current toolchain requirements rather than assuming this exercise's compiler is right for every project.
+Follow the original repositories' current toolchain requirements rather than assuming this exercise's compiler is right for every project. For a dated rerun of 17 proof files from 13 directory projects, including a failure caused by a newer compiler, see [Bend 2 formal verification in real projects](/blog/bend-2-formal-verification).
 
 Use this reusable review card:
 
