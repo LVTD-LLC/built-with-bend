@@ -17,4 +17,4 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 
 - 2026-12-02: `/blog/bend-2-map-lookup` owns Base map presence versus fallback intent. Inbound: package-import guide and automatic blog index. Next destinations: MyLSM, JendHub, library category.
 
-- 2026-12-07: `/blog/bend-2-formal-verification` owns Bend 2 formal-verification-in-practice intent (what real projects prove, trust and how to rerun them). `/blog/bend-2-proof-workflow` keeps first-law how-to intent. Inbound: introductory guide, proof guide and automatic blog index. Leads to 19 verification listings and the project directory.
+- 2026-12-07: `/blog/bend-2-formal-verification` owns Bend 2 formal-verification-in-practice intent (what real projects prove, trust and how to rerun them). `/blog/bend-2-proof-workflow` keeps first-law how-to intent. Inbound: introductory guide, proof guide, automatic blog index and (from 2026-12-08) a contextual section on each of the 19 verification listings it maps. Leads to those 19 listings and the project directory.

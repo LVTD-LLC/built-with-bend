@@ -385,3 +385,7 @@ with release sections grouped by ISO 8601 date headings (`## YYYY-MM-DD`).
 ## 2026-12-07
 
 - Published a dated rerun of 17 proof files from Bend 2 formal-verification projects, linked from the language and proof guides.
+
+## 2026-12-08
+
+- Link the 19 formal-verification project listings to the guide that reruns and explains their proofs.
