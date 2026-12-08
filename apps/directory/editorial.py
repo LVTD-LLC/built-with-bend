@@ -7,6 +7,32 @@ from datetime import UTC, datetime
 EDITOR_GUIDE_PROJECTS = frozenset({"bend2-lsp", "bend-2-for-vs-code-nuxyel"})
 EDITOR_GUIDE_ADDED_AT = datetime(2026, 10, 13, tzinfo=UTC)
 
+# Listings mapped in /blog/bend-2-formal-verification (December 7, 2026 rerun).
+VERIFICATION_GUIDE_PROJECTS = frozenset(
+    {
+        "bean",
+        "belajar-fv",
+        "bend2lean",
+        "bend2legalinspector",
+        "bendverify",
+        "flashprove-verifier-in-bend-2",
+        "lawful-arrays",
+        "lawful-bytes",
+        "lawful-fields",
+        "lawful-halves",
+        "lawful-words",
+        "learn-formal-verification-tla-and-bend-2",
+        "metaproof",
+        "proofguard",
+        "proofpack-state",
+        "proven-mobile-core",
+        "quarter-prime-certificate",
+        "stock-reservation-verification-in-bend-2",
+        "verified-application-harness",
+    }
+)
+VERIFICATION_GUIDE_ADDED_AT = datetime(2026, 12, 8, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -43,6 +69,10 @@ BENDO_FIRST_USE_ADDED_AT = datetime(2026, 11, 17, tzinfo=UTC)
 
 EZMCP_FIRST_USE_REPOSITORY = "https://github.com/Emerging-Patterns/ezmcp"
 EZMCP_FIRST_USE_ADDED_AT = datetime(2026, 11, 5, tzinfo=UTC)
+
+
+def has_verification_guide(project):
+    return project.slug in VERIFICATION_GUIDE_PROJECTS
 
 
 def has_ezmcp_first_use(project):

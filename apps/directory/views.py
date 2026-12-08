@@ -21,6 +21,7 @@ from .editorial import (
     has_mylsm_correction,
     has_neovim_first_use,
     has_package_guide,
+    has_verification_guide,
     pocket_workshop_metadata,
 )
 from .forms import SubmissionForm
@@ -154,6 +155,7 @@ def detail(request, slug):
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),
             "show_editor_guide": project.slug in EDITOR_GUIDE_PROJECTS,
             "show_package_guide": has_package_guide(project),
+            "show_verification_guide": has_verification_guide(project),
             "show_browser_exercise": has_browser_exercise(project),
             "show_neovim_first_use": has_neovim_first_use(project),
             "show_ezmcp_first_use": has_ezmcp_first_use(project),

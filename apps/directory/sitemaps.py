@@ -21,6 +21,7 @@ from .editorial import (
     MYLSM_SOURCE_PATH_ADDED_AT,
     NEOVIM_FIRST_USE_ADDED_AT,
     PACKAGE_GUIDE_ADDED_AT,
+    VERIFICATION_GUIDE_ADDED_AT,
     has_bendo_first_use,
     has_browser_exercise,
     has_ezmcp_first_use,
@@ -30,6 +31,7 @@ from .editorial import (
     has_mylsm_correction,
     has_neovim_first_use,
     has_package_guide,
+    has_verification_guide,
 )
 from .models import Project
 
@@ -55,6 +57,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_bendo_first_use, BENDO_FIRST_USE_ADDED_AT),
             (has_knot_first_use, KNOT_FIRST_USE_ADDED_AT),
             (has_neovim_first_use, NEOVIM_FIRST_USE_ADDED_AT),
+            (has_verification_guide, VERIFICATION_GUIDE_ADDED_AT),
         ):
             if applies(obj):
                 return max(obj.published_at, checked_at) if obj.published_at else checked_at
