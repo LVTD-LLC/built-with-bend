@@ -7,7 +7,7 @@ keywords: [Bend 2 JavaScript, Bend 2 ES module, Bend mjs, Bend page bundle, call
 topics: [Bend 2, JavaScript, Web]
 ---
 
-**You can call Bend 2 from JavaScript without a separate compiler toolchain.** `bend file.bend -o file.mjs` writes an ES module containing the file's non-IO definitions. `bend file.bend -o file.js` writes a whole program that starts at `main`. `bend page.html -o dist` bundles a web page whose script imports a `.bend` file. All three are listed in the [Bend 2.0.40 guide's tooling section](https://github.com/bendlang/bend/blob/v2.0.40/guide/GUIDE.md#tooling).
+**You can call Bend 2 from JavaScript without a separate compiler toolchain.** `bend file.bend -o file.mjs` writes an ES module containing the file's non-IO definitions, plus prefixed copies of the definitions it imports. `bend file.bend -o file.js` writes a whole program that starts at `main`. `bend page.html -o dist` bundles a web page whose script imports a `.bend` file. All three are listed in the [Bend 2.0.40 guide's tooling section](https://github.com/bendlang/bend/blob/v2.0.40/guide/GUIDE.md#tooling).
 
 The commands are one line each; the surprises are in what crosses between Bend and JavaScript. On December 9, 2026, we ran the examples below with Bend 2.0.40 and Node.js 24.22.1 on Linux x64. A few results are worth knowing before you put a Bend module behind a JavaScript interface: wrong Boolean shapes are accepted, arrays are modified in place, and a recursive function that works natively can run out of JavaScript stack.
 
@@ -118,6 +118,8 @@ Build it with `bend shapes.bend -o shapes.mjs`, then call both modules with deli
 
 The Boolean row is the one most likely to cause a quiet bug. The guide's constructor rule invites you to pass `{$: "False"}`. For `Bool`, that object is truthy, and the generated code tests truthiness. The [bend-emit README](https://github.com/nohzafk/bend-emit/blob/387bed27441751e252a82b124f8fc3b8fb7fc6b1/README.md) lists the same mapping, `Bool` to `boolean`, in its type table, which is one reason to generate declarations rather than hand-write calls.
 
+The array rows confirm documented behavior rather than a quirk: the guide says an `Array` argument “is the caller's own array, updated in place, so copy it first if you keep it.”
+
 The `U32` rows matter for user input. If a value can come from a form or a query string, convert and validate it in JavaScript before the call; the module will not reject `"4"` for you. Note also that the `Nat` failure is a thrown string, not an `Error` object: in our check, `e instanceof Error` was false and `e.message` was undefined, so log the caught value itself. Strings behaved as expected in our small check: an emoji survived a round trip, while a lone UTF-16 surrogate came back as the replacement character `�`.
 
 ## Test recursion depth before you trust the JavaScript build
@@ -164,7 +166,7 @@ Build `main.bend` as a library instead, `bend main.bend -o main_lib.mjs`, and li
 
 The prefix is the imported file's name, not the `C` alias. Code that used `lib.square` against `calc.mjs` needs `lib["calc:square"]` against this one. Build each module you intend to expose directly, or wrap it in your own JavaScript file with stable names.
 
-The [Bend JS Loader Tree-Shaking Experiment](/projects/bend-js-loader-tree-shaking-experiment/) documents why this happens and what it costs. Its [README](https://github.com/caiodomingues/poc-bend-treeshake/blob/12a5851a0ef501afedf0fc0019a1cafd4b154cb3/README.md) reports that the 2.0.40 module mode exports every live non-IO definition of the whole import graph as one default object, which bundlers cannot prune, and measures one 60-definition-library scenario at 183.6 KB raw before a proposed patch and 3.4 KB after. That patch is described as “not yet proposed upstream,” so treat it as evidence about current behavior, not a fix you have.
+The [Bend JS Loader Tree-Shaking Experiment](/projects/bend-js-loader-tree-shaking-experiment/) documents why this happens and what it costs. Its [README](https://github.com/caiodomingues/poc-bend-treeshake/blob/12a5851a0ef501afedf0fc0019a1cafd4b154cb3/README.md) reports that the 2.0.40 module mode exports every live non-IO definition of the whole import graph as one default object, which bundlers cannot prune. It also points out that this goes beyond the guide's description of `-o f.mjs` as emitting “its” non-IO definitions. In the experiment's scenario where a page uses one definition of a 60-definition library, the minified `Bun.build` bundle was 183.6 KB raw with released 2.0.40 and 3.4 KB with the author's experimental one-line patch. The README's status line reads “evidence gathered, not yet proposed upstream,” so treat the patch as evidence about current behavior, not a fix you have.
 
 ## Bundle a page
 
@@ -198,7 +200,6 @@ These directory entries use Bend's JavaScript output in different ways. We read 
 - **A decision kernel in an app:** [kami-press](/projects/kami-press/) compiles its laws and proofs into a generated `.mjs` kernel. Its [README](https://github.com/audreyt/kami-press/blob/381dea19df39541c480501a0e82ffa2d110fd0a5/README.md) pins Bend 2.0.16, so its output may differ from what 2.0.40 produces.
 - **A page that runs Bend:** [Signal Workbench](/projects/signal-workbench/) runs Bend 2 code compiled to JavaScript in its exact-transform page.
 - **A browser runtime layer:** [bend-frp](/projects/bend-frp/) represents views and effects as data and uses a JavaScript runtime to patch the DOM.
-- **Dual targets:** [Bend Trace Context](/projects/bend-trace-context/) ships native and JavaScript adapters for one package.
 
 Check the Bend version each project pins before copying a command. For more, browse the [library category](/?category=libraries) or the [developer tools category](/?category=tools).
 

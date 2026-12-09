@@ -1,5 +1,6 @@
 ## 2026-12-09
 
+- Correct the JavaScript guide: note that ES module output includes prefixed imported definitions, state the tree-shaking experiment's patch and bundling conditions precisely, credit the guide for in-place array behavior, and drop a project link whose source repository is no longer available.
 - Publish a tested guide to calling Bend 2 from JavaScript: ES modules, page bundles, value shapes at the boundary and recursion depth, with links from the CPU and HTTP guides.
 
 ## 2026-12-03
