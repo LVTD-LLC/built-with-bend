@@ -1,3 +1,7 @@
+## 2026-12-09
+
+- Publish a tested guide to calling Bend 2 from JavaScript: ES modules, page bundles, value shapes at the boundary and recursion depth, with links from the CPU and HTTP guides.
+
 ## 2026-12-03
 
 - Link the introduction’s opening Bendoom example to its project page and source.

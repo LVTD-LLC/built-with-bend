@@ -59,6 +59,7 @@ def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client
     [
         ("bend-2-editor-tools", "2026-10-11", "bend-programming-language"),
         ("bend-2-package-imports", "2026-10-18", "bend-2-editor-tools"),
+        ("bend-2-javascript", "2026-12-09", "bend-2-cpu-parallelism"),
     ],
 )
 def test_checked_in_guide_has_metadata_discovery_and_sitemap_entry(

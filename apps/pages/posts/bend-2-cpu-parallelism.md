@@ -2,6 +2,7 @@
 title: "Bend 2 CPU Parallelism: First Checks"
 description: "Try Bend 2 CPU parallelism with a checked range-sum example, two deliberately wrong partitions, and a checklist for evaluating real projects."
 published_at: 2026-11-16
+updated_at: 2026-12-09
 author: Built with Bend
 keywords: [Bend 2 CPU parallelism, Bend native compilation, Bend parallel calls]
 topics: [Bend 2, Parallel computing, Developer tools]
@@ -197,7 +198,7 @@ Native outputs at each requested thread count:
 Timing evidence, or explicitly not measured:
 ```
 
-Use this before interpreting a project's “parallel” description. The JavaScript target is sequential; an editable browser demo can still be useful for learning syntax or checking a result, but is not a substitute for a native CPU experiment. Likewise, concurrent socket handling and a parallel pure calculation answer different questions. A working network greeting tells you nothing about the range partition inside a compute endpoint.
+Use this before interpreting a project's “parallel” description. The JavaScript target is sequential; an editable browser demo can still be useful for learning syntax or checking a result, but is not a substitute for a native CPU experiment. If you do need JavaScript output, [check what crosses the Bend 2 JavaScript boundary](/blog/bend-2-javascript) first: in that walkthrough, a recursive sum that ran natively overflowed Node's stack. Likewise, concurrent socket handling and a parallel pure calculation answer different questions. A working network greeting tells you nothing about the range partition inside a compute endpoint.
 
 If you later measure a representative workload, keep the source, compiler, target, input and output checks fixed while changing the thread setting. Record repeat measurements and the hardware limits rather than copying another machine's speedup. [Hyperfine's catalog entry](https://builtwithrust.com/projects/hyperfine) describes a tool for repeated command measurements and exportable results; its [upstream usage guide](https://github.com/sharkdp/hyperfine#usage) documents the controls. It is optional follow-up tooling, not a Bend runtime or a benchmark performed here.
 
