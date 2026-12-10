@@ -33,6 +33,19 @@ VERIFICATION_GUIDE_PROJECTS = frozenset(
 )
 VERIFICATION_GUIDE_ADDED_AT = datetime(2026, 12, 8, tzinfo=UTC)
 
+# Listings mapped in /blog/bend-2-javascript (December 9, 2026 tests).
+JAVASCRIPT_GUIDE_PROJECTS = frozenset(
+    {
+        "bend-emit",
+        "bend-frp",
+        "bend-js-loader-tree-shaking-experiment",
+        "kami-press",
+        "ot-json1-bend",
+        "signal-workbench",
+    }
+)
+JAVASCRIPT_GUIDE_ADDED_AT = datetime(2026, 12, 10, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -73,6 +86,10 @@ EZMCP_FIRST_USE_ADDED_AT = datetime(2026, 11, 5, tzinfo=UTC)
 
 def has_verification_guide(project):
     return project.slug in VERIFICATION_GUIDE_PROJECTS
+
+
+def has_javascript_guide(project):
+    return project.slug in JAVASCRIPT_GUIDE_PROJECTS
 
 
 def has_ezmcp_first_use(project):

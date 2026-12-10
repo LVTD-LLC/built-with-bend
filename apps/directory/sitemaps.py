@@ -15,6 +15,7 @@ from .editorial import (
     EDITOR_GUIDE_PROJECTS,
     EZMCP_FIRST_USE_ADDED_AT,
     HTTP_SERVER_DEMO_ADDED_AT,
+    JAVASCRIPT_GUIDE_ADDED_AT,
     JENDHUB_DESTINATIONS_RESTORED_AT,
     KNOT_FIRST_USE_ADDED_AT,
     KNOT_RELEASE_CORRECTED_AT,
@@ -26,6 +27,7 @@ from .editorial import (
     has_browser_exercise,
     has_ezmcp_first_use,
     has_http_server_note,
+    has_javascript_guide,
     has_jendhub_destinations,
     has_knot_first_use,
     has_mylsm_correction,
@@ -58,6 +60,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_knot_first_use, KNOT_FIRST_USE_ADDED_AT),
             (has_neovim_first_use, NEOVIM_FIRST_USE_ADDED_AT),
             (has_verification_guide, VERIFICATION_GUIDE_ADDED_AT),
+            (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
         ):
             if applies(obj):
                 return max(obj.published_at, checked_at) if obj.published_at else checked_at

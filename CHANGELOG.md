@@ -1,3 +1,7 @@
+## 2026-12-10
+
+- Link the six project listings mapped in the JavaScript guide to that guide, and update only their sitemap dates.
+
 ## 2026-12-09
 
 - Correct the JavaScript guide: note that ES module output includes prefixed imported definitions, state the tree-shaking experiment's patch and bundling conditions precisely, credit the guide for in-place array behavior, and drop a project link whose source repository is no longer available.
