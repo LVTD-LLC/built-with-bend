@@ -1,3 +1,7 @@
+## 2026-12-11
+
+- Archive the Bend Trace Context listing: its only source repository and every source link on the page have returned 404 since December 9. The record is kept and can be restored.
+
 ## 2026-12-10
 
 - Link the six project listings mapped in the JavaScript guide to that guide, and update only their sitemap dates.
