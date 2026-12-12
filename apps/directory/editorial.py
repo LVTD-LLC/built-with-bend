@@ -175,5 +175,17 @@ def pocket_workshop_metadata(project, site_url):
     return {"description": description, "schema_json": schema_json}
 
 
+# Listings whose GitHub repositories were renamed (checked December 12, 2026).
+RENAMED_SOURCE_REPOSITORIES = {
+    "allegedly": "https://github.com/emrisca/Avalon",
+    "bend-conv": "https://github.com/Kaz9487/Stelliferous",
+}
+RENAMED_SOURCES_CORRECTED_AT = datetime(2026, 12, 12, tzinfo=UTC)
+
+
+def has_renamed_source_correction(project):
+    return RENAMED_SOURCE_REPOSITORIES.get(project.slug) == project.repository_url
+
+
 def has_mylsm_correction(project):
     return project.slug == "mylsm" and project.repository_url == MYLSM_REPOSITORY

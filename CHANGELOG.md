@@ -1,3 +1,8 @@
+## 2026-12-12
+
+- Archive the Lattice listing: its repository was renamed and repurposed, and its Bend laws were removed on November 10, so it no longer contains Bend source. The record is kept and can be restored.
+- Follow two renamed repositories: Allegedly is now Avalon (its Bend model moved, so the old source link returned 404) and Bend-Conv is now Stelliferous. Titles and source links use the new names, and only these two listings get a new sitemap date.
+
 ## 2026-12-11
 
 - Archive the Bend Trace Context listing: its only source repository and every source link on the page have returned 404 since December 9. The record is kept and can be restored.
