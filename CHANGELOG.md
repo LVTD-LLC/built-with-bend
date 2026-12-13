@@ -1,3 +1,7 @@
+## 2026-12-13
+
+- Archive eight listings whose source repositories and every source link have returned 404 since December 11: Plow, pubend, bendown, Heph v3, F platform, F(s) near-function, Bend Quantum Simulator and Bend2 Footsies. Plow's site now redirects to a page that does not mention Bend, so it cannot replace the source. The records are kept and can be restored.
+
 ## 2026-12-12
 
 - Archive the Lattice listing: its repository was renamed and repurposed, and its Bend laws were removed on November 10, so it no longer contains Bend source. The record is kept and can be restored.
