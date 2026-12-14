@@ -12,6 +12,7 @@ VERIFICATION_GUIDE_PROJECTS = frozenset(
     {
         "bean",
         "belajar-fv",
+        "bend-orm",
         "bend2lean",
         "bend2legalinspector",
         "bendverify",
@@ -32,6 +33,8 @@ VERIFICATION_GUIDE_PROJECTS = frozenset(
     }
 )
 VERIFICATION_GUIDE_ADDED_AT = datetime(2026, 12, 8, tzinfo=UTC)
+# bend-orm was checked on Bend 2.0.41 and added to the guide on December 14, 2026.
+VERIFICATION_GUIDE_UPDATED_AT = {"bend-orm": datetime(2026, 12, 14, tzinfo=UTC)}
 
 # Listings mapped in /blog/bend-2-javascript (December 9, 2026 tests).
 JAVASCRIPT_GUIDE_PROJECTS = frozenset(
@@ -86,6 +89,10 @@ EZMCP_FIRST_USE_ADDED_AT = datetime(2026, 11, 5, tzinfo=UTC)
 
 def has_verification_guide(project):
     return project.slug in VERIFICATION_GUIDE_PROJECTS
+
+
+def verification_guide_checked_at(project):
+    return VERIFICATION_GUIDE_UPDATED_AT.get(project.slug, VERIFICATION_GUIDE_ADDED_AT)
 
 
 def has_javascript_guide(project):
