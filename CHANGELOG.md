@@ -1,3 +1,7 @@
+## 2026-12-14
+
+- Add bend-orm to the formal-verification guide: its 27 proofs pass `--check-only` and `--verdict` on Bend 2.0.41 at a pinned commit, and the guide separates the laws that hold for every input from those proved on one example. The bend-orm listing now links to the guide, and the guide notes that each Bend release needs its own BendTT kernel.
+
 ## 2026-12-13
 
 - Archive eight listings whose source repositories and every source link have returned 404 since December 11: Plow, pubend, bendown, Heph v3, F platform, F(s) near-function, Bend Quantum Simulator and Bend2 Footsies. Plow's site now redirects to a page that does not mention Bend, so it cannot replace the source. The records are kept and can be restored.

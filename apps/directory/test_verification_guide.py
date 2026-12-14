@@ -68,3 +68,23 @@ class VerificationGuideTests(TestCase):
             (unrelated, "2026-11-01"),
         ):
             self.assertEqual(urls[project.get_absolute_url()], expected)
+
+    def test_bend_orm_addition_has_its_own_date_and_count(self):
+        self.assertIn("bend-orm", VERIFICATION_GUIDE_PROJECTS)
+        orm = self.project("bend-orm", published_at=datetime(2026, 12, 13, tzinfo=UTC))
+        response = self.client.get(orm.get_absolute_url())
+        self.assertContains(
+            response, f"one of {len(VERIFICATION_GUIDE_PROJECTS)} in our formal-verification guide"
+        )
+        self.assertContains(response, "checked bend-orm on Bend 2.0.41 on December 14")
+        sitemap = self.client.get("/sitemap.xml").content.decode()
+        self.assertRegex(
+            sitemap,
+            rf"<loc>[^<]*{re.escape(orm.get_absolute_url())}</loc><lastmod>2026-12-14</lastmod>",
+        )
+
+    def test_guide_dates_the_bend_orm_check_and_keeps_the_original_batch(self):
+        post = Path(settings.BASE_DIR, "apps/pages/posts", f"{GUIDE_SLUG}.md").read_text()
+        self.assertIn("updated_at: 2026-12-14", post)
+        self.assertIn("ea65bba42cb3fbdc77e74b0739d2b3cc750cc219", post)
+        self.assertIn("15 files passed both `--check-only` and `--verdict` on Bend 2.0.40", post)

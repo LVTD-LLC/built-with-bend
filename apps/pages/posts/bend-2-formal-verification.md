@@ -2,6 +2,7 @@
 title: "Bend 2 Formal Verification: What Real Projects Prove"
 description: "We reran 17 proof files from Bend 2 directory projects on Bend 2.0.40. See what each one checks, what it trusts, and why two checks failed."
 published_at: 2026-12-07
+updated_at: 2026-12-14
 author: Built with Bend
 keywords: [Bend formal verification, Bend 2 formal verification, Bend 2 proofs, Bend verdict]
 topics: [Bend 2, Proofs, Formal verification]
@@ -35,6 +36,19 @@ The checked files were `kernel/PROOF.bend` in Proven Mobile Core, `bend/uc1` and
 To confirm that `--verdict` actually reached the kernel, we pointed the `BENDTT` environment variable at a small wrapper that logged each call before running the real BendTT binary. Every passing verdict run logged one call. Replacing the kernel with `/bin/false` made the same command fail with “BendTT infrastructure: kernel exited 1 without a verdict,” so a pass wasn't produced without the kernel.
 
 Six listings were outside the rerun: [Bean](/projects/bean/), [BendVerify](/projects/bendverify/), [ProofGuard](/projects/proofguard/), [Quarter Prime Certificate](/projects/quarter-prime-certificate/), [metaproof](/projects/metaproof/) and [Bend2LegalInspector](/projects/bend2legalinspector/). We didn't find a top-level `PROOF.bend` entry file in them, or they rely on their own scripts and pinned toolchains. Read that as “not rerun here,” not as “unproven.”
+
+## Added December 14: a verified SQL builder on Bend 2.0.41
+
+[bend-orm](/projects/bend-orm/) joined the directory on December 13. It builds SQLite queries in Bend 2 and compiles each one to SQL text plus a separate list of parameters. Its `LAWS.bend` states 27 laws, and its `PROOF.bend` proves them. The project pins Bend 2.0.41, released December 10, so we checked it on that version instead of adding it to the 2.0.40 table above.
+
+At commit [ea65bba](https://github.com/tryapparent/bend-orm/tree/ea65bba42cb3fbdc77e74b0739d2b3cc750cc219), on Linux x86-64, `bend PROOF.bend --check-only` and `bend PROOF.bend --verdict` both passed, and the verdict run logged one kernel call. Bend 2.0.40 accepted the ordinary check too. As a control, we changed one law to claim that compiling a list of queries yields one extra statement; the ordinary check then failed at that proof.
+
+The README lists four guarantees. The laws behind them come in two kinds:
+
+- **Laws for every input.** Twenty-one laws show that, from the starting state and through every kind of query node, the next `?N` placeholder number is always one more than the number of parameters collected so far. One law shows that compiling N queries yields N statements. Two show that every quoted identifier starts with `"` and every quoted literal starts with `'`.
+- **Laws about one example.** Injection isolation, doubling of embedded double quotes and the empty `IN` list are each proved for one fixed input. For example, the text `'; DROP TABLE users; --` passed as a value compiles to `?1`, and the string stays in the parameter list. That is a useful regression check, not a proof that every input is isolated.
+
+The proofs cover the pure query compiler. They don't cover the raw SQL escape hatch (`Orm.raw`), the Cloudflare D1 HTTP client and row decoder, or SQLite itself. The project tests those parts with a live SQLite suite, which we didn't run.
 
 ## Two failures worth reading
 
@@ -83,11 +97,11 @@ Every project above draws a line somewhere. Before relying on a “proven” lab
 1. **Find the entry file.** Look for `PROOF.bend` (sometimes per module, such as `kernel/PROOF.bend`) and the command in the README. Checking `LAWS.bend` alone does not check the proofs.
 2. **Match the compiler.** Run `bend version` and compare it with any pin in the repository. If the project ships a bootstrap script or lock file, use it before reporting a failure.
 3. **Run the ordinary check.** `bend PROOF.bend --check-only` should end with `ALL PROOFS CHECK`. Treat `TODOs found` as an open goal, not a flaky result.
-4. **Run the kernel check when it matters.** `bend PROOF.bend --verdict` needs a built BendTT kernel. Bend 2.0.40 builds one with the matching Lean toolchain or uses the binary named by `$BENDTT`. If the kernel is missing, the command reports an infrastructure error rather than a verdict.
+4. **Run the kernel check when it matters.** `bend PROOF.bend --verdict` needs a built BendTT kernel. Bend 2.0.40 and 2.0.41 each build one with the matching Lean toolchain (2.0.41 asks for Lean v4.34.0) or use the binary named by `$BENDTT`. The kernel source differs between those two releases, so build the kernel for the compiler you are running. If the kernel is missing, the command reports an infrastructure error rather than a verdict.
 5. **Record the boundary.** Write down the commit, the compiler version, both results and the project's own list of trusted or untested parts.
 
 For a first law of your own, including a deliberately broken proof and the difference between the two checking modes, follow the [step-by-step Bend 2 proof workflow](/blog/bend-2-proof-workflow). To browse more projects, start with the [Bend 2 project directory](/).
 
-Our rerun used Bend 2.0.40 on Linux x86-64 at the commits linked above. It is a dated observation, not a certification of any project, and a later compiler or commit may change the result.
+Our December 7 rerun used Bend 2.0.40 on Linux x86-64 at the commits linked above, and the December 14 bend-orm check used Bend 2.0.41. It is a dated observation, not a certification of any project, and a later compiler or commit may change the result.
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Bend 2 support formal verification?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bend 2 programs can state laws and supply proofs that the checker accepts. bend PROOF.bend --check-only runs the ordinary checker, and bend PROOF.bend --verdict rechecks the proof with the BendTT kernel."}}, {"@type": "Question", "name": "What is the difference between --check-only and --verdict?", "acceptedAnswer": {"@type": "Answer", "text": "--check-only runs Bend's ordinary checker. --verdict runs that check and then rechecks the program with the BendTT kernel, which needs a built kernel binary. In our December 7, 2026 rerun on Bend 2.0.40, every passing verdict run logged one kernel call."}}, {"@type": "Question", "name": "Does a passing Bend proof mean the whole application is correct?", "acceptedAnswer": {"@type": "Answer", "text": "No. A passing proof covers the stated laws under the project's assumptions. Projects in the rerun list trusted parts such as networking code, the compiler, Python implementations or synthetic test coverage outside their proofs."}}]}</script>
