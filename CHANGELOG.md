@@ -1,3 +1,7 @@
+## 2026-12-15
+
+- Recheck the HTTP server guide on Bend 2.0.41. The official demo now targets 2.0.41. Its accept loop changed in 2.0.40 to count down connections instead of using `@unsafe`, so it passes `--check-only`; the 2.0.39 copy fails that check. The guide explains what that pass does and does not show. Rebuilt on 2.0.41, the official demo and Bendo's hello gave the same responses as in November. Bendo still pins 2.0.38. Body-bearing POSTs to the demo are recorded as unresolved.
+
 ## 2026-12-14
 
 - Add bend-orm to the formal-verification guide: its 27 proofs pass `--check-only` and `--verdict` on Bend 2.0.41 at a pinned commit, and the guide separates the laws that hold for every input from those proved on one example. The bend-orm listing now links to the guide, and the guide notes that each Bend release needs its own BendTT kernel.
