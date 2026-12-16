@@ -1,5 +1,6 @@
 ## 2026-12-16
 
+- Add three more HTTP projects to the HTTP server guide, checked on Bend 2.0.41. ezhttp built from its repository and answered GET, HEAD, body POSTs and a malformed request; its README's hub import (0.22.0.0) predates the fix for Bend 2.0.40. bend-net stopped with a compile error. The BWF starter ran without PostgreSQL and returned 404 and 405 for paths and methods it does not declare.
 - Publish a tested guide to Bend 2 custom effects: the official clock effect on three lanes, wrapping a function from your own C library with a manual clang link, matching a JavaScript twin's text bytes to the C side, and keeping laws in files that do not import effects. The JavaScript and file I/O guides now link to it.
 - Support Cloudflare R2 media uploads and separate public image URLs while retaining existing storage defaults.
 
