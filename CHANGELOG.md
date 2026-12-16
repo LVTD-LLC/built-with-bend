@@ -1,3 +1,7 @@
+## 2026-12-16
+
+- Support Cloudflare R2 media uploads and separate public image URLs while retaining existing storage defaults.
+
 ## 2026-12-15
 
 - Recheck the HTTP server guide on Bend 2.0.41. The official demo now targets 2.0.41. Its accept loop changed in 2.0.40 to count down connections instead of using `@unsafe`, so it passes `--check-only`; the 2.0.39 copy fails that check. The guide explains what that pass does and does not show. Rebuilt on 2.0.41, the official demo and Bendo's hello gave the same responses as in November. Bendo still pins 2.0.38. Body-bearing POSTs to the demo are recorded as unresolved.
