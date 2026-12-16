@@ -1,5 +1,6 @@
 ## 2026-12-16
 
+- Publish a tested guide to Bend 2 custom effects: the official clock effect on three lanes, wrapping a function from your own C library with a manual clang link, matching a JavaScript twin's text bytes to the C side, and keeping laws in files that do not import effects. The JavaScript and file I/O guides now link to it.
 - Support Cloudflare R2 media uploads and separate public image URLs while retaining existing storage defaults.
 
 ## 2026-12-15

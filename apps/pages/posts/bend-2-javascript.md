@@ -2,6 +2,7 @@
 title: "Bend 2 From JavaScript: What Crosses the Boundary"
 description: "Compile Bend 2 functions to an ES module, call them from Node and bundle a page. Tested checks for numbers, Booleans, arrays and deep recursion."
 published_at: 2026-12-09
+updated_at: 2026-12-16
 author: Built with Bend
 keywords: [Bend 2 JavaScript, Bend 2 ES module, Bend mjs, Bend page bundle, call Bend from JavaScript]
 topics: [Bend 2, JavaScript, Web]
@@ -154,7 +155,7 @@ def main() -> IO(Unit):
 | `bend main.bend` | The same failure |
 | `bend main.bend -o main && ./main` (native) | `1626540144`, the expected value |
 
-The second row surprises people who assume `bend main.bend` means native code. The [effects guide](https://github.com/bendlang/bend/blob/v2.0.40/guide/EFFECTS.md) says an effect's JavaScript file serves both `bend x.bend -o x.js` and plain `bend x.bend`, which matches what we saw: the default run failed exactly like the Node script. If a program passes natively but fails under `bend file.bend`, suspect stack depth before suspecting your logic. Then make the deep loop tail-recursive, or limit the JavaScript build to inputs you have tested.
+The second row surprises people who assume `bend main.bend` means native code. The [effects guide](https://github.com/bendlang/bend/blob/v2.0.40/guide/EFFECTS.md) says an effect's JavaScript file serves both `bend x.bend -o x.js` and plain `bend x.bend`, which matches what we saw: the default run failed exactly like the Node script. If a program passes natively but fails under `bend file.bend`, suspect stack depth before suspecting your logic. Then make the deep loop tail-recursive, or limit the JavaScript build to inputs you have tested. The same rule matters when you write your own effect: [Bend 2 custom effects](/blog/bend-2-custom-effects) need a JavaScript twin for plain runs, and ours gave a different hash from the C side until it encoded text as UTF-8.
 
 ## Imports change the export names
 

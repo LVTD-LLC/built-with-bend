@@ -2,7 +2,7 @@
 title: "Bend 2 File I/O: Create, Read, Close"
 description: "Try Bend 2 file I/O with checked native examples, exclusive creation, read-back assertions and failure controls before exploring storage projects."
 published_at: 2026-11-18
-updated_at: 2026-11-27
+updated_at: 2026-12-16
 author: Built with Bend
 keywords: [Bend 2 file I/O, Bend File.open, Bend read file, Bend write file]
 topics: [Bend 2, File I/O, Developer tools]
@@ -201,7 +201,7 @@ These controls catch different mistakes. The duplicate-create case tests the ope
 
 **A successful write/read-back is not a crash-durability guarantee.** The [versioned native write and close implementations](https://github.com/bendlang/bend/tree/v2.0.40/bend2/effs) do not turn this exercise into a transaction, recovery protocol or power-loss test. We made no durability measurement. A failed write is not a promise of rollback either: earlier writes may already have changed part of a file before a later operation fails. Our read-only control leaves this fixture unchanged because that handle cannot perform the write; it does not establish that every failed write preserves old content.
 
-There is another reporting limit in the [native close operation](https://github.com/bendlang/bend/blob/v2.0.40/bend2/effs/file_close.c): it does not return a fallible result to the Bend caller. Our programs explicitly call close, but they do not receive an independently checkable close-success verdict. If your next project requires stronger storage guarantees, inspect its synchronization, replacement and recovery design rather than treating the cleanup helper as that design. Likewise, a checked program with foreign file effects is not a proof of filesystem behavior; see the [proof workflow's checker boundaries](/blog/bend-2-proof-workflow).
+There is another reporting limit in the [native close operation](https://github.com/bendlang/bend/blob/v2.0.40/bend2/effs/file_close.c): it does not return a fallible result to the Bend caller. Our programs explicitly call close, but they do not receive an independently checkable close-success verdict. If your next project requires stronger storage guarantees, inspect its synchronization, replacement and recovery design rather than treating the cleanup helper as that design. A system call that Base does not wrap needs a [custom effect with C and JavaScript twins](/blog/bend-2-custom-effects). Likewise, a checked program with foreign file effects is not a proof of filesystem behavior; see the [proof workflow's checker boundaries](/blog/bend-2-proof-workflow).
 
 Choose a next step by the problem you actually have:
 
