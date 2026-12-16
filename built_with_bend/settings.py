@@ -20,6 +20,7 @@ import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
 from sentry_sdk.integrations.redis import RedisIntegration
 
+from built_with_bend.media_storage import media_config
 from built_with_bend.sentry_utils import (
     CustomLoggingIntegration,
     before_send,
@@ -319,7 +320,6 @@ if not aws_s3_endpoint_url:
         },
     }
 else:
-    MEDIA_URL = f"{aws_s3_endpoint_url}/{folder_name}/"
     STORAGES = {
         "default": {
             "BACKEND": "storages.backends.s3.S3Storage",
@@ -338,6 +338,9 @@ else:
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
+    MEDIA_URL, STORAGES["default"]["OPTIONS"] = media_config(
+        STORAGES["default"]["OPTIONS"], env("R2_MEDIA_HOST", default="")
+    )
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/6.0/ref/settings/#default-auto-field
