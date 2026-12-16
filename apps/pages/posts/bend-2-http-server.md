@@ -2,7 +2,7 @@
 title: "Bend 2 HTTP Server: Tested First Use"
 description: "Run a Bend 2 HTTP server locally, compare the official demo with Bendo, and test response contracts before choosing a project."
 published_at: 2026-11-04
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 author: Built with Bend
 keywords: [Bend 2 HTTP server, Bendo, Bend web framework]
 topics: [Bend 2, HTTP, Developer tools]
@@ -18,6 +18,7 @@ Start a **Bend 2 HTTP server** with the official socket demo if you want to unde
 
 - **Learn socket effects:** use the [official HTTP demo](https://github.com/bendlang/bend/blob/v2.0.41/demos/io_http_server/main.bend). It is a small accept/read/reply example, not a routed application.
 - **Explore application routing:** use [Bendo](/projects/bendo/). The framework has route and middleware APIs; the hello program deliberately uses a wildcard GET route. Bendo is pre-alpha.
+- **Compare other HTTP libraries:** see [three more catalog projects checked on 2.0.41](#catalog-http). ezhttp and the BWF starter served our requests; bend-net did not compile.
 - **Study computation behind HTTP:** read [Bend HTTP Server](/projects/bend-http-server/). Its source separates request handling from a fork-join workload. Its compatibility caveats matter before trying to build it.
 
 These are different learning tasks, not a ranking. A minimal socket example wins on how little code you need to read. A framework gives you more application machinery to inspect. The compute experiment is useful when your question concerns that workload, rather than a general-purpose web stack.
@@ -206,6 +207,63 @@ For a separate, network-free exercise, [check a Bend 2 CPU range partition](/blo
 Finally, distinguish a proof claim from an HTTP result. Bendo documents proofs for pure framework components while keeping socket effects outside that scope. The compute server's laws concern its arithmetic computation and range predicate, not every parser or socket behavior. The official demo's `--check-only` pass on 2.0.41 is also not an HTTP result: it shows the checker accepts the file. This article ran no `--verdict` checks. The [proof-workflow guide](/blog/bend-2-proof-workflow) shows why an ordinary checker pass and additional kernel validation are separate results.
 
 Neither tested hello example establishes TLS termination, authentication, durable storage, safe public deployment or complete HTTP handling. Keep them local while learning. If your immediate task is a production web application, require evidence for those needs rather than adopting a project because its first greeting worked.
+
+<span id="catalog-http"></span>
+
+## Three more HTTP projects, checked on Bend 2.0.41
+
+**Checked December 16, 2026.** The catalog lists more HTTP work than the three starting points above. We tried the three that include a server: [ezhttp](/projects/ezhttp/), [bend-net](/projects/bend-net/) and [BWF](/projects/bwf-bend-web-framework/). We used Bend 2.0.41 on Linux x64, sent the same kind of loopback probes as before, and stopped at the first result for each one. These are first-use checks at one commit each. We did not measure throughput, test TLS or run `--verdict`.
+
+| Project and commit | Built on 2.0.41? | What answered |
+|---|---|---|
+| [ezhttp](https://github.com/Emerging-Patterns/ezhttp/tree/aa72be24d9b89b5a1199715a9faea53cd04aed69) `aa72be2` | Yes, from the repository checkout. The README's hub import failed. | 200 `ok` to GET, HEAD and POST. A malformed request got 400. |
+| [bend-net](https://github.com/naoeosavio/bend-net/tree/a0b0a70bec6f560469d800f928d98889aac7c14c) `a0b0a70` | No. It stopped with a compile error. | Nothing. No server ran. |
+| [BWF](https://github.com/vcombey/bwf/tree/934dc82436839d5c47bf6f82d0ca7fbde2a8c84b) CLI 0.1.2.0 | Yes. The CLI bundles Bend 2.0.41. | 200 HTML for `/`, 404 for an unknown path, 405 for POST and DELETE, 400 for a malformed request. |
+
+### ezhttp: build from the repository, not the README's hub name
+
+ezhttp is an HTTP client and server library. Its README imports `ezhttp@0.22.0.0`. On both 2.0.40 and 2.0.41, a file containing only that import stopped with `duplicate declaration: Lost`. The [0.23.0 changelog entry](https://github.com/Emerging-Patterns/ezhttp/blob/aa72be24d9b89b5a1199715a9faea53cd04aed69/CHANGELOG.md) explains why: ezhttp renamed that constructor so it "checks on bend 2.0.40". The hub name in the README is older than that fix.
+
+We cloned the repository at `aa72be2`, whose latest commit moves the build to 2.0.41. Next to the checkout we wrote the README's plain handler, importing the library by relative path:
+
+```bend
+import ../ezhttp/main.bend as Http
+import ../ezhttp/src/http.bend as Msg
+
+def handle(req: Msg.Request) -> Msg.Reply:
+  match req:
+    case Msg.Bad{why}:
+      Msg.Reply{400, [], why}
+    case Msg.Request{method, target, headers, body}:
+      Msg.Reply{200, [], "ok"}
+
+def main() -> IO(Unit):
+  Http.http.serve(handle, "127.0.0.1", 8080, 1024)
+```
+
+`bend main.bend -o app` built it. `--check-only` reports `SOME PROOFS FAIL` because the server depends on foreign socket effects. The [custom effects guide](/blog/bend-2-custom-effects) explains why such a program cannot pass that check. The handler accepts every method, so GET, HEAD, POST and DELETE all got 200 with `Connection: close`. HEAD returned an empty body. A request line that was not HTTP got `400` with the reason `the request-target is not in origin-form`. Python `http.client` POSTs with bodies of 17, 850 and 8,500 bytes all got 200. That is the same client that got connection resets from the official demo, as described in [troubleshooting](#troubleshoot).
+
+### bend-net: compile error on current releases
+
+bend-net covers HTTP/1.1, HTTP/2, WebSocket, DNS and TLS. Its README asks for Bend 2.0.21 or newer and says to run examples from the repository root. We built `examples/httpx/httpx_http1_server.bend`, a TLS server that uses the repository's test certificates. On both 2.0.40 and 2.0.41, the check stopped in `lib/httpx.bend` with `the alias TCP shadows TCP.recv_bytes`. We did not patch the library or try older compilers, so we cannot say which release it last built with. Read it as a source of protocol code for now, not as a server you can run.
+
+### BWF: the starter runs without PostgreSQL
+
+BWF is a full-stack framework: routes come from OpenAPI, views are typed HTML and queries are checked against PostgreSQL. We followed its [standalone install](https://github.com/vcombey/bwf/blob/934dc82436839d5c47bf6f82d0ca7fbde2a8c84b/docs/cli.md). The installer verified the archive's SHA-256. We set `BWF_HOME` and `BWF_BIN` so that nothing was written to the default home directories. `bwf --version` reported BWF 0.1.2.0 with Bend 2.0.41.
+
+```bash
+bwf new my-site
+cd my-site
+bwf doctor
+bwf build
+BWF_PORT=18099 ./build/app
+```
+
+`bwf doctor` reported that PostgreSQL was not required for the starter. `bwf check` passed, and `bwf build` produced a native binary. The starter declares only `GET /`, and its responses followed that. `/` returned 649 bytes of `text/html`, HEAD returned 200, and an unknown path returned 404. POST (with each of the three body sizes) and DELETE returned 405. A malformed request got 400. The server logged each request as a JSON line with its method and status. That is more structure than a hello example needs. It also means a running BWF app answers only the routes in its OpenAPI file.
+
+The listing pages keep each project's own description and sources. Before you choose one, rerun the build and request checks yourself on the compiler you plan to use. A version stated in a README, or a recent commit, does not show that the project builds.
+
+<span id="troubleshoot"></span>
 
 ## Troubleshoot the first failed response
 
