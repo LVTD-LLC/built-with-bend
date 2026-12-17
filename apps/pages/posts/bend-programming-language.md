@@ -2,7 +2,7 @@
 title: "Bend Programming Language: What You Can Build with Bend 2"
 description: "Explore the Bend programming language through five Bend 2 projects: a Doom recreation, an SVG editor, a database, a fractal explorer, and an HTTP server."
 published_at: 2026-09-24
-updated_at: 2026-12-07
+updated_at: 2026-12-17
 keywords: [Bend programming language, Bend 2, Bend 2 projects]
 topics: [Bend 2, Project examples]
 author: Built with Bend
@@ -44,7 +44,7 @@ This exercise needs no AI-provider key. It does not run the CLI's separate `--ve
 
 **Bend 2 is a different language from the earlier HVM-based Bend.** Before copying a tutorial's commands, compare its toolchain with the project's README. A `.bend` filename alone doesn't establish compatibility.
 
-For example, the archived [Bend 0.2.38 README](https://docs.rs/crate/bend-lang/0.2.38/source/README.md) installs HVM2 and the `bend-lang` Cargo package. Those instructions belong to the older toolchain; they are not the installation instructions for these Bend 2 projects. HVM2's “2” does not mean Bend 2.
+For example, the archived [Bend 0.2.38 README](https://docs.rs/crate/bend-lang/0.2.38/source/README.md) installs HVM2 and the `bend-lang` Cargo package. Those instructions belong to the older toolchain; they are not the installation instructions for these Bend 2 projects. HVM2's “2” does not mean Bend 2. To see what changes in practice, our [Bend 1 vs Bend 2 comparison](/blog/bend-1-vs-bend-2) runs the Bend 1 README's parallel sum on both compilers and ports it step by step.
 
 Start with the [current official installation instructions](https://github.com/bendlang/bend#1-install), then check your local executable. We checked these commands with Bend 2.0.35 on October 9, 2026; `bend guide` prints the guide bundled with that installation:
 
