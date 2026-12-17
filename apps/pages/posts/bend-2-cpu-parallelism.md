@@ -2,7 +2,7 @@
 title: "Bend 2 CPU Parallelism: First Checks"
 description: "Try Bend 2 CPU parallelism with a checked range-sum example, two deliberately wrong partitions, and a checklist for evaluating real projects."
 published_at: 2026-11-16
-updated_at: 2026-12-09
+updated_at: 2026-12-17
 author: Built with Bend
 keywords: [Bend 2 CPU parallelism, Bend native compilation, Bend parallel calls]
 topics: [Bend 2, Parallel computing, Developer tools]
@@ -37,7 +37,7 @@ Our compiler reported `bend 2.0.40`. To reproduce that version, choose your plat
 
 The [versioned compiler's native-build code](https://github.com/bendlang/bend/blob/v2.0.40/bend2/main.ts#L414-L490) supports a CPU build with clang 14 or newer. We selected `CC=clang-14`. A GPU build has additional requirements; this program does not use a GPU-marked call.
 
-Older Bend tutorials can describe a different language and runtime. The [BendRT design document](https://github.com/bendlang/bend/blob/v2.0.40/bend2/docs/BendRT/main.typ) distinguishes Bend 2's runtime from the interaction-net approach. Do not mix HVM-era installation commands with this exercise. The [language and project introduction](/blog/bend-programming-language) gives that version distinction more context.
+Older Bend tutorials can describe a different language and runtime. The [BendRT design document](https://github.com/bendlang/bend/blob/v2.0.40/bend2/docs/BendRT/main.typ) distinguishes Bend 2's runtime from the interaction-net approach. Do not mix HVM-era installation commands with this exercise. The [language and project introduction](/blog/bend-programming-language) gives that version distinction more context, and the [Bend 1 vs Bend 2 port](/blog/bend-1-vs-bend-2) shows what happens when the Bend 1 README's parallel sum meets this compiler.
 
 Also distinguish checking from native execution. The [2.0.40 CLI implementation](https://github.com/bendlang/bend/blob/v2.0.40/bend2/main.ts#L1099-L1109) normalizes a value-returning `main` in the checker; an `IO` entry point takes a compiled execution path. Our example returns a pair of values. Its plain CLI result is a convenient reference, not a native-thread measurement.
 

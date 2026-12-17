@@ -1,3 +1,7 @@
+## 2026-12-17
+
+- Publish a tested Bend 1 vs Bend 2 comparison: the Bend 1 README's parallel sum run on Bend 1 (bend-lang 0.2.38, HVM 2.0.22) and Bend 2.0.41, each error Bend 2 raises while porting it (untyped `def`, `if`, the termination check), two working ports (`@unsafe`, or a depth argument that passes `--check-only` and `--verdict`), and why the outputs differ (24-bit, `U32` and exact `Nat` results). The introduction and CPU parallelism guides link to it.
+
 ## 2026-12-16
 
 - Add three more HTTP projects to the HTTP server guide, checked on Bend 2.0.41. ezhttp built from its repository and answered GET, HEAD, body POSTs and a malformed request; its README's hub import (0.22.0.0) predates the fix for Bend 2.0.40. bend-net stopped with a compile error. The BWF starter ran without PostgreSQL and returned 404 and 405 for paths and methods it does not declare.
