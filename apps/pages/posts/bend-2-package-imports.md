@@ -2,7 +2,7 @@
 title: "Bend 2 Packages: Find and Import"
 description: "Find a Bend 2 package with JendHub, inspect its input type, and check a versioned import with a worked example tested on two compilers."
 published_at: 2026-10-18
-updated_at: 2026-12-02
+updated_at: 2026-12-19
 keywords: [Bend 2 packages, Bend 2 import, Bend libraries]
 topics: [Bend 2, Packages]
 author: Built with Bend
@@ -23,7 +23,7 @@ The workflow is:
 
 ## Confirm you are using Bend 2
 
-You need an installed Bend 2 compiler, a terminal and a text editor. Start with `bend version` and `bend guide`; they identify the compiler and show its matching reference. The commands below follow the official [2.0.35 guide](https://github.com/bendlang/bend/blob/v2.0.35/guide/GUIDE.md#modules) and [2.0.37 guide](https://github.com/bendlang/bend/blob/v2.0.37/guide/GUIDE.md#modules). They are not instructions for the older Bend 1/HVM toolchain.
+You need an installed Bend 2 compiler, a terminal and a text editor. Start with `bend version` and `bend guide`; they identify the compiler and show its matching reference. The commands below follow the official [2.0.35 guide](https://github.com/bendlang/bend/blob/v2.0.35/guide/GUIDE.md#modules) and [2.0.37 guide](https://github.com/bendlang/bend/blob/v2.0.37/guide/GUIDE.md#modules). They are not instructions for the older Bend 1/HVM toolchain. Both generations install a command called `bend`; the [Bend 1 vs Bend 2 comparison](/blog/bend-1-vs-bend-2) shows how to keep the two compilers apart.
 
 <figure style="margin:2rem 0;">
 <svg role="img" aria-labelledby="bend-package-flow-title bend-package-flow-desc" viewBox="0 0 360 310" style="display:block;width:100%;max-width:420px;height:auto;margin:auto;color:var(--ink);font-family:system-ui,sans-serif;">

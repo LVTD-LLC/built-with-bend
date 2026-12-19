@@ -63,6 +63,12 @@ def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client
         ("bend-2-custom-effects", "2026-12-16", "bend-2-javascript"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-programming-language"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-2-cpu-parallelism"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-http-server"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-file-io"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-proof-workflow"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-custom-effects"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-javascript"),
+        ("bend-1-vs-bend-2", "2026-12-17", "bend-2-package-imports"),
     ],
 )
 def test_checked_in_guide_has_metadata_discovery_and_sitemap_entry(
