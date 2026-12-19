@@ -2,7 +2,7 @@
 title: "Bend 2 HTTP Server: Tested First Use"
 description: "Run a Bend 2 HTTP server locally, compare the official demo with Bendo, and test response contracts before choosing a project."
 published_at: 2026-11-04
-updated_at: 2026-12-16
+updated_at: 2026-12-19
 author: Built with Bend
 keywords: [Bend 2 HTTP server, Bendo, Bend web framework]
 topics: [Bend 2, HTTP, Developer tools]
@@ -48,7 +48,7 @@ For the official example below, use `bend 2.0.41`, the current release on Decemb
 
 Bendo's [pinned quick start](https://github.com/opencoredev/bendo/blob/a42deb987571aeb6bb35790f787f5f7defb1d5e0/README.md#quick-start) instead selects **2.0.38**. Keep that compiler in a separate extracted directory and use its executable explicitly. Do not silently run a newer `bend` from your PATH and describe that as the pinned result. All three compiler archives we used (2.0.38, 2.0.39 and 2.0.41) matched their release checksums.
 
-These are Bend 2 instructions. The older Bend/HVM toolchain is a different generation; commands from its tutorials are not interchangeable. The [Bend language and project guide](/blog/bend-programming-language) explains the distinction. If your editor reports a different error from the terminal, identify its checker using the [editor guide](/blog/bend-2-editor-tools) before changing the example.
+These are Bend 2 instructions. The older Bend/HVM toolchain is a different generation; commands from its tutorials are not interchangeable. The [Bend language and project guide](/blog/bend-programming-language) explains the distinction. If you are holding Bend 1 code, the [Bend 1 vs Bend 2 port](/blog/bend-1-vs-bend-2) shows the errors Bend 2 raises on a Bend 1 program and how to get past them. If your editor reports a different error from the terminal, identify its checker using the [editor guide](/blog/bend-2-editor-tools) before changing the example.
 
 <span id="official"></span>
 

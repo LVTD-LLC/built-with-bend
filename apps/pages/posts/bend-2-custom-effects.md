@@ -2,6 +2,7 @@
 title: "Bend 2 Custom Effects: Call C and JavaScript"
 description: "Write a Bend 2 custom effect with C and JavaScript twins, link your own C library and keep proofs passing. Tested on Bend 2.0.41, including the errors you will hit."
 published_at: 2026-12-16
+updated_at: 2026-12-19
 author: Built with Bend
 keywords: [Bend 2 custom effects, Bend 2 FFI, call C from Bend, Bend io_eff, Bend foreign effects]
 topics: [Bend 2, C, JavaScript, Effects]
@@ -24,7 +25,7 @@ The official EFFECTS.md opens with a note that an AI wrote it from the runtime's
 - We repeated the hash example with Bend 2.0.40 and got the same results.
 - Not tested: macOS, Bun, GPU programs, graphical windows or audio.
 
-These are Bend 2 instructions. The earlier HVM-based Bend is a different toolchain; the [language introduction](/blog/bend-programming-language) explains the split.
+These are Bend 2 instructions. The earlier HVM-based Bend is a different toolchain; the [language introduction](/blog/bend-programming-language) explains the split. If your code was written for Bend 1, start with the [Bend 1 vs Bend 2 comparison](/blog/bend-1-vs-bend-2): the Bend 2 compiler does not parse Bend 1 files.
 
 ## Do you need a custom effect?
 

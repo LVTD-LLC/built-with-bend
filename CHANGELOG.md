@@ -1,3 +1,7 @@
+## 2026-12-19
+
+- Link the Bend 1 vs Bend 2 comparison from the Bend 2 version notes in the HTTP server, file I/O, proof workflow, custom effects, JavaScript and package imports guides, so readers holding Bend 1 code reach the tested port instead of only the general introduction.
+
 ## 2026-12-17
 
 - Publish a tested Bend 1 vs Bend 2 comparison: the Bend 1 README's parallel sum run on Bend 1 (bend-lang 0.2.38, HVM 2.0.22) and Bend 2.0.41, each error Bend 2 raises while porting it (untyped `def`, `if`, the termination check), two working ports (`@unsafe`, or a depth argument that passes `--check-only` and `--verdict`), and why the outputs differ (24-bit, `U32` and exact `Nat` results). The introduction and CPU parallelism guides link to it.

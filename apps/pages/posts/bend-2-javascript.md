@@ -2,7 +2,7 @@
 title: "Bend 2 From JavaScript: What Crosses the Boundary"
 description: "Compile Bend 2 functions to an ES module, call them from Node and bundle a page. Tested checks for numbers, Booleans, arrays and deep recursion."
 published_at: 2026-12-09
-updated_at: 2026-12-16
+updated_at: 2026-12-19
 author: Built with Bend
 keywords: [Bend 2 JavaScript, Bend 2 ES module, Bend mjs, Bend page bundle, call Bend from JavaScript]
 topics: [Bend 2, JavaScript, Web]
@@ -12,7 +12,7 @@ topics: [Bend 2, JavaScript, Web]
 
 The commands are one line each; the surprises are in what crosses between Bend and JavaScript. On December 9, 2026, we ran the examples below with Bend 2.0.40 and Node.js 24.22.1 on Linux x64. A few results are worth knowing before you put a Bend module behind a JavaScript interface: wrong Boolean shapes are accepted, arrays are modified in place, and a recursive function that works natively can run out of JavaScript stack.
 
-These are Bend 2 instructions, not instructions for the earlier HVM-based Bend. The [language and project introduction](/blog/bend-programming-language) explains the difference.
+These are Bend 2 instructions, not instructions for the earlier HVM-based Bend. The [language and project introduction](/blog/bend-programming-language) explains the difference. For code written for Bend 1, the [Bend 1 vs Bend 2 port](/blog/bend-1-vs-bend-2) shows what has to change first.
 
 ## Choose the JavaScript path
 

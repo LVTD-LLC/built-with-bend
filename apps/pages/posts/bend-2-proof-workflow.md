@@ -2,7 +2,7 @@
 title: "Bend 2 Proofs: Check a Law and Test the Boundary"
 description: "Try a tested Bend 2 proof workflow with separate laws, failure controls, and an honest comparison of --check-only and --verdict."
 published_at: 2026-11-03
-updated_at: 2026-12-07
+updated_at: 2026-12-19
 author: Built with Bend
 keywords: [Bend 2 proofs, Bend 2 laws, Bend check-only, Bend verdict]
 topics: [Bend 2, Proofs, Developer tools]
@@ -39,7 +39,7 @@ bend --help
 bend guide
 ```
 
-Our version output was `bend 2.0.39`. Its help describes `--check-only` as checking the file and its imports without running anything. Do not assume a command from an older Bend tutorial has the same meaning. The [language and project guide](/blog/bend-programming-language) separates Bend 2 from the earlier Bend/HVM ecosystem.
+Our version output was `bend 2.0.39`. Its help describes `--check-only` as checking the file and its imports without running anything. Do not assume a command from an older Bend tutorial has the same meaning. The [language and project guide](/blog/bend-programming-language) separates Bend 2 from the earlier Bend/HVM ecosystem. If you are porting a Bend 1 program, the [Bend 1 vs Bend 2 port](/blog/bend-1-vs-bend-2) takes the Bend 1 README's parallel sum to a version that passes `--check-only` and `--verdict`.
 
 An editor is optional for this exercise. If editor diagnostics disagree with the terminal, identify the compiler or bundled checker producing each result; the [Bend 2 editor comparison](/blog/bend-2-editor-tools) explains that distinction. Keep the terminal command and version in your record even when the editor offers a proof panel.
 

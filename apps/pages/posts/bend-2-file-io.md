@@ -2,7 +2,7 @@
 title: "Bend 2 File I/O: Create, Read, Close"
 description: "Try Bend 2 file I/O with checked native examples, exclusive creation, read-back assertions and failure controls before exploring storage projects."
 published_at: 2026-11-18
-updated_at: 2026-12-16
+updated_at: 2026-12-19
 author: Built with Bend
 keywords: [Bend 2 file I/O, Bend File.open, Bend read file, Bend write file]
 topics: [Bend 2, File I/O, Developer tools]
@@ -34,7 +34,7 @@ clang-14 --version
 
 Our executable reported `bend 2.0.40`. To reproduce that release, choose your platform's archive from the [official 2.0.40 release](https://github.com/bendlang/bend/releases/tag/v2.0.40), check its published SHA-256, and follow the distribution's setup instructions. Our Linux x64 archive matched `c9ff8d67bd903fb6ad9a26b43d8a62c01021de82a44d55ce4a3dcd4732113d6b`. We extracted it separately rather than replacing the machine's existing compiler. Use that executable's explicit path wherever this guide says `bend` if it is not the one on your PATH.
 
-These are Bend 2 examples, not older Bend/HVM examples. The [language and project introduction](/blog/bend-programming-language) explains that distinction. If your editor and terminal disagree, identify the checker each uses with the [Bend 2 editor guide](/blog/bend-2-editor-tools).
+These are Bend 2 examples, not older Bend/HVM examples. The [language and project introduction](/blog/bend-programming-language) explains that distinction. To tell which generation a tutorial was written for, see the [Bend 1 vs Bend 2 comparison](/blog/bend-1-vs-bend-2). If your editor and terminal disagree, identify the checker each uses with the [Bend 2 editor guide](/blog/bend-2-editor-tools).
 
 Create a disposable workspace:
 
