@@ -1,3 +1,7 @@
+## 2026-12-20
+
+- Archive three listings whose source repositories, and every source link on them, have returned 404 since December 18: Cloverleaf, Avalon and Bend Documentation (lambdasolver2). The lambdasolver2 documentation site is gone too. Their links drop out of related projects on other listings. The records are kept and can be restored.
+
 ## 2026-12-19
 
 - Link the Bend 1 vs Bend 2 comparison from the Bend 2 version notes in the HTTP server, file I/O, proof workflow, custom effects, JavaScript and package imports guides, so readers holding Bend 1 code reach the tested port instead of only the general introduction.
