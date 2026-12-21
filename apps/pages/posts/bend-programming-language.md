@@ -1,9 +1,9 @@
 ---
-title: "Bend Programming Language: What You Can Build with Bend 2"
-description: "Explore the Bend programming language through five Bend 2 projects: a Doom recreation, an SVG editor, a database, a fractal explorer, and an HTTP server."
+title: "Bend 2 Programming Language: What It Is, First Steps, 5 Projects"
+description: "Bend 2 pairs Python-like syntax with dependent types and proofs. See what it is, try it in a browser, check your install, then study 5 real projects."
 published_at: 2026-09-24
-updated_at: 2026-12-17
-keywords: [Bend programming language, Bend 2, Bend 2 projects]
+updated_at: 2026-12-21
+keywords: [Bend programming language, Bend 2, Bend 2 language, Bend lang, Bend 2 projects]
 topics: [Bend 2, Project examples]
 author: Built with Bend
 image: /static/social/bend-2-projects.png

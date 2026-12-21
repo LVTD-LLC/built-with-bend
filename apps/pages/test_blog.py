@@ -351,3 +351,17 @@ def post_schema_json(post):
     from apps.pages.services import blog_post_schema, json_ld
 
     return json_ld(blog_post_schema(post))
+
+
+def test_intro_guide_title_and_description_name_bend_2_and_first_steps(client):
+    response = client.get(reverse("blog_post", kwargs={"slug": "bend-programming-language"}))
+    content = response.content.decode()
+    title = "Bend 2 Programming Language: What It Is, First Steps, 5 Projects"
+    description = (
+        "Bend 2 pairs Python-like syntax with dependent types and proofs. See what it is, "
+        "try it in a browser, check your install, then study 5 real projects."
+    )
+    assert response.status_code == 200
+    assert f"<title>{title} | Built with Bend Blog</title>" in content
+    assert f'content="{description}"' in content
+    assert len(description) <= 155

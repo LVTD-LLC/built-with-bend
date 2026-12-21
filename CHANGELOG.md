@@ -1,3 +1,7 @@
+## 2026-12-21
+
+- Retitle the Bend programming language introduction to "Bend 2 Programming Language: What It Is, First Steps, 5 Projects" and rewrite its search description around what Bend 2 is and how to start (browser editor, install check, five projects). Most of its search impressions are for "bend2", "bend 2" and "bend lang", which the old project-gallery title did not answer. The article body is unchanged.
+
 ## 2026-12-20
 
 - Archive three listings whose source repositories, and every source link on them, have returned 404 since December 18: Cloverleaf, Avalon and Bend Documentation (lambdasolver2). The lambdasolver2 documentation site is gone too. Their links drop out of related projects on other listings. The records are kept and can be restored.
