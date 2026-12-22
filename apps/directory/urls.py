@@ -5,7 +5,7 @@ from apps.core import sponsorship_views
 from built_with_bend.sitemaps import BlogSitemap, DocumentationSitemap
 
 from . import newsletter, views
-from .sitemaps import PageSitemap, ProjectSitemap
+from .sitemaps import CategorySitemap, PageSitemap, ProjectSitemap
 
 app_name = "directory"
 urlpatterns = [
@@ -15,6 +15,7 @@ urlpatterns = [
         {
             "sitemaps": {
                 "pages": PageSitemap,
+                "categories": CategorySitemap,
                 "projects": ProjectSitemap,
                 "blog": BlogSitemap,
                 "docs": DocumentationSitemap,
@@ -23,6 +24,7 @@ urlpatterns = [
         name="sitemap",
     ),
     path("", views.index, name="index"),
+    path("category/<slug:category>/", views.category, name="category"),
     path("newsletter/", newsletter.subscribe, name="newsletter"),
     path("newsletter/thanks/", newsletter.thanks, name="newsletter_thanks"),
     path("sponsor/", sponsorship_views.sponsor, name="sponsor"),

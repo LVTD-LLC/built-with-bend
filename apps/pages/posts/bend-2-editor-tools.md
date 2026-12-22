@@ -180,7 +180,7 @@ No. A proof interface helps you inspect or invoke proof-related work. Its presen
 
 ### Are these the only Bend 2 editor options?
 
-No. Alongside the two VS Code paths and standalone server, this guide covers Helix highlighting, a native Neovim plugin and a no-install browser workshop. [Browse the developer-tool projects](/?category=tools) for other editors and integrations, then verify each project's current requirements. Built with Bend is an independent directory, not the vendor of these tools.
+No. Alongside the two VS Code paths and standalone server, this guide covers Helix highlighting, a native Neovim plugin and a no-install browser workshop. [Browse the developer-tool projects](/category/tools/) for other editors and integrations, then verify each project's current requirements. Built with Bend is an independent directory, not the vendor of these tools.
 
 <span id="method"></span>
 
