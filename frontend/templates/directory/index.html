@@ -8,7 +8,7 @@
     <section class="directory-hero{% if source %} compact{% endif %}">
         <div>
             {% if source %}<h1>{{ heading }}</h1>{% elif category_page %}<h1>Bend 2 <span>{{ category_page.name }}.</span></h1><p>{{ category_page.intro }}{% if category_page.value != "games" %}<br>A few entries use the original Bend language.{% endif %}<br><a class="guide-link"
-    href="{% url 'blog_post' slug=category_page.guide_slug %}">{{ category_page.guide_text }} →</a></p>{% else %}<h1>{{ total }} build{{ total|pluralize }}.<br>All made with <span>Bend.</span></h1><p>Explore what people are making with Bend 2.{% if not is_filtered and sort == "newest" and page.number == 1 %}<br>New to Bend? <a class="guide-link"
+   href="{% url 'blog_post' slug=category_page.guide_slug %}">{{ category_page.guide_text }} →</a></p>{% else %}<h1>{{ total }} build{{ total|pluralize }}.<br>All made with <span>Bend.</span></h1><p>Explore what people are making with Bend 2.{% if not is_filtered and sort == "newest" and page.number == 1 %}<br>New to Bend? <a class="guide-link"
     href="{% url 'blog_post' slug='bend-programming-language' %}">Explore five Bend 2 projects →</a>{% endif %}</p>{% endif %}
         </div>
         {% if not source %}<a class="language-note"
