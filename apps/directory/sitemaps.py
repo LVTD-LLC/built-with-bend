@@ -1,8 +1,10 @@
 from django.contrib.sitemaps import Sitemap
+from django.db.models import Max
 from django.urls import reverse
 
 from built_with_bend.sitemaps import ConfiguredSitemapMixin
 
+from .categories import CATEGORY_PAGES
 from .discovery import (
     BEND2_DISCOVERY_ADDED_AT,
     BEND2_DISCOVERY_UPDATED_AT,
@@ -115,3 +117,26 @@ class PageSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def location(self, item):
         return reverse(item)
+
+
+class CategorySitemap(ConfiguredSitemapMixin, Sitemap):
+    protocol = "https"
+    changefreq = "weekly"
+
+    def items(self):
+        latest = dict(
+            Project.objects.filter(status=Project.Status.PUBLISHED)
+            .values_list("category")
+            .annotate(latest=Max("published_at"))
+            .order_by("category")
+        )
+        return [
+            (page, latest[page.value]) for page in CATEGORY_PAGES.values() if page.value in latest
+        ]
+
+    def location(self, item):
+        return item[0].get_absolute_url()
+
+    def lastmod(self, item):
+        # The list changes when a project of this type is published.
+        return item[1]

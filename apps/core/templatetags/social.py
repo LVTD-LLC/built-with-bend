@@ -40,6 +40,10 @@ def social_meta(context):
         image, alt = post.image_url, post.image_alt
         kind = "article"
         card = "blog"
+    elif context.get("category_page"):
+        category_page = context["category_page"]
+        title = f"{category_page.heading} — Built with Bend"
+        description = category_page.description
     elif route == "blog_posts":
         title = context.get("blog_title") or BLOG_TITLE
         description = context.get("blog_description") or BLOG_DESCRIPTION

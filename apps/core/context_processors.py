@@ -12,6 +12,7 @@ from apps.core.choices import ProfileStates
 logger = logging.getLogger(__name__)
 
 POSTHOG_PAGEVIEW_GROUPS = {
+    "category": "directory",
     "index": "directory",
     "project": "directory",
     "submit": "directory",

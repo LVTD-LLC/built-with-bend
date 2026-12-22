@@ -5,11 +5,12 @@ from django.conf import settings
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import F, Q
-from django.http import HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_safe
 
+from .categories import CATEGORY_PAGES, listing_url
 from .discovery import related_projects as select_related_projects
 from .editorial import (
     EDITOR_GUIDE_PROJECTS,
@@ -56,14 +57,24 @@ def minimum_count(value):
 
 
 @require_GET
+def category(request, category):
+    if category not in CATEGORY_PAGES:
+        raise Http404("Unknown project category")
+    return catalog(request, category)
+
+
+@require_GET
 def index(request):
+    return catalog(request, request.GET.get("category", ""))
+
+
+def catalog(request, category):
     from .newsletter import NewsletterForm, enabled
 
     published = Project.objects.filter(status=Project.Status.PUBLISHED)
     total = published.count()
     projects = published.prefetch_related("sources")
     query = request.GET.get("q", "").strip()[:200]
-    category = request.GET.get("category", "")
     source = request.GET.get("source", "")
     category = category if category in Category.values else ""
     source = source if source in SourceKind.values else ""
@@ -79,15 +90,33 @@ def index(request):
         projects = projects.filter(github_stars__gte=stars)
     if likes is not None:
         projects = projects.filter(x_likes__gte=likes)
+    active = {
+        "category": category,
+        "source": source,
+        "q": query,
+        "min_stars": stars,
+        "min_likes": likes,
+        "sort": sort,
+    }
     # Each facet counts the current search and the other facet, not itself.
     category_base = projects.filter(source_filter(source)).distinct() if source else projects
     source_base = projects.filter(category=category) if category else projects
     categories = [
-        (value, label, category_base.filter(category=value).distinct().count())
+        (
+            value,
+            label,
+            category_base.filter(category=value).distinct().count(),
+            listing_url(**{**active, "category": value}),
+        )
         for value, label in Category.choices
     ]
     sources = [
-        (value, label, source_base.filter(source_filter(value)).distinct().count())
+        (
+            value,
+            label,
+            source_base.filter(source_filter(value)).distinct().count(),
+            listing_url(**{**active, "source": value}),
+        )
         for value, label in SourceKind.choices
     ]
     all_categories = category_base.distinct().count()
@@ -101,8 +130,15 @@ def index(request):
         field = "github_stars" if sort == "stars" else "x_likes"
         ordering = [F(field).desc(nulls_last=True), "-published_at", "pk"]
     page = Paginator(projects.order_by(*ordering), 24).get_page(request.GET.get("page"))
-    params = request.GET.copy()
-    params.pop("page", None)
+    # Category pages and the plain directory own their pagination. Every narrower view
+    # points at the nearest of those two instead of competing with it.
+    narrowed = bool(query or source or stars is not None or likes is not None or sort != "newest")
+    own_url = category in CATEGORY_PAGES or not category
+    canonical_page = page.number if own_url and not narrowed else 1
+    canonical_category = category if category in CATEGORY_PAGES else ""
+    canonical_url = settings.SITE_URL.rstrip("/") + listing_url(
+        category=canonical_category, page=canonical_page
+    )
     return render(
         request,
         "directory/index.html",
@@ -117,7 +153,13 @@ def index(request):
             "source": source,
             "categories": categories,
             "sources": sources,
-            "query_params": params.urlencode(),
+            "canonical_url": canonical_url,
+            "category_page": None if source else CATEGORY_PAGES.get(category),
+            "all_categories_url": listing_url(**{**active, "category": ""}),
+            "all_sources_url": listing_url(**{**active, "source": ""}),
+            "clear_search_url": listing_url(**{**active, "q": ""}),
+            "previous_url": listing_url(**active, page=page.number - 1),
+            "next_url": listing_url(**active, page=page.number + 1),
             "all_categories": all_categories,
             "all_sources": all_sources,
             "min_stars": stars,
@@ -153,6 +195,7 @@ def detail(request, slug):
         {
             "project": project,
             "related_projects": related_projects,
+            "category_page": CATEGORY_PAGES.get(project.category),
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),
             "show_editor_guide": project.slug in EDITOR_GUIDE_PROJECTS,
             "show_package_guide": has_package_guide(project),

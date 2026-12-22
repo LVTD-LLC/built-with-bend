@@ -1,3 +1,7 @@
+## 2026-12-22
+
+- Give apps, games, developer tools, libraries and research their own pages, such as `/category/libraries/`, each with its own title, description, introduction and guide link. They join the sitemap, and every project listing links to its category. Before this, category views told search engines they were copies of the homepage, and Google was indexing filter and campaign-tag URLs instead. Filter and pagination links no longer carry campaign tags, and `/?category=` links keep working.
+
 ## 2026-12-21
 
 - Retitle the Bend programming language introduction to "Bend 2 Programming Language: What It Is, First Steps, 5 Projects" and rewrite its search description around what Bend 2 is and how to start (browser editor, install check, five projects). Most of its search impressions are for "bend2", "bend 2" and "bend lang", which the old project-gallery title did not answer. The article body is unchanged.

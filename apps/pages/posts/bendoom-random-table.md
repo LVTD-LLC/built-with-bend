@@ -71,4 +71,4 @@ When tracing a replay discrepancy, write down the incoming cursor, the branch ta
 
 **What if a newer Bend rejects the import?** With Bend 2.0.40, our check stopped while parsing the name `Tables.finesine.0` in the imported tables file. It never reached our draw. Recheck the two pins before debugging your arithmetic; changing the expected numbers cannot fix a parse error. This example uses Bend 2, not the older Bend/HVM toolchain described in the [Bend language and project guide](/blog/bend-programming-language).
 
-If you want another project to inspect, browse the [Games category](/?category=games). For this exercise, use the Bendoom listing that links to **eliesgalvira/bendoom**: the import path and table names above refer to that repository and revision.
+If you want another project to inspect, browse the [Games category](/category/games/). For this exercise, use the Bendoom listing that links to **eliesgalvira/bendoom**: the import path and table names above refer to that repository and revision.

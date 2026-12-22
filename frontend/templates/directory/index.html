@@ -1,12 +1,14 @@
 {% extends "directory/base.html" %}
+{% block title %}{% if category_page %}{{ category_page.heading }}{% if page.number > 1 %}, page {{ page.number }}{% endif %} — Built with Bend{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block description %}{% if category_page %}{{ category_page.description }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block meta %}
-    <link rel="canonical"
-          href="{{ public_site_url }}/{% if not is_filtered and sort == 'newest' and page.number > 1 %}?page={{ page.number }}{% endif %}">
+    <link rel="canonical" href="{{ canonical_url }}">
 {% endblock %}
 {% block content %}
     <section class="directory-hero{% if source %} compact{% endif %}">
         <div>
-            {% if source %}<h1>{{ heading }}</h1>{% else %}<h1>{{ total }} build{{ total|pluralize }}.<br>All made with <span>Bend.</span></h1><p>Explore what people are making with Bend 2.{% if not is_filtered and sort == "newest" and page.number == 1 %}<br>New to Bend? <a class="guide-link"
+            {% if source %}<h1>{{ heading }}</h1>{% elif category_page %}<h1>Bend 2 <span>{{ category_page.name }}.</span></h1><p>{{ category_page.intro }}{% if category_page.value != "games" %}<br>A few entries use the original Bend language.{% endif %}<br><a class="guide-link"
+   href="{% url 'blog_post' slug=category_page.guide_slug %}">{{ category_page.guide_text }} →</a></p>{% else %}<h1>{{ total }} build{{ total|pluralize }}.<br>All made with <span>Bend.</span></h1><p>Explore what people are making with Bend 2.{% if not is_filtered and sort == "newest" and page.number == 1 %}<br>New to Bend? <a class="guide-link"
     href="{% url 'blog_post' slug='bend-programming-language' %}">Explore five Bend 2 projects →</a>{% endif %}</p>{% endif %}
         </div>
         {% if not source %}<a class="language-note"
@@ -21,10 +23,10 @@
         <aside class="directory-sidebar" aria-label="Project types and sponsors">
             <nav class="type-filters" aria-label="Filter by project type">
                 <a class="type-filter{% if not category %} active{% endif %}"
-                   href="{% querystring category=None page=None %}"
+                   href="{{ all_categories_url }}"
                    {% if not category %} aria-current="true"{% endif %}><span>▦ &nbsp; All builds</span><span>{{ all_categories }}</span></a>
-                {% for value,label,count in categories %}<a class="type-filter{% if category == value %} active{% endif %}"
-   href="{% querystring category=value page=None %}"
+                {% for value,label,count,url in categories %}<a class="type-filter{% if category == value %} active{% endif %}"
+   href="{{ url }}"
    {% if category == value %} aria-current="true"{% endif %}><span>{{ label }}</span><span>{{ count }}</span></a>{% endfor %}
             </nav>
             {% include "directory/sponsors.html" %}
@@ -33,16 +35,18 @@
         <section class="catalog" aria-label="Project collection">
             <nav class="source-filters" aria-label="Filter by source">
                 <a class="source-filter{% if not source %} active{% endif %}"
-                   href="{% querystring source=None page=None %}"
+                   href="{{ all_sources_url }}"
                    {% if not source %} aria-current="true"{% endif %}>All <span>{{ all_sources }}</span></a>
-                {% for value,label,count in sources %}<a class="source-filter{% if source == value %} active{% endif %}"
-   href="{% querystring source=value page=None %}"
+                {% for value,label,count,url in sources %}<a class="source-filter{% if source == value %} active{% endif %}"
+   href="{{ url }}"
    {% if source == value %} aria-current="true"{% endif %}>{{ label }} <span>{{ count }}</span></a>{% endfor %}
             </nav>
-            <form class="catalog-controls" method="get">
+            <form class="catalog-controls"
+                  action="{% url 'directory:index' %}"
+                  method="get">
                 {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
                 {% if source %}<input type="hidden" name="source" value="{{ source }}">{% endif %}
-                {% if q %}<input type="hidden" name="q" value="{{ q }}"><span class="search-summary">Results for “{{ q }}” <a href="{% querystring q=None page=None %}">Clear search</a></span>{% endif %}
+                {% if q %}<input type="hidden" name="q" value="{{ q }}"><span class="search-summary">Results for “{{ q }}” <a href="{{ clear_search_url }}">Clear search</a></span>{% endif %}
                 <div class="metric-control">
                     <label for="min-stars">Min. stars</label><input id="min-stars"
        type="number"
@@ -88,7 +92,7 @@
                         </article>
                     {% endfor %}
                 </div>
-                {% if page.has_other_pages %}<nav class="pagination" aria-label="Pagination">{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← Previous</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next →</a>{% endif %}</nav>{% endif %}
+                {% if page.has_other_pages %}<nav class="pagination" aria-label="Pagination">{% if page.has_previous %}<a href="{{ previous_url }}">← Previous</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="{{ next_url }}">Next →</a>{% endif %}</nav>{% endif %}
 {% else %}<div class="empty">{% if is_filtered %}<h2>No builds match just yet.</h2><p>Try another search or lower the minimum stars or likes.<br>Builds without a known count are excluded by minimum-count filters.</p><a class="button" href="{% url 'directory:index' %}">See all builds</a>{% else %}<h2>Every collection starts with one build.</h2><p>Made something with Bend 2? Share it here.</p><a class="button" href="{% url 'directory:submit' %}">Submit the first build ↗</a>{% endif %}</div>{% endif %}
     </section>
     </div>

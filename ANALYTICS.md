@@ -3,7 +3,7 @@
 This project uses PostHog for product analytics, enabled automatically for
 anonymous visitors and signed-in users when `POSTHOG_API_KEY` is configured.
 There is no opt-in banner. DOM autocapture is disabled, and pageviews are emitted
-manually only for the allowlisted marketing, auth, blog, and docs routes in
+manually only for the allowlisted directory, marketing, auth, blog, and docs routes in
 `apps/core/context_processors.py`.
 
 ## Privacy contract

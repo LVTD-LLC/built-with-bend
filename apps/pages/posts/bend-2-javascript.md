@@ -202,7 +202,7 @@ These directory entries use Bend's JavaScript output in different ways. We read 
 - **A page that runs Bend:** [Signal Workbench](/projects/signal-workbench/) runs Bend 2 code compiled to JavaScript in its exact-transform page.
 - **A browser runtime layer:** [bend-frp](/projects/bend-frp/) represents views and effects as data and uses a JavaScript runtime to patch the DOM.
 
-Check the Bend version each project pins before copying a command. For more, browse the [library category](/?category=libraries) or the [developer tools category](/?category=tools).
+Check the Bend version each project pins before copying a command. For more, browse the [library category](/category/libraries/) or the [developer tools category](/category/tools/).
 
 ## Checklist before you ship a Bend module to JavaScript
 
