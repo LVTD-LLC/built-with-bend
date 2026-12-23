@@ -2,7 +2,7 @@
 title: "Bend 2 From JavaScript: What Crosses the Boundary"
 description: "Compile Bend 2 functions to an ES module, call them from Node and bundle a page. Tested checks for numbers, Booleans, arrays and deep recursion."
 published_at: 2026-12-09
-updated_at: 2026-12-19
+updated_at: 2026-12-23
 author: Built with Bend
 keywords: [Bend 2 JavaScript, Bend 2 ES module, Bend mjs, Bend page bundle, call Bend from JavaScript]
 topics: [Bend 2, JavaScript, Web]
@@ -201,6 +201,8 @@ These directory entries use Bend's JavaScript output in different ways. We read 
 - **A decision kernel in an app:** [kami-press](/projects/kami-press/) compiles its laws and proofs into a generated `.mjs` kernel. Its [README](https://github.com/audreyt/kami-press/blob/381dea19df39541c480501a0e82ffa2d110fd0a5/README.md) pins Bend 2.0.16, so its output may differ from what 2.0.40 produces.
 - **A page that runs Bend:** [Signal Workbench](/projects/signal-workbench/) runs Bend 2 code compiled to JavaScript in its exact-transform page.
 - **A browser runtime layer:** [bend-frp](/projects/bend-frp/) represents views and effects as data and uses a JavaScript runtime to patch the DOM.
+
+If you are building a game, the [Bend 2 game tutorial](/blog/bend-2-game) keeps its rules in functions you can export this way, although its own window needs a native build.
 
 Check the Bend version each project pins before copying a command. For more, browse the [library category](/category/libraries/) or the [developer tools category](/category/tools/).
 

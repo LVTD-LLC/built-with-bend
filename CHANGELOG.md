@@ -1,3 +1,7 @@
+## 2026-12-23
+
+- Publish a tested tutorial for making a small game in Bend 2 with `App.run`: rules as pure functions, a clock-based step that plays the same at 60 Hz and 120 Hz, drawing, scripted tests with `App.play` that need no window, two proved rules, the errors we hit, and why three directory games open the window themselves. The Bendoom random table and JavaScript guides link to it.
+
 ## 2026-12-22
 
 - Give apps, games, developer tools, libraries and research their own pages, such as `/category/libraries/`, each with its own title, description, introduction and guide link. They join the sitemap, and every project listing links to its category. Before this, category views told search engines they were copies of the homepage, and Google was indexing filter and campaign-tag URLs instead. Filter and pagination links no longer carry campaign tags, and `/?category=` links keep working.

@@ -61,6 +61,8 @@ def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client
         ("bend-2-package-imports", "2026-10-18", "bend-2-editor-tools"),
         ("bend-2-javascript", "2026-12-09", "bend-2-cpu-parallelism"),
         ("bend-2-custom-effects", "2026-12-16", "bend-2-javascript"),
+        ("bend-2-game", "2026-12-23", "bendoom-random-table"),
+        ("bend-2-game", "2026-12-23", "bend-2-javascript"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-programming-language"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-2-cpu-parallelism"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-2-http-server"),
