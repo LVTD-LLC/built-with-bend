@@ -1,5 +1,6 @@
 ## 2026-12-23
 
+- Turn the blog index into a page of Bend 2 tutorials and guides: a title and description that say what it holds instead of describing the project directory, and guides grouped by what a reader wants to do (start, build, prove, experiment) with links to each group. A new post appears first, under "Latest", until it is given a group. Articles link back to it by that name; their text and URLs are unchanged.
 - Publish a tested tutorial for making a small game in Bend 2 with `App.run`: rules as pure functions, a clock-based step that plays the same at 60 Hz and 120 Hz, drawing, scripted tests with `App.play` that need no window, two proved rules, the errors we hit, and why three directory games open the window themselves. The Bendoom random table and JavaScript guides link to it.
 
 ## 2026-12-22

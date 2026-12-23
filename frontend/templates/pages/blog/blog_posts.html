@@ -1,6 +1,6 @@
 {% extends "base_landing.html" %}
 {% load static %}
-{% block title %}{{ blog_title }}{% endblock %}
+{% block title %}{{ blog_title }} — Built with Bend{% endblock %}
 {% block description %}{{ blog_description }}{% endblock %}
 {% block meta %}
     <meta name="robots" content="index, follow" />
@@ -11,23 +11,38 @@
     <div class="blog-page container px-4 py-8 mx-auto md:relative">
         <div class="mx-auto max-w-3xl">
             <h1 class="mb-4 text-3xl font-bold text-center">{{ blog_title }}</h1>
-            <p class="mb-8 text-center blog-muted">{{ blog_description }}</p>
-            {% if blog_posts %}
-                <div class="space-y-4">
-                    {% for post in blog_posts %}
-                        <a href="{{ post.get_absolute_url }}"
-                           class="block rounded-lg transition duration-150 ease-in-out blog-card">
-                            <article class="p-4">
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm blog-muted">
-                                    <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"M j, Y" }}</time>
-                                    <span>{{ post.reading_time_minutes }} min read</span>
-                                </div>
-                                <h2 class="mt-2 mb-2 text-2xl font-semibold blog-heading">{{ post.title }}</h2>
-                                <p class="blog-muted">{{ post.description }}</p>
-                            </article>
-                        </a>
+            <p class="mb-6 text-center blog-muted">{{ blog_description }}</p>
+            {% if guide_sections %}
+                <nav aria-label="Guide topics"
+                     class="flex flex-wrap gap-x-5 gap-y-2 justify-center mb-10">
+                    {% for group, posts in guide_sections %}
+                        <a href="#{{ group.anchor }}" class="underline blog-link">{{ group.heading }}</a>
                     {% endfor %}
-                </div>
+                </nav>
+                {% for group, posts in guide_sections %}
+                    <section id="{{ group.anchor }}"
+                             aria-labelledby="{{ group.anchor }}-heading"
+                             class="mb-10">
+                        <h2 id="{{ group.anchor }}-heading"
+                            class="px-4 text-2xl font-bold blog-heading">{{ group.heading }}</h2>
+                        <p class="px-4 mt-1 mb-2 blog-muted">{{ group.intro }}</p>
+                        <div class="space-y-2">
+                            {% for post in posts %}
+                                <a href="{{ post.get_absolute_url }}"
+                                   class="block rounded-lg transition duration-150 ease-in-out blog-card">
+                                    <article class="p-4">
+                                        <h3 class="mb-1 text-xl font-semibold blog-heading">{{ post.title }}</h3>
+                                        <p class="blog-muted">{{ post.description }}</p>
+                                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-sm blog-muted">
+                                            <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"M j, Y" }}</time>
+                                            <span>{{ post.reading_time_minutes }} min read</span>
+                                        </div>
+                                    </article>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endfor %}
             {% else %}
                 <p class="text-center blog-muted">No blog posts available at the moment.</p>
             {% endif %}

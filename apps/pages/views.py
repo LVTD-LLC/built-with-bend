@@ -19,13 +19,14 @@ from apps.core.models import Profile
 from apps.core.views import build_absolute_public_url, build_agent_setup_prompt
 from apps.pages.services import (
     BLOG_DESCRIPTION,
-    BLOG_TITLE,
+    BLOG_INDEX_HEADING,
     BlogPostNotFound,
     BlogPostValidationError,
     blog_index_schema,
     blog_index_url,
     blog_post_schema,
     get_blog_post,
+    group_blog_posts,
     json_ld,
     list_blog_posts,
 )
@@ -123,9 +124,9 @@ def blog_posts_view(request):
         request,
         "pages/blog/blog_posts.html",
         {
-            "blog_title": BLOG_TITLE,
+            "blog_title": BLOG_INDEX_HEADING,
             "blog_description": BLOG_DESCRIPTION,
-            "blog_posts": blog_posts,
+            "guide_sections": group_blog_posts(blog_posts),
             "canonical_url": blog_index_url(),
             "schema_json": json_ld(blog_index_schema(blog_posts)),
         },
