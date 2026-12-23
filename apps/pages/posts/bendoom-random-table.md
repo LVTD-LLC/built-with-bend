@@ -2,6 +2,7 @@
 title: "How Bendoom’s Random Table Works"
 description: "Run a six-value Bend 2 probe against Bendoom’s random table. See why a valid lookup and an out-of-range lookup can both return zero."
 published_at: 2026-11-25
+updated_at: 2026-12-23
 author: Built with Bend
 keywords: [Bendoom random table, Doom P_Random, Bend 2 examples]
 topics: [Bend 2, Game development, Testing]
@@ -71,4 +72,4 @@ When tracing a replay discrepancy, write down the incoming cursor, the branch ta
 
 **What if a newer Bend rejects the import?** With Bend 2.0.40, our check stopped while parsing the name `Tables.finesine.0` in the imported tables file. It never reached our draw. Recheck the two pins before debugging your arithmetic; changing the expected numbers cannot fix a parse error. This example uses Bend 2, not the older Bend/HVM toolchain described in the [Bend language and project guide](/blog/bend-programming-language).
 
-If you want another project to inspect, browse the [Games category](/category/games/). For this exercise, use the Bendoom listing that links to **eliesgalvira/bendoom**: the import path and table names above refer to that repository and revision.
+To write a small game of your own and test it with scripted input, follow the [Bend 2 game tutorial](/blog/bend-2-game). If you want another project to inspect, browse the [Games category](/category/games/). For this exercise, use the Bendoom listing that links to **eliesgalvira/bendoom**: the import path and table names above refer to that repository and revision.
