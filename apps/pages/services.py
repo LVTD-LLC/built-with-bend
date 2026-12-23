@@ -19,13 +19,70 @@ from django.utils.dateparse import parse_date, parse_datetime
 logger = logging.getLogger(__name__)
 
 BLOG_TITLE = "Built with Bend Blog"
-BLOG_DESCRIPTION = "A human-reviewed directory of apps, sites, and projects built with Bend 2."
+BLOG_INDEX_HEADING = "Bend 2 tutorials and guides"
+BLOG_DESCRIPTION = (
+    "Bend 2 tutorials for first steps, games, HTTP servers, files, JavaScript, C and proofs, "
+    "with commands, errors we hit and compiler versions."
+)
 BLOG_DEFAULT_AUTHOR = "LVTD, LLC"
 BLOG_DEFAULT_AUTHOR_URL = "https://lvtd.dev"
 BLOG_DEFAULT_IMAGE_URL = "/static/social/blog.png"
 BLOG_MARKDOWN_EXTENSIONS = ["fenced_code", "tables"]
 BLOG_REQUIRED_FRONTMATTER = ("title", "description", "published_at")
 BLOG_SLUG_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+@dataclass(frozen=True)
+class GuideGroup:
+    anchor: str
+    heading: str
+    intro: str
+    slugs: tuple[str, ...] = ()
+
+
+# Reading order for /blog/. Posts not listed here appear first, under "Latest".
+GUIDE_GROUPS = (
+    GuideGroup(
+        anchor="start-here",
+        heading="Start here",
+        intro="See what Bend 2 is, set up an editor and import other people's code.",
+        slugs=(
+            "bend-programming-language",
+            "bend-2-editor-tools",
+            "bend-2-package-imports",
+            "bend-1-vs-bend-2",
+        ),
+    ),
+    GuideGroup(
+        anchor="build",
+        heading="Build something",
+        intro="Make a game or a server, read and write files, and connect Bend to JavaScript or C.",
+        slugs=(
+            "bend-2-game",
+            "bend-2-http-server",
+            "bend-2-file-io",
+            "bend-2-javascript",
+            "bend-2-custom-effects",
+        ),
+    ),
+    GuideGroup(
+        anchor="proofs",
+        heading="Write and check proofs",
+        intro="State a law, prove it, and see what real projects have proved.",
+        slugs=("bend-2-proof-workflow", "bend-2-formal-verification"),
+    ),
+    GuideGroup(
+        anchor="small-experiments",
+        heading="Try small experiments",
+        intro="Short programs that show how parallel calls, map lookups and a real game behave.",
+        slugs=("bend-2-cpu-parallelism", "bend-2-map-lookup", "bendoom-random-table"),
+    ),
+)
+LATEST_GUIDES = GuideGroup(
+    anchor="latest",
+    heading="Latest",
+    intro="Our newest posts.",
+)
 
 
 class BlogPostNotFound(Exception):
@@ -201,6 +258,16 @@ def list_blog_posts() -> list[BlogPost]:
                 },
             )
     return sorted(posts, key=lambda post: (post.published_at, post.slug), reverse=True)
+
+
+def group_blog_posts(posts: list[BlogPost]) -> list[tuple[GuideGroup, list[BlogPost]]]:
+    """Arrange posts by reader task; a new post stays visible before it is grouped."""
+    by_slug = {post.slug: post for post in posts}
+    grouped_slugs = {slug for group in GUIDE_GROUPS for slug in group.slugs}
+    sections = [(LATEST_GUIDES, [post for post in posts if post.slug not in grouped_slugs])]
+    for group in GUIDE_GROUPS:
+        sections.append((group, [by_slug[slug] for slug in group.slugs if slug in by_slug]))
+    return [(group, group_posts) for group, group_posts in sections if group_posts]
 
 
 def get_blog_post(slug: str) -> BlogPost:

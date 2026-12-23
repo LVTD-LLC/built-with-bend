@@ -38,6 +38,10 @@ language link and leave filtered/search/paginated views focused on the catalog.
 Expose Blog in the main navigation on desktop and mobile. Guides are not linked
 from the public footer; existing documentation URLs remain available.
 
+The blog index is titled "Bend 2 tutorials and guides" and groups posts by reader
+task, in the order set by `GUIDE_GROUPS` in `apps/pages/services.py`. Posts without
+a group show first, under Latest.
+
 Keep long-form posts in a centered reading column. Blog prose, metadata and
 listing hover states use the directory color variables in both themes. The
 article template supplies the H1; Markdown bodies start below it.

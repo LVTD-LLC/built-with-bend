@@ -8,7 +8,12 @@ from django.contrib.sitemaps.views import sitemap as sitemap_view
 from django.core.checks import run_checks
 from django.urls import reverse
 
-from apps.pages.services import BLOG_DEFAULT_IMAGE_URL, get_blog_post, list_blog_posts
+from apps.pages.services import (
+    BLOG_DEFAULT_IMAGE_URL,
+    GUIDE_GROUPS,
+    get_blog_post,
+    list_blog_posts,
+)
 from built_with_bend.sitemaps import BlogSitemap, sitemaps
 
 pytestmark = pytest.mark.django_db
@@ -42,6 +47,38 @@ def test_blog_index_renders_empty_state(client, blog_posts_dir):
     assert f'property="og:image" content="{escaped_default_image_url}"' in content
     assert 'name="twitter:card" content="summary_large_image"' in content
     assert f'name="twitter:image" content="{escaped_default_image_url}"' in content
+
+
+def test_blog_index_groups_every_checked_in_guide_once(client, settings):
+    settings.SITE_URL = "https://builtwithbend.com"
+    content = client.get(reverse("blog_posts")).content.decode()
+
+    assert "<title>Bend 2 tutorials and guides — Built with Bend</title>" in content
+    assert 'property="og:title" content="Bend 2 tutorials and guides"' in content
+    assert content.count("<h1") == 1
+    slugs = [slug for group in GUIDE_GROUPS for slug in group.slugs]
+    assert len(slugs) == len(set(slugs))
+    assert set(slugs) <= {post.slug for post in list_blog_posts()}
+    for post in list_blog_posts():
+        assert content.count(f'href="{post.get_absolute_url()}"') == 1
+    for group in GUIDE_GROUPS:
+        assert f'href="#{group.anchor}"' in content
+        assert f'<section id="{group.anchor}"' in content
+
+
+def test_blog_index_shows_an_ungrouped_post_first(client, blog_posts_dir):
+    for slug, title in (("bend-2-game", "Grouped guide"), ("brand-new", "Brand new guide")):
+        write_post(
+            blog_posts_dir,
+            slug,
+            {"title": title, "description": "Summary.", "published_at": "2026-12-23"},
+            "Body.",
+        )
+    content = client.get(reverse("blog_posts")).content.decode()
+
+    assert content.index("Brand new guide</h3>") < content.index("Grouped guide</h3>")
+    assert '<section id="latest"' in content
+    assert '<section id="proofs"' not in content
 
 
 def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client):
