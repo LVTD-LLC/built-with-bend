@@ -49,6 +49,17 @@ JAVASCRIPT_GUIDE_PROJECTS = frozenset(
 )
 JAVASCRIPT_GUIDE_ADDED_AT = datetime(2026, 12, 10, tzinfo=UTC)
 
+# Bend 2 listings mapped in /blog/bend-2-advent-of-code (December 24, 2026 tests).
+# The guide also names advent-of-code-day-12-in-bend, which is written in Bend 1.
+ADVENT_GUIDE_PROJECTS = frozenset(
+    {
+        "advent-of-bend-2026-larok00",
+        "advent-of-code-2026-in-bend-josepedrodias",
+        "advent-of-code-in-bend-2",
+    }
+)
+ADVENT_GUIDE_ADDED_AT = datetime(2026, 12, 24, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -97,6 +108,10 @@ def verification_guide_checked_at(project):
 
 def has_javascript_guide(project):
     return project.slug in JAVASCRIPT_GUIDE_PROJECTS
+
+
+def has_advent_guide(project):
+    return project.slug in ADVENT_GUIDE_PROJECTS
 
 
 def has_ezmcp_first_use(project):

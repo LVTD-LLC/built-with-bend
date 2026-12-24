@@ -100,6 +100,8 @@ def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client
         ("bend-2-custom-effects", "2026-12-16", "bend-2-javascript"),
         ("bend-2-game", "2026-12-23", "bendoom-random-table"),
         ("bend-2-game", "2026-12-23", "bend-2-javascript"),
+        ("bend-2-advent-of-code", "2026-12-24", "bend-2-file-io"),
+        ("bend-2-advent-of-code", "2026-12-24", "bend-2-map-lookup"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-programming-language"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-2-cpu-parallelism"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-2-http-server"),

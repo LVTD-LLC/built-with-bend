@@ -11,6 +11,7 @@ from .discovery import (
     has_bend2_discovery,
 )
 from .editorial import (
+    ADVENT_GUIDE_ADDED_AT,
     BENDO_FIRST_USE_ADDED_AT,
     BROWSER_EXERCISE_ADDED_AT,
     EDITOR_GUIDE_ADDED_AT,
@@ -25,6 +26,7 @@ from .editorial import (
     NEOVIM_FIRST_USE_ADDED_AT,
     PACKAGE_GUIDE_ADDED_AT,
     RENAMED_SOURCES_CORRECTED_AT,
+    has_advent_guide,
     has_bendo_first_use,
     has_browser_exercise,
     has_ezmcp_first_use,
@@ -65,6 +67,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_neovim_first_use, NEOVIM_FIRST_USE_ADDED_AT),
             (has_verification_guide, verification_guide_checked_at(obj)),
             (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
+            (has_advent_guide, ADVENT_GUIDE_ADDED_AT),
             (has_renamed_source_correction, RENAMED_SOURCES_CORRECTED_AT),
         ):
             if applies(obj):

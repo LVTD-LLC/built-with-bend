@@ -54,8 +54,8 @@ CATEGORY_PAGES = {
                 "A Doom level, voxel worlds, Minesweeper, Snake, chess and several takes on the "
                 "Game of Life."
             ),
-            guide_slug="bendoom-random-table",
-            guide_text="See how Bendoom's random table works",
+            guide_slug="bend-2-game",
+            guide_text="Make a small game in Bend 2",
         ),
         CategoryPage(
             value=Category.TOOL,
