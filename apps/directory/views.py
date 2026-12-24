@@ -14,6 +14,7 @@ from .categories import CATEGORY_PAGES, listing_url
 from .discovery import related_projects as select_related_projects
 from .editorial import (
     EDITOR_GUIDE_PROJECTS,
+    has_advent_guide,
     has_bendo_first_use,
     has_browser_exercise,
     has_ezmcp_first_use,
@@ -201,6 +202,7 @@ def detail(request, slug):
             "show_package_guide": has_package_guide(project),
             "show_verification_guide": has_verification_guide(project),
             "show_javascript_guide": has_javascript_guide(project),
+            "show_advent_guide": has_advent_guide(project),
             "show_browser_exercise": has_browser_exercise(project),
             "show_neovim_first_use": has_neovim_first_use(project),
             "show_ezmcp_first_use": has_ezmcp_first_use(project),

@@ -2,6 +2,7 @@
 title: "Bend 2 Map Lookup: Missing Key or Stored Zero?"
 description: "Test Map.get and Map.has on the same Bend 2 keys. Change the fallback to see which zero was stored, then compare Base with MyLSM’s durable lookup."
 published_at: 2026-12-02
+updated_at: 2026-12-24
 author: Built with Bend
 keywords: [Bend 2 Map.get, Bend 2 Map.has, Bend map lookup]
 topics: [Bend 2, Data structures, Testing]
@@ -65,6 +66,8 @@ Change just `Map.get(Nat, 0n, m, key)` to `Map.get(Nat, 9n, m, key)`. Leave the 
 ```
 
 The stored zero survived; only the missing key picked up the nine. That makes a useful test for configuration readers: pick a stored value equal to your normal fallback, include an absent key, then vary the fallback. If both results change, check the key you inserted and the map you passed into the read. If you mean to treat missing and explicitly zero as equivalent, a single `get` is enough; don’t add a presence check that has no effect on the decision.
+
+Counting how often each line of a file appears is a common use for a map with a zero fallback. The [Advent of Code guide for Bend 2](/blog/bend-2-advent-of-code) has a tested way to get from a long file to those lines.
 
 ## When the value has to survive a restart
 
