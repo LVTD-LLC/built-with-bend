@@ -38,4 +38,5 @@ urlpatterns = [
     path("health/", views.health, name="health"),
     path("health/workers/", views.worker_health, name="worker_health"),
     path("robots.txt", views.robots),
+    path("llms.txt", views.llms_txt, name="llms_txt"),
 ]

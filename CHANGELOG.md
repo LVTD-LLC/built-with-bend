@@ -1,3 +1,7 @@
+## 2026-12-24
+
+- Publish `/llms.txt`, a plain-text map of the site for AI assistants: what the directory is, how many projects it lists, each category page, every guide with its update date, and the submit, newsletter, sponsor, privacy and terms pages. Categories and guides are read from the same sources as the sitemap, so new ones appear without an edit. Every footer links to it.
+
 ## 2026-12-23
 
 - Turn the blog index into a page of Bend 2 tutorials and guides: a title and description that say what it holds instead of describing the project directory, and guides grouped by what a reader wants to do (start, build, prove, experiment) with links to each group. A new post appears first, under "Latest", until it is given a group. Articles link back to it by that name; their text and URLs are unchanged.
