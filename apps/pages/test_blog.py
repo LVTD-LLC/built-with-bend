@@ -406,3 +406,23 @@ def test_intro_guide_title_and_description_name_bend_2_and_first_steps(client):
     assert f"<title>{title} | Built with Bend Blog</title>" in content
     assert f'content="{description}"' in content
     assert len(description) <= 155
+
+
+def test_blog_article_turns_off_typography_backticks(client, blog_posts_dir):
+    write_post(
+        blog_posts_dir,
+        "inline-code",
+        {
+            "title": "Inline code",
+            "description": "Code in a sentence.",
+            "published_at": "2026-12-24",
+        },
+        "Run `bend day.bend` now.",
+    )
+
+    content = client.get(reverse("blog_post", args=["inline-code"])).content.decode()
+
+    assert "<code>bend day.bend</code>" in content
+    article_class = re.search(r'data-article-body\s+class="([^"]*)"', content)[1].split()
+    assert "prose-code:before:content-none" in article_class
+    assert "prose-code:after:content-none" in article_class
