@@ -306,6 +306,15 @@ def robots(request):
 
 
 @require_safe
+def llms_txt(request):
+    from .llms import render_llms_txt
+
+    response = HttpResponse(render_llms_txt(), content_type="text/plain; charset=utf-8")
+    response["Cache-Control"] = "public, max-age=3600"
+    return response
+
+
+@require_safe
 def project_image(request, slug):
     from django.utils.http import parse_etags
 
