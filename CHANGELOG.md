@@ -1,5 +1,6 @@
 ## 2026-12-24
 
+- Turn `/llms.txt` into instructions for AI agents: how to search the directory by URL with every filter and its accepted values, what a project page contains, which sources to cite, that the site covers Bend 2 rather than Bend 1, and that sponsor links are paid and separate from listings. It no longer lists categories and guides as links.
 - Publish `/llms.txt`, a plain-text map of the site for AI assistants: what the directory is, how many projects it lists, each category page, every guide with its update date, and the submit, newsletter, sponsor, privacy and terms pages. Categories and guides are read from the same sources as the sitemap, so new ones appear without an edit. Every footer links to it.
 
 ## 2026-12-23
