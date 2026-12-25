@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 EDITOR_GUIDE_PROJECTS = frozenset({"bend2-lsp", "bend-2-for-vs-code-nuxyel"})
 EDITOR_GUIDE_ADDED_AT = datetime(2026, 10, 13, tzinfo=UTC)
 
-# Listings mapped in /blog/bend-2-formal-verification (December 7, 2026 rerun).
+# Listings mapped in /blog/bend-2-formal-verification (December 7 and 25, 2026 reruns).
 VERIFICATION_GUIDE_PROJECTS = frozenset(
     {
         "bean",
@@ -15,6 +15,7 @@ VERIFICATION_GUIDE_PROJECTS = frozenset(
         "bend-orm",
         "bend2lean",
         "bend2legalinspector",
+        "bend2rattle",
         "bendverify",
         "flashprove-verifier-in-bend-2",
         "lawful-arrays",
@@ -32,9 +33,31 @@ VERIFICATION_GUIDE_PROJECTS = frozenset(
         "verified-application-harness",
     }
 )
-VERIFICATION_GUIDE_ADDED_AT = datetime(2026, 12, 8, tzinfo=UTC)
-# bend-orm was checked on Bend 2.0.41 and added to the guide on December 14, 2026.
-VERIFICATION_GUIDE_UPDATED_AT = {"bend-orm": datetime(2026, 12, 14, tzinfo=UTC)}
+# The note on these listings gained the Bend 2.0.41 results on December 25, 2026.
+VERIFICATION_GUIDE_CHECKED_AT = datetime(2026, 12, 25, tzinfo=UTC)
+
+# Listings whose text or source links were corrected by migration 0014.
+SOURCES_REFRESHED_PROJECTS = frozenset(
+    {
+        "bend-2-life",
+        "bend-libm",
+        "bend-lint",
+        "bend-net",
+        "bend-partition",
+        "bend-qt",
+        "bend-svg-studio",
+        "bend-tar",
+        "bendbis",
+        "bendquest",
+        "bwf-bend-web-framework",
+        "el-cubo-de-edgar",
+        "eureka-engine",
+        "gladiator-hive-arena",
+        "jonlib",
+        "the-rules",
+    }
+)
+SOURCES_REFRESHED_AT = datetime(2026, 12, 25, tzinfo=UTC)
 
 # Listings mapped in /blog/bend-2-javascript (December 9, 2026 tests).
 JAVASCRIPT_GUIDE_PROJECTS = frozenset(
@@ -102,8 +125,8 @@ def has_verification_guide(project):
     return project.slug in VERIFICATION_GUIDE_PROJECTS
 
 
-def verification_guide_checked_at(project):
-    return VERIFICATION_GUIDE_UPDATED_AT.get(project.slug, VERIFICATION_GUIDE_ADDED_AT)
+def has_refreshed_sources(project):
+    return project.slug in SOURCES_REFRESHED_PROJECTS
 
 
 def has_javascript_guide(project):

@@ -52,7 +52,7 @@ class VerificationGuideTests(TestCase):
 
     def test_sitemap_dates_change_only_for_mapped_listings(self):
         mapped = self.project("metaproof")
-        newer = self.project("bean", published_at=datetime(2026, 12, 9, tzinfo=UTC))
+        newer = self.project("bean", published_at=datetime(2026, 12, 26, tzinfo=UTC))
         unrelated = self.project("bend-ui")
         response = self.client.get("/sitemap.xml")
         self.assertEqual(response.status_code, 200)
@@ -63,28 +63,27 @@ class VerificationGuideTests(TestCase):
             if row.find("s:lastmod", ns) is not None
         }
         for project, expected in (
-            (mapped, "2026-12-08"),
-            (newer, "2026-12-09"),
+            (mapped, "2026-12-25"),
+            (newer, "2026-12-26"),
             (unrelated, "2026-11-01"),
         ):
             self.assertEqual(urls[project.get_absolute_url()], expected)
 
-    def test_bend_orm_addition_has_its_own_date_and_count(self):
+    def test_listing_note_matches_the_guide(self):
         self.assertIn("bend-orm", VERIFICATION_GUIDE_PROJECTS)
+        self.assertIn("bend2rattle", VERIFICATION_GUIDE_PROJECTS)
         orm = self.project("bend-orm", published_at=datetime(2026, 12, 13, tzinfo=UTC))
         response = self.client.get(orm.get_absolute_url())
         self.assertContains(
             response, f"one of {len(VERIFICATION_GUIDE_PROJECTS)} in our formal-verification guide"
         )
-        self.assertContains(response, "checked bend-orm on Bend 2.0.41 on December 14")
-        sitemap = self.client.get("/sitemap.xml").content.decode()
-        self.assertRegex(
-            sitemap,
-            rf"<loc>[^<]*{re.escape(orm.get_absolute_url())}</loc><lastmod>2026-12-14</lastmod>",
-        )
+        self.assertContains(response, "15 pass on 2.0.40 and nine on 2.0.41")
 
-    def test_guide_dates_the_bend_orm_check_and_keeps_the_original_batch(self):
+    def test_guide_keeps_both_dated_checks_and_the_fix(self):
         post = Path(settings.BASE_DIR, "apps/pages/posts", f"{GUIDE_SLUG}.md").read_text()
-        self.assertIn("updated_at: 2026-12-14", post)
+        self.assertIn("updated_at: 2026-12-25", post)
         self.assertIn("ea65bba42cb3fbdc77e74b0739d2b3cc750cc219", post)
-        self.assertIn("15 files passed both `--check-only` and `--verdict` on Bend 2.0.40", post)
+        self.assertIn("On Bend 2.0.40, 15 of the 17 files pass. On Bend 2.0.41, nine do.", post)
+        guide = self.client.get(reverse("blog_post", kwargs={"slug": GUIDE_SLUG}))
+        self.assertContains(guide, 'id="nat-div-fix"', count=1)
+        self.assertContains(guide, 'href="#nat-div-fix"', count=2)
