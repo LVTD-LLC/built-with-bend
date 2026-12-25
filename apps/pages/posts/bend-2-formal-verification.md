@@ -33,7 +33,7 @@ Each project has its own scope. The middle column comes from the project's laws 
 | [Stock reservation verification](/projects/stock-reservation-verification-in-bend-2/), AI-altered | The changed function, with two proofs deliberately removed | **Fails on both:** 2 open goals |
 | [ProofPack State](/projects/proofpack-state/) | A finite-set and reachability core for Git object state | **Fails on both:** name clash |
 
-The checked files were `kernel/PROOF.bend` in Proven Mobile Core, `bend/uc1` and `bend/uc2` in the TLA+ study, `v0/` and `v1/` in the stock-reservation project, `examples/taylor/PROOF.bend` in bend2lean, the root `PROOF.bend` in FlashProve, ProofPack and the lawful libraries, and the `PROOF.bend` in the loan and cancellation contracts of RulePin Harness and in each belajar-fv exercise. We ran `--verdict` only on files that passed the ordinary check: each compiler with the kernel from its own release.
+The checked files were `kernel/PROOF.bend` in Proven Mobile Core, `bend/uc1` and `bend/uc2` in the TLA+ study, `v0/` and `v1/` in the stock-reservation project, `examples/taylor/PROOF.bend` in bend2lean, the root `PROOF.bend` in FlashProve, ProofPack and the lawful libraries, and the `PROOF.bend` in the loan and cancellation contracts of RulePin Harness and in each belajar-fv exercise. RulePin Harness has since added a refunds proof, which isn't in this count. We ran `--verdict` only on files that passed the ordinary check: each compiler with the kernel from its own release.
 
 To confirm that `--verdict` actually reached the kernel, we pointed the `BENDTT` environment variable at a small wrapper that logged each call before running the real BendTT binary. Every passing verdict run logged one call, on both dates. Replacing the kernel with `/bin/false` made the same command fail with “BendTT infrastructure: kernel exited 1 without a verdict,” so a pass wasn't produced without the kernel.
 
@@ -50,22 +50,24 @@ All six new failures show the same mismatch. This is the discount proof from bel
 - observed : {Pair.fst(Nat, Nat, Nat.divmod.go(Nat.mul(n, 100n), 99n, 0n, 0n)) == Nat.add(n, 0n) : Nat}
 ```
 
-Up to 2.0.40, `Nat.div(a, b)` was `Pair.fst(Nat, Nat, Nat.divmod(a, b))`: the first half of a quotient and remainder pair. In 2.0.41 it is `Nat.div.go(Nat.divmod(a, b))`, [a change made for speed](https://github.com/bendlang/bend/pull/2173). `Nat.mod` moved from `Pair.snd` to `Nat.mod.go` in the same way. Both versions take the same half of the pair. But when the numbers are variables, the checker compares the names `Pair.fst` and `Nat.div.go`, and they differ. A proof that spells out the old definition stops there.
+Up to 2.0.40, `Nat.div(a, b)` was `Pair.fst(Nat, Nat, Nat.divmod(a, b))`: the first half of a quotient and remainder pair. In 2.0.41 it is `Nat.div.go(Nat.divmod(a, b))`, [a change made for speed](https://github.com/bendlang/bend/pull/2173). `Nat.mod` moved from `Pair.snd` to `Nat.mod.go` in the same way. Both versions take the same half of the pair. But with variables instead of numbers, the checker can't work out the pair, so it treats `Pair.fst` and `Nat.div.go` as different functions. A proof that spells out the old definition stops there.
 
 To fix your proof, use the new names wherever you take apart a pair that comes from `Nat.divmod` or `Nat.divmod.go`:
 
 ```python
 # Checks on Bend 2.0.40
-Pair.fst(Nat, Nat, Nat.divmod.go(n, 99n, d, 0n))
+Pair.fst(Nat, Nat, Nat.divmod.go(n, m, d, r))
+Pair.snd(Nat, Nat, Nat.divmod.go(n, m, d, r))
 
 # Checks on Bend 2.0.41
-Nat.div.go(Nat.divmod.go(n, 99n, d, 0n))
+Nat.div.go(Nat.divmod.go(n, m, d, r))
+Nat.mod.go(Nat.divmod.go(n, m, d, r))
 ```
 
-We tried this on local copies and changed no laws:
+We tried this on local copies and changed nothing in any `LAWS.bend`:
 
 - **Three files needed only that edit:** three lines in belajar-fv's discount proof, two in FlashProve and four in lawful-words. All three then passed `--check-only` and `--verdict` on 2.0.41.
-- **Three import lawful-words from BendHub.** With that package fixed, lawful-arrays and lawful-bytes passed `--check-only` as they are. lawful-fields also needed one line of its own.
+- **Three import lawful-words from BendHub.** We edited our local copy of that package. lawful-arrays and lawful-bytes then passed both checks as they are, and lawful-fields needed one more line of its own. If your proof imports lawful-words, it needs a fixed release of the package.
 
 The edited files no longer check on 2.0.40, which has no `Nat.div.go`. So tell readers which compiler your proofs need. FlashProve already pins 2.0.40, and belajar-fv's README says it was tested on 2.0.40, so following their instructions still works.
 
@@ -119,7 +121,7 @@ Error:
 
 ## Added December 25: sending Bend laws to Rattle
 
-[bend2rattle](/projects/bend2rattle/) released version 0.1.0 on December 25. It translates a Bend 2 program and its laws into [Rattle](https://github.com/anthropics/rattle), a Rust-like language that proves code down to the bytes of an x86-64 executable. With `--read-back`, it asks Bend to prove that the translation says the same as your program, and writes nothing if Bend can't.
+[bend2rattle](/projects/bend2rattle/) released version 0.1.0 on December 25. It translates a Bend 2 program and its laws into [Rattle](https://github.com/anthropics/rattle), a Rust-like language that can prove properties of the compiled x86-64 program itself. With `--read-back`, it asks Bend to prove that the translation says the same as your program, and writes nothing if Bend can't.
 
 We gave it ten sets of laws and proofs: the nine files that pass on 2.0.41, plus bend-orm.
 
@@ -127,9 +129,13 @@ We gave it ten sets of laws and proofs: the nine files that pass on 2.0.41, plus
 | --- | --- |
 | Translated, and confirmed by `--read-back` | Both files from the TLA+ and Bend 2 study, 75 laws in total |
 | Translated, but refused by `--read-back` | The original stock reservation (10 laws) and bend2lean's Taylor example (4 laws) |
-| Not translated | Proven Mobile Core, both RulePin Harness files, belajar-fv's withdrawal proof, lawful-halves and bend-orm |
+| Laws not translated | Proven Mobile Core, both RulePin Harness files, belajar-fv's withdrawal proof, lawful-halves and bend-orm |
 
-The refusals name the first law that doesn't fit. In Proven Mobile Core, belajar-fv and lawful-halves, that law says some value exists. The RulePin Harness laws state several conclusions at once, and the message asks for one law per conclusion. A refusal says nothing about whether the law is true.
+A `--read-back` refusal doesn't show that a translation is wrong, only that Bend couldn't confirm it.
+
+When bend2rattle can't translate a set of laws, it names the first one that doesn't fit. In Proven Mobile Core, belajar-fv and lawful-halves, that law says some value exists. The RulePin Harness laws state several conclusions at once, and the message asks for one law per conclusion. bend-orm's first law has a form that bend2rattle doesn't support. None of this says whether a law is true.
+
+The programs themselves did better. Without their laws, the code behind both RulePin Harness files, the withdrawal proof and bend-orm translated, and `--read-back` confirmed it. lawful-halves translated only in part, because most of its functions are generic.
 
 We stopped before Rattle's own proofs. They need x86-64 Linux and a Rattle compiler, which [Rattle's README](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source) says takes four to six hours to build. So the table shows which laws translate, not which ones Rattle proves.
 

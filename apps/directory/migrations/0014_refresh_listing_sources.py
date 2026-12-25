@@ -3,7 +3,7 @@
 Checked on 2026-12-25 by opening every source link on every published listing:
 - Hedronite/rust-tops removed Bend on 2026-12-04 and monotykamary/reflex replaced its Bend
   daemon with TypeScript on 2026-11-24. Neither has a Bend file left, so both are archived.
-- jonathanperis/jonlib became Fletch, written in Blood, on 2026-12-24. Its Bend 2 version is
+- jonathanperis/jonlib restarted in Blood on 2026-12-24 and was renamed Fletch on 2026-12-25. Its Bend 2 version is
   kept at the archive/bend2 tag, so the listing describes and links to that tag.
 - bend2rattle 0.1.0 translates far more of Bend than the listing said (reported by its author).
 - Five repositories were renamed. Links follow the new names, and so do three titles.
@@ -163,8 +163,8 @@ DESCRIPTIONS = {
     "bend2rattle": (
         "Translates a subset of Bend 2 into Rattle source and AnTT specifications. Its Bend "
         "emission core generates code, and a manifest maps supplied laws to their targets.",
-        "Translates Bend 2 programs and their laws into Rattle, a Rust-like language that proves "
-        "code down to the bytes of an x86-64 executable. With --read-back, Bend has to prove that "
+        "Translates Bend 2 programs and their laws into Rattle, a Rust-like language that can "
+        "prove properties of the compiled x86-64 program itself. With --read-back, Bend has to prove that "
         "the translation says the same as your program, or nothing is written.\n\n"
         "Version 0.1.0 is made for Bend 2.0.41. Its README reports that 1,372 of the 1,388 "
         "runnable programs in Bend's own repository translate, and that --read-back confirms "
@@ -178,8 +178,8 @@ DESCRIPTIONS = {
         "shapes, images, text, audio, 3D models, cameras and input, and its README reports Bend "
         "versions of all 223 raylib examples.\n\n"
         "The Bend 2 version is no longer developed. On December 24, 2026 the author restarted "
-        "the project in another language, Blood, and renamed it Fletch. The Bend code is kept at "
-        "the archive/bend2 tag, which the links here open.",
+        "the project in another language, Blood, and renamed it Fletch a day later. The Bend code "
+        "is kept at the archive/bend2 tag, which the links here open.",
     ),
     "bend-tar": (
         "A command-line archiver written in Bend that creates, lists, and extracts ustar "
