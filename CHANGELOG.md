@@ -1,3 +1,11 @@
+## 2026-12-25
+
+- Rerun the 17 proof files in the formal verification guide on Bend 2.0.40 and 2.0.41. Fifteen pass on 2.0.40 and nine on 2.0.41, because Bend 2.0.41 changed how `Nat.div` and `Nat.mod` are defined. The guide shows the error, the edit that fixes it and how it did on six projects' proofs. It also covers bend2rattle 0.1.0: which laws from ten proof files it translates. The proof workflow guide links to the fix.
+- Update the bend2rattle listing for its 0.1.0 release (#101).
+- Archive Rust Testing and Optimization Protocol Suite and Reflex, which no longer contain any Bend. Jonlib's listing now describes and links to its preserved Bend 2 version, because the project restarted in another language.
+- Follow five renamed repositories: Gralha Tar (was Bend Tar), RulePin Harness (was Verified Application Harness), El cubo de Leo (was El cubo de Edgar), The Rules and FlashProve Verifier. Page addresses stay the same.
+- Replace 16 source links on listings that opened a "not found" page because files had been moved or removed.
+
 ## 2026-12-24
 
 - Stop showing stray backticks around inline code in blog articles. The typography styles added them; the article text never contained them.

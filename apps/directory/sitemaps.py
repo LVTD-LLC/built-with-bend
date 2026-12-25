@@ -26,6 +26,8 @@ from .editorial import (
     NEOVIM_FIRST_USE_ADDED_AT,
     PACKAGE_GUIDE_ADDED_AT,
     RENAMED_SOURCES_CORRECTED_AT,
+    SOURCES_REFRESHED_AT,
+    VERIFICATION_GUIDE_CHECKED_AT,
     has_advent_guide,
     has_bendo_first_use,
     has_browser_exercise,
@@ -37,9 +39,9 @@ from .editorial import (
     has_mylsm_correction,
     has_neovim_first_use,
     has_package_guide,
+    has_refreshed_sources,
     has_renamed_source_correction,
     has_verification_guide,
-    verification_guide_checked_at,
 )
 from .models import Project
 
@@ -60,12 +62,13 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def content_lastmod(self, obj):
         for applies, checked_at in (
+            (has_refreshed_sources, SOURCES_REFRESHED_AT),
             (has_mylsm_correction, MYLSM_SOURCE_PATH_ADDED_AT),
             (has_ezmcp_first_use, EZMCP_FIRST_USE_ADDED_AT),
             (has_bendo_first_use, BENDO_FIRST_USE_ADDED_AT),
             (has_knot_first_use, KNOT_FIRST_USE_ADDED_AT),
             (has_neovim_first_use, NEOVIM_FIRST_USE_ADDED_AT),
-            (has_verification_guide, verification_guide_checked_at(obj)),
+            (has_verification_guide, VERIFICATION_GUIDE_CHECKED_AT),
             (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
             (has_advent_guide, ADVENT_GUIDE_ADDED_AT),
             (has_renamed_source_correction, RENAMED_SOURCES_CORRECTED_AT),
