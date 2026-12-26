@@ -216,7 +216,7 @@ def load_blog_post(path: Path, *, content_dir: Path | None = None) -> BlogPost:
     robots = _coerce_string(metadata.get("robots", "index, follow"), "robots")
 
     content = post.content.strip()
-    html = markdown.markdown(content, extensions=BLOG_MARKDOWN_EXTENSIONS)
+    html = scrollable_tables(markdown.markdown(content, extensions=BLOG_MARKDOWN_EXTENSIONS))
 
     return BlogPost(
         slug=slug,
@@ -238,6 +238,16 @@ def load_blog_post(path: Path, *, content_dir: Path | None = None) -> BlogPost:
         robots=robots,
         source_path=path,
     )
+
+
+def scrollable_tables(html: str) -> str:
+    """Let wide tables scroll sideways on phones instead of breaking words apart.
+
+    Tables in fenced code are escaped by Markdown, so they never match.
+    """
+    return html.replace(
+        "<table>", '<div class="blog-table" role="region" aria-label="Table" tabindex="0"><table>'
+    ).replace("</table>", "</table></div>")
 
 
 def list_blog_posts() -> list[BlogPost]:

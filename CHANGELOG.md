@@ -1,5 +1,6 @@
 ## 2026-12-26
 
+- Make tables in blog articles readable on phones. Wide tables now scroll sideways; before, words in narrow columns were split between letters.
 - Publish a tested guide to JSON in Bend 2: a program that reads a JSON file, how to write JSON, and a comparison of five libraries from the directory (ezjson, bend-kit, bend_json, bend-json and Bend2-libs) on the same inputs, with speed, memory and proof results on Bend 2.0.41. Those five listings, the file I/O guide and the HTTP server guide link to it.
 
 ## 2026-12-25
