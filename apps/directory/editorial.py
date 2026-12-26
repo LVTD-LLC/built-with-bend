@@ -83,6 +83,10 @@ ADVENT_GUIDE_PROJECTS = frozenset(
 )
 ADVENT_GUIDE_ADDED_AT = datetime(2026, 12, 24, tzinfo=UTC)
 
+# Listings compared in /blog/bend-2-json (December 26, 2026 tests).
+JSON_GUIDE_PROJECTS = frozenset({"bend-json", "bend-kit", "bend2-libs", "bend_json", "ezjson"})
+JSON_GUIDE_ADDED_AT = datetime(2026, 12, 26, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -135,6 +139,10 @@ def has_javascript_guide(project):
 
 def has_advent_guide(project):
     return project.slug in ADVENT_GUIDE_PROJECTS
+
+
+def has_json_guide(project):
+    return project.slug in JSON_GUIDE_PROJECTS
 
 
 def has_ezmcp_first_use(project):

@@ -1,3 +1,7 @@
+## 2026-12-26
+
+- Publish a tested guide to JSON in Bend 2: a program that reads a JSON file, how to write JSON, and a comparison of five libraries from the directory (ezjson, bend-kit, bend_json, bend-json and Bend2-libs) on the same inputs, with speed, memory and proof results on Bend 2.0.41. Those five listings, the file I/O guide and the HTTP server guide link to it.
+
 ## 2026-12-25
 
 - Rerun the 17 proof files in the formal verification guide on Bend 2.0.40 and 2.0.41. Fifteen pass on 2.0.40 and nine on 2.0.41, because Bend 2.0.41 changed how `Nat.div` and `Nat.mod` are defined. The guide shows the error, the edit that fixes it and how it did on six projects' proofs. It also covers bend2rattle 0.1.0: which laws from ten proof files it translates. The proof workflow guide links to the fix.

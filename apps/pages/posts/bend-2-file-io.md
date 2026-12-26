@@ -2,7 +2,7 @@
 title: "Bend 2 File I/O: Create, Read, Close"
 description: "Try Bend 2 file I/O with checked native examples, exclusive creation, read-back assertions and failure controls before exploring storage projects."
 published_at: 2026-11-18
-updated_at: 2026-12-24
+updated_at: 2026-12-26
 author: Built with Bend
 keywords: [Bend 2 file I/O, Bend File.open, Bend read file, Bend write file]
 topics: [Bend 2, File I/O, Developer tools]
@@ -207,6 +207,7 @@ Choose a next step by the problem you actually have:
 
 - **One small file:** keep learning the Base operations. Decide whether creation, append or update matches your intended behavior, then add controls for that choice.
 - **A long text to split into lines:** `String.lines` can overflow the stack under `bend file.bend`. The [Advent of Code guide for Bend 2](/blog/bend-2-advent-of-code) has the sizes we measured and a version that holds up.
+- **A JSON file:** import a parser, because Base has none. The [Bend 2 JSON guide](/blog/bend-2-json) has a program that reads one and compares five libraries.
 - **Binary representation or encoding:** inspect the exact byte type and conversion in a library before importing it. [JendHub](/projects/jendhub/) and the [community package catalog](/projects/bend-packages/) can help you find definitions; their presence is not compatibility certification.
 - **Persistent key/value data and snapshots:** inspect [MyLSM](/projects/mylsm/). Its listing provides a release-aware reading path through text, binary and snapshot examples. That is a different storage task from writing this file; this guide does not claim we ran MyLSM or verified its recovery guarantees.
 
