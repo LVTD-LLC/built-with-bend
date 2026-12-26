@@ -46,7 +46,8 @@ Keep long-form posts in a centered reading column. Blog prose, metadata and
 listing hover states use the directory color variables in both themes. The
 article template supplies the H1; Markdown bodies start below it.
 Keep in-article links underlined and accent-colored, including the table of
-contents, with a visible keyboard-focus outline in both themes.
+contents, with a visible keyboard-focus outline in both themes. Tables scroll
+sideways when a phone is too narrow for them; words in cells are never split.
 
 ## Project thumbnails
 

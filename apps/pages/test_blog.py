@@ -13,6 +13,7 @@ from apps.pages.services import (
     GUIDE_GROUPS,
     get_blog_post,
     list_blog_posts,
+    scrollable_tables,
 )
 from built_with_bend.sitemaps import BlogSitemap, sitemaps
 
@@ -428,3 +429,10 @@ def test_blog_article_turns_off_typography_backticks(client, blog_posts_dir):
     article_class = re.search(r'data-article-body\s+class="([^"]*)"', content)[1].split()
     assert "prose-code:before:content-none" in article_class
     assert "prose-code:after:content-none" in article_class
+
+
+def test_article_tables_scroll_on_their_own_and_code_samples_stay_untouched():
+    html = scrollable_tables("<table><tr><td>a</td></tr></table><pre>&lt;table&gt;</pre>")
+
+    assert html.count('<div class="blog-table"') == html.count("</table></div>") == 1
+    assert "<pre>&lt;table&gt;</pre>" in html
