@@ -20,6 +20,7 @@ from .editorial import (
     HTTP_SERVER_DEMO_ADDED_AT,
     JAVASCRIPT_GUIDE_ADDED_AT,
     JENDHUB_DESTINATIONS_RESTORED_AT,
+    JSON_GUIDE_ADDED_AT,
     KNOT_FIRST_USE_ADDED_AT,
     KNOT_RELEASE_CORRECTED_AT,
     MYLSM_SOURCE_PATH_ADDED_AT,
@@ -35,6 +36,7 @@ from .editorial import (
     has_http_server_note,
     has_javascript_guide,
     has_jendhub_destinations,
+    has_json_guide,
     has_knot_first_use,
     has_mylsm_correction,
     has_neovim_first_use,
@@ -71,6 +73,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_verification_guide, VERIFICATION_GUIDE_CHECKED_AT),
             (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
             (has_advent_guide, ADVENT_GUIDE_ADDED_AT),
+            (has_json_guide, JSON_GUIDE_ADDED_AT),
             (has_renamed_source_correction, RENAMED_SOURCES_CORRECTED_AT),
         ):
             if applies(obj):

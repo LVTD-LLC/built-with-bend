@@ -34,3 +34,5 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 - 2026-12-24: `/blog/bend-2-advent-of-code` owns solving Advent of Code in Bend 2 and splitting or parsing long text input. `/blog/bend-2-file-io` keeps opening, reading and closing files. Inbound: three Advent of Code listings, file I/O guide, map lookup guide and the blog hub ("Build something"). Anchor variants: Advent of Code guide for Bend 2; solving puzzles in Bend 2. `/category/games/` now leads to `/blog/bend-2-game`.
 
 - 2026-12-25: `/blog/bend-2-formal-verification#nat-div-fix` owns the Bend 2.0.41 `Nat.div`/`Nat.mod` proof mismatch. Inbound: the proof workflow guide. The guide also links to `/projects/bend2rattle/`, which links back through the verification note. Anchor variants: fix `Nat.div` and `Nat.mod` proofs on Bend 2.0.41.
+
+- 2026-12-26: `/blog/bend-2-json` owns reading, writing and choosing a library for JSON in Bend 2. `/blog/bend-2-file-io` keeps file handling and `/blog/bend-2-package-imports` keeps finding packages. Inbound: five JSON library listings, file I/O guide, HTTP server guide and the blog hub ("Build something").

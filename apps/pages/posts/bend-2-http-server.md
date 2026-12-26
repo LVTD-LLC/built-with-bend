@@ -2,7 +2,7 @@
 title: "Bend 2 HTTP Server: Tested First Use"
 description: "Run a Bend 2 HTTP server locally, compare the official demo with Bendo, and test response contracts before choosing a project."
 published_at: 2026-11-04
-updated_at: 2026-12-19
+updated_at: 2026-12-26
 author: Built with Bend
 keywords: [Bend 2 HTTP server, Bendo, Bend web framework]
 topics: [Bend 2, HTTP, Developer tools]
@@ -81,7 +81,7 @@ All four requests returned HTTP **200**, `Content-Type: text/html`, and the same
 <h1>Hello, world!</h1>
 ```
 
-The POST above has no request body. It is a method probe, not a test of form uploads or JSON handling.
+The POST above has no request body. It is a method probe, not a test of form uploads or JSON handling. To read a JSON body, [pick a Bend 2 JSON parser](/blog/bend-2-json) and set limits for input you don’t trust.
 
 Read the [demo source](https://github.com/bendlang/bend/blob/v2.0.41/demos/io_http_server/main.bend) alongside the output: it accepts a connection, reads from the socket, sends a fixed response and closes. It does not dispatch on the request path or method. A 200 response for a nonexistent path is therefore consistent with this example's purpose. It is not evidence of a working todo endpoint.
 
