@@ -28,6 +28,7 @@ from .editorial import (
     PACKAGE_GUIDE_ADDED_AT,
     RENAMED_SOURCES_CORRECTED_AT,
     SOURCES_REFRESHED_AT,
+    TLA_GUIDE_ADDED_AT,
     VERIFICATION_GUIDE_CHECKED_AT,
     has_advent_guide,
     has_bendo_first_use,
@@ -43,6 +44,7 @@ from .editorial import (
     has_package_guide,
     has_refreshed_sources,
     has_renamed_source_correction,
+    has_tla_guide,
     has_verification_guide,
 )
 from .models import Project
@@ -70,6 +72,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_bendo_first_use, BENDO_FIRST_USE_ADDED_AT),
             (has_knot_first_use, KNOT_FIRST_USE_ADDED_AT),
             (has_neovim_first_use, NEOVIM_FIRST_USE_ADDED_AT),
+            (has_tla_guide, TLA_GUIDE_ADDED_AT),
             (has_verification_guide, VERIFICATION_GUIDE_CHECKED_AT),
             (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
             (has_advent_guide, ADVENT_GUIDE_ADDED_AT),

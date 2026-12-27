@@ -36,3 +36,5 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 - 2026-12-25: `/blog/bend-2-formal-verification#nat-div-fix` owns the Bend 2.0.41 `Nat.div`/`Nat.mod` proof mismatch. Inbound: the proof workflow guide. The guide also links to `/projects/bend2rattle/`, which links back through the verification note. Anchor variants: fix `Nat.div` and `Nat.mod` proofs on Bend 2.0.41.
 
 - 2026-12-26: `/blog/bend-2-json` owns reading, writing and choosing a library for JSON in Bend 2. `/blog/bend-2-file-io` keeps file handling and `/blog/bend-2-package-imports` keeps finding packages. Inbound: five JSON library listings, file I/O guide, HTTP server guide and the blog hub ("Build something").
+
+- 2026-12-27: `/blog/bend-2-vs-tla-plus` owns Bend 2 compared with TLA+/TLC, and model checking compared with Bend proofs. `/blog/bend-2-formal-verification` keeps what real projects prove, `/blog/bend-2-proof-workflow` keeps writing a first law, and `/projects/learn-formal-verification-tla-and-bend-2/` keeps the study itself. Inbound: that listing, both proof guides and the blog hub ("Write and check proofs").

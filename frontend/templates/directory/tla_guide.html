@@ -1,0 +1,11 @@
+<section class="project-guide" aria-labelledby="tla-guide-heading">
+    <h2 id="tla-guide-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-27">December 27, 2026</time> we ran the study’s Bend 2 proofs and TLA+ models on Linux x64.</p>
+    <ul>
+        <li><strong>Bend 2.0.41 accepts all 75 laws</strong>: 46 for payments and 29 for stock. Both proof files check in about two seconds or less with <code>--check-only</code>, and both also pass <code>--verdict</code>.</li>
+        <li><strong>TLC, the TLA+ checker, finds no error in the three size-limited models we ran to the end.</strong> The payment model covers one order. With two orders, the author stopped TLC after 62 minutes.</li>
+        <li><strong>No version with an added bug passes.</strong> The proof stops checking in all 15 broken Bend versions. TLC finds a broken rule in all 16 of its versions and lists the steps that lead there.</li>
+    </ul>
+    <p>New to both tools? Our guide puts one small double-charge bug through each of them, with files you can copy.</p>
+    <a href="{% url 'blog_post' slug='bend-2-vs-tla-plus' %}">Compare Bend 2 and TLA+ on one bug →</a>
+</section>

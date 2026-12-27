@@ -87,6 +87,11 @@ ADVENT_GUIDE_ADDED_AT = datetime(2026, 12, 24, tzinfo=UTC)
 JSON_GUIDE_PROJECTS = frozenset({"bend-json", "bend-kit", "bend2-libs", "bend_json", "ezjson"})
 JSON_GUIDE_ADDED_AT = datetime(2026, 12, 26, tzinfo=UTC)
 
+# The study rerun in /blog/bend-2-vs-tla-plus (December 27, 2026 tests).
+TLA_GUIDE_PROJECT = "learn-formal-verification-tla-and-bend-2"
+TLA_GUIDE_REPOSITORY = "https://github.com/derangga/learn-fv"
+TLA_GUIDE_ADDED_AT = datetime(2026, 12, 27, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -143,6 +148,11 @@ def has_advent_guide(project):
 
 def has_json_guide(project):
     return project.slug in JSON_GUIDE_PROJECTS
+
+
+def has_tla_guide(project):
+    """Our dated results describe this repository only, not a repurposed listing."""
+    return project.slug == TLA_GUIDE_PROJECT and project.repository_url == TLA_GUIDE_REPOSITORY
 
 
 def has_ezmcp_first_use(project):

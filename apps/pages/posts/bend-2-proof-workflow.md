@@ -240,6 +240,8 @@ Now move from the arithmetic exercise to an application. These source-reading ex
 
 Follow the original repositories' current toolchain requirements rather than assuming this exercise's compiler is right for every project. For a dated rerun of 17 proof files from 13 directory projects, see [Bend 2 formal verification in real projects](/blog/bend-2-formal-verification). It also shows [how to fix `Nat.div` and `Nat.mod` proofs that stopped checking on Bend 2.0.41](/blog/bend-2-formal-verification#nat-div-fix).
 
+A failed proof does not tell you which inputs break the code. [Bend 2 vs TLA+](/blog/bend-2-vs-tla-plus) puts one bug through both tools and shows what each reports.
+
 Use this reusable review card:
 
 - **Statement:** Which exact law represents the behavior you care about? Read it before its witness.

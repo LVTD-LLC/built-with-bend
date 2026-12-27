@@ -103,6 +103,8 @@ def test_homepage_guide_link_resolves_without_changing_filtered_discovery(client
         ("bend-2-game", "2026-12-23", "bend-2-javascript"),
         ("bend-2-advent-of-code", "2026-12-24", "bend-2-file-io"),
         ("bend-2-advent-of-code", "2026-12-24", "bend-2-map-lookup"),
+        ("bend-2-vs-tla-plus", "2026-12-27", "bend-2-formal-verification"),
+        ("bend-2-vs-tla-plus", "2026-12-27", "bend-2-proof-workflow"),
         ("bend-2-json", "2026-12-26", "bend-2-file-io"),
         ("bend-2-json", "2026-12-26", "bend-2-http-server"),
         ("bend-1-vs-bend-2", "2026-12-17", "bend-programming-language"),
