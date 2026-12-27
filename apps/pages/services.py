@@ -70,8 +70,8 @@ GUIDE_GROUPS = (
     GuideGroup(
         anchor="proofs",
         heading="Write and check proofs",
-        intro="State a law, prove it, and see what real projects have proved.",
-        slugs=("bend-2-proof-workflow", "bend-2-formal-verification"),
+        intro="State a law, prove it, compare with TLA+, and see what real projects have proved.",
+        slugs=("bend-2-proof-workflow", "bend-2-vs-tla-plus", "bend-2-formal-verification"),
     ),
     GuideGroup(
         anchor="small-experiments",

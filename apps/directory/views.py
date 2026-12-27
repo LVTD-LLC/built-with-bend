@@ -25,6 +25,7 @@ from .editorial import (
     has_mylsm_correction,
     has_neovim_first_use,
     has_package_guide,
+    has_tla_guide,
     has_verification_guide,
     pocket_workshop_metadata,
 )
@@ -201,6 +202,7 @@ def detail(request, slug):
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),
             "show_editor_guide": project.slug in EDITOR_GUIDE_PROJECTS,
             "show_package_guide": has_package_guide(project),
+            "show_tla_guide": has_tla_guide(project),
             "show_verification_guide": has_verification_guide(project),
             "show_javascript_guide": has_javascript_guide(project),
             "show_advent_guide": has_advent_guide(project),

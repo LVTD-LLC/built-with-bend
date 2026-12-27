@@ -1,3 +1,7 @@
+## 2026-12-27
+
+- Publish a tested Bend 2 vs TLA+ guide: one small double-charge bug written in both tools, what each reports, how a TLA+ limit can hide the bug, and why a failed Bend proof is not always a bug. It also reruns the models, proofs and deliberately broken versions from the "Learn formal verification: TLA+ and Bend 2" project on Bend 2.0.41. That listing now shows what happened when we ran it, above its source links. The formal verification and proof workflow guides link to the new guide.
+
 ## 2026-12-26
 
 - Make tables in blog articles readable on phones. Wide tables now scroll sideways; before, words in narrow columns were split between letters.
