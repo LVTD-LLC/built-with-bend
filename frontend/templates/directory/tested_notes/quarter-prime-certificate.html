@@ -1,0 +1,11 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we ran the project’s <code>scripts/verify.sh</code> on Linux x64. It finished in 38 seconds and every check passed.</p>
+    <ul>
+        <li><strong>It works on Bend 2.0.41.</strong> The README asks for 2.0.38.</li>
+        <li><strong>The totals match the README</strong>: 33,603 starting primes, 346,015 rival candidates and 29,440 comparisons in the analytic part.</li>
+        <li><strong>It catches deliberate mistakes.</strong> The seed and analytic checks each include a changed case that should fail, and both failed as intended.</li>
+        <li><strong>Bend proves only part of the result.</strong> The README lists eight laws proved in Bend. The full argument also relies on ordinary mathematics in the paper, including a published theorem about gaps between primes. We did not review that mathematics, or run <code>make reproduce</code>, which compares the results with separate Python and JavaScript versions.</li>
+    </ul>
+    <p>To repeat it, run <code>bash scripts/verify.sh</code> in the repository. You need Bend, Node.js, Python 3 and Bash.</p>
+</section>

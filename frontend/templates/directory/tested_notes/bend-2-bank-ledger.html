@@ -1,0 +1,15 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we ran the ledger and checked all three sets of proofs on Linux x64 with Bend 2.0.41.</p>
+    <ul>
+        <li><strong>The ledger demo keeps the total at 150.</strong> Two transfers go through. An overdraft and a payment to a missing account are refused.</li>
+        <li><strong>All eight laws check</strong>: two for the ledger, two for Nim and four for Last Circle. Each set takes under half a second and also passes <code>--verdict</code>, which checks the proofs again with Bend’s formally verified kernel.</li>
+        <li><strong>The laws cover the rules, not the whole game.</strong> In Last Circle, movement, collisions and bots are JavaScript, and no law covers them. We did not play the two browser games.</li>
+    </ul>
+    <p>To try it, run these in the repository:</p>
+    <pre tabindex="0"><code>bend ledger.bend
+bend PROOF.bend
+bend nim/PROOF.bend
+bend royale/PROOF.bend</code></pre>
+    <p>The ledger’s two laws are short enough to read in a few minutes, which makes this a good second example after <a href="{% url 'blog_post' slug='bend-2-proof-workflow' %}">writing your first Bend 2 proof</a>.</p>
+</section>

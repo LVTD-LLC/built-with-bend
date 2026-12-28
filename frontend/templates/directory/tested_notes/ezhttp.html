@@ -1,0 +1,27 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we tried ezhttp 0.29.0.0 on Linux x64 with Bend 2.0.41.</p>
+    <ul>
+        <li><strong>An HTTPS request works without a separate install step.</strong> You need Bend and OpenSSL 3. Bend downloads the package from BendHub the first time you run the program below.</li>
+        <li><strong>The project’s proofs all check.</strong> The normal check took 12 seconds. <code>--verdict</code>, which checks them again with Bend’s formally verified kernel, took 17. They cover ezhttp’s own logic, not the network or OpenSSL.</li>
+    </ul>
+    <p>We tried one GET request. We did not test other request types, custom headers, timeouts, redirects, the connection pool or the server.</p>
+    <h3>Fetch a page</h3>
+    <p>Save this as <code>get.bend</code> and run <code>bend get.bend</code>. It prints <code>200</code> and the page’s HTML, or the reason the request failed.</p>
+    <pre tabindex="0"><code>import Base
+import ezhttp@0.29.0.0/main.bend as Http
+import ezhttp@0.29.0.0/src/client.bend as Client
+
+def status_and_text(r: Client.Response) -&gt; String:
+  match r:
+    case Client.Err{why}:
+      why
+    case Client.Response{status, headers, reason, bytes}:
+      U32.show(status) ++ " " ++ Http.body_text(bytes)
+
+def main() -&gt; IO(Unit):
+  do IO&lt;Unit&gt;:
+    r : Client.Response &lt;- Http.http.get("https://example.com/")
+    IO.print(status_and_text(r))</code></pre>
+    <p>Building a server instead? See our <a href="{% url 'blog_post' slug='bend-2-http-server' %}">Bend 2 HTTP server guide</a>. To read a JSON reply, <a href="{% url 'blog_post' slug='bend-2-json' %}">compare Bend 2 JSON libraries</a>.</p>
+</section>

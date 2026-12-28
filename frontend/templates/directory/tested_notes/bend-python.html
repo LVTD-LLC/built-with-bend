@@ -1,0 +1,24 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we built Python 3.13 extensions with it on Linux x64 and clang 19.</p>
+    <ul>
+        <li><strong>The README’s <code>square</code> example works with the PyPI release, 0.1.0.</strong> <code>fast.square(12)</code> returned 144. That release needs Bend 2.0.28 and downloads it for you. It refuses other versions, so don’t set <code>BEND</code> to a newer compiler.</li>
+        <li><strong>The same example fails with the newer code on GitHub</strong> (commit e3e2e8b, not yet released). We tried Bend 2.0.40 and 2.0.41. The build stops with “unreviewed proof trust dependency”, because the proof imports a file that also imports the Python bridge.</li>
+        <li><strong>Moving the function to its own file fixes that.</strong> Put <code>square</code> in <code>square.bend</code>, and import that file from both <code>fast.bend</code> and <code>LAWS.bend</code>. The project’s own example is laid out this way.</li>
+        <li><strong>A false law stops the build.</strong> With the GitHub version and Bend 2.0.41, we changed one law in the project’s example to claim that <code>square(65536)</code> is 1. The build failed and pointed to the proof.</li>
+    </ul>
+    <h3>The layout that builds with the GitHub version</h3>
+    <p><code>square.bend</code>:</p>
+    <pre tabindex="0"><code>import Base
+
+def square(+x: U32) -&gt; U32:
+  (x * x : U32)</code></pre>
+    <p><code>fast.bend</code>:</p>
+    <pre tabindex="0"><code>import Base
+import ./bend/python.bend as Python
+import ./square.bend as Square
+
+def main() -&gt; IO(Unit):
+  Python.export_u32(~(x =&gt; Square.square(x)), "square", True{})</code></pre>
+    <p>In <code>LAWS.bend</code>, import <code>./square.bend as Square</code> and use <code>Square.square</code> in the law. In <code>pyproject.toml</code>, replace <code>bend-python==0.1.0</code> with <code>bend-python @ git+https://github.com/lucaswiman/bend-python@e3e2e8b</code>.</p>
+</section>

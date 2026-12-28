@@ -92,6 +92,17 @@ TLA_GUIDE_PROJECT = "learn-formal-verification-tla-and-bend-2"
 TLA_GUIDE_REPOSITORY = "https://github.com/derangga/learn-fv"
 TLA_GUIDE_ADDED_AT = datetime(2026, 12, 27, tzinfo=UTC)
 
+# Listings with our own dated test results, in templates/directory/tested_notes/<slug>.html.
+TESTED_NOTE_REPOSITORIES = {
+    "bean": "https://github.com/agent-wrap/bean",
+    "bend-2-bank-ledger": "https://github.com/Pranay27sy/bend2-test-project",
+    "bend-mem": "https://github.com/midbant/bend-mem",
+    "bend-python": "https://github.com/lucaswiman/bend-python",
+    "ezhttp": "https://github.com/Emerging-Patterns/ezhttp",
+    "quarter-prime-certificate": "https://github.com/Jaredcastorena/quarter-prime-certificate",
+}
+TESTED_NOTES_ADDED_AT = datetime(2026, 12, 28, tzinfo=UTC)
+
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
 KNOT_FIRST_USE_REPOSITORY = "https://github.com/MatheusBBarni/knot-node-tooling"
@@ -153,6 +164,18 @@ def has_json_guide(project):
 def has_tla_guide(project):
     """Our dated results describe this repository only, not a repurposed listing."""
     return project.slug == TLA_GUIDE_PROJECT and project.repository_url == TLA_GUIDE_REPOSITORY
+
+
+def has_tested_note(project):
+    """Results describe one repository, so a repurposed listing loses them."""
+    return bool(
+        project.repository_url
+        and TESTED_NOTE_REPOSITORIES.get(project.slug) == project.repository_url
+    )
+
+
+def tested_note_template(project):
+    return f"directory/tested_notes/{project.slug}.html" if has_tested_note(project) else None
 
 
 def has_ezmcp_first_use(project):

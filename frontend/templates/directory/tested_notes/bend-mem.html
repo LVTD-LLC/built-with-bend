@@ -1,0 +1,30 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we ran bend-mem 1.3.2 on Linux x64 with Bend 2.0.41 and clang 19.</p>
+    <ul>
+        <li><strong>The full test suite passes.</strong> <code>make test</code> took 22 seconds and covers the arena, pool, typed buffers and entity system.</li>
+        <li><strong>The proofs cover seven small facts about sizes and alignment, not the allocator.</strong> They pass Bend’s normal check. The stricter <code>--verdict</code> check stops with “out of fuel”, as the README says it will.</li>
+        <li><strong>You need a C compiler step.</strong> Running a program directly with <code>bend demo.bend</code> fails, because the memory functions are written in C.</li>
+    </ul>
+    <p>We did not run the graphics and GPU demos.</p>
+    <h3>A small arena program</h3>
+    <p>This takes memory from an arena, saves a checkpoint, then goes back to it. Save it as <code>demo.bend</code> in the repository folder.</p>
+    <pre tabindex="0"><code>import Base
+import ./src/arena.bend as Arena
+
+def main() -&gt; IO(Unit):
+  do IO&lt;Unit&gt;:
+    +arena : U32 &lt;- IO.try(U32, Arena.create(256))
+    first : U32 &lt;- IO.try(U32, Arena.alloc(arena, 3, 1))
+    second : U32 &lt;- IO.try(U32, Arena.alloc(arena, 8, 8))
+    +mark : Arena.ArenaCheckpoint &lt;- IO.try(Arena.ArenaCheckpoint, Arena.checkpoint(arena))
+    third : U32 &lt;- IO.try(U32, Arena.alloc(arena, 16, 16))
+    Unit &lt;- IO.try(Unit, Arena.restore(arena, mark))
+    again : U32 &lt;- IO.try(U32, Arena.alloc(arena, 16, 16))
+    Unit &lt;- IO.print(U32.show(first) ++ " " ++ U32.show(second) ++ " " ++ U32.show(third) ++ " " ++ U32.show(again))
+    IO.try(Unit, Arena.destroy(arena))</code></pre>
+    <pre tabindex="0"><code>bend demo.bend -o demo.c
+clang -O2 -I native demo.c native/mem_handle.c native/mem_sys.c -lpthread -lm -o demo
+./demo</code></pre>
+    <p>It prints <code>0 8 16 16</code>. Each number is where a block starts, in bytes. The second block starts at 8 instead of 3 because we asked for 8-byte alignment. The last two match because restoring the checkpoint freed the third block.</p>
+</section>
