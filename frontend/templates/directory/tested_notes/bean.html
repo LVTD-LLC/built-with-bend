@@ -1,0 +1,22 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-28">December 28, 2026</time> we built bean on Linux x64 with Bend 2.0.41 (the README names 2.0.36) and ran it on public test files from the <a href="https://arena.lean-lang.org/"
+    target="_blank"
+    rel="noopener noreferrer">Lean Kernel Arena</a>. Each file holds a Lean proof with a known right answer: accept or reject.</p>
+    <ul>
+        <li><strong>September 2026 test files: all 170 answers were right.</strong> It accepted 101 valid files and rejected 69 invalid ones. These files use Lean 4.29. It also gave the right answer on 21 of the 23 speed tests we ran. The other two hit our five-minute limit while we ran three tests at once. The Arena gives one of them 390 seconds, so this is not a fair speed result.</li>
+        <li><strong>Current test files, mostly Lean 4.38: many wrong answers.</strong> Of 440 files, bean accepted 64 that should be rejected and rejected 54 that should be accepted. It answered 274 correctly, declined 42 and did not finish 6 within our 20-second limit. bean was written for Lean 4.34.1 and export format 3.1.0. Most of these files use format 3.2.0, and many tests were added after September. The format isn’t the only cause: nine of the 64 wrongly accepted files use 3.1.0. Don’t rely on bean for exports from newer Lean versions.</li>
+        <li><strong>It builds on Linux.</strong> The README says the Linux build had only been tried on macOS. Ours took about two minutes with clang 19, and all nine of the project’s own regression files gave the expected answer.</li>
+        <li><strong>The main program doesn’t pass <code>--verdict</code></strong>, Bend’s check with its formally verified kernel. The README explains why: it uses C code to start worker processes.</li>
+    </ul>
+    <p>We did not run the large library exports, such as mathlib, in either set, or the speed tests in the current one. Files with no agreed answer are not counted.</p>
+    <p>To build it, run these in the repository:</p>
+    <pre tabindex="0"><code>mkdir -p build
+bend src/fmain.bend -o build/fbean.c
+clang -O2 -o build/fbean-bin build/fbean.c -lpthread
+./build/fbean-bin tests/accept/imax_never_zero.ndjson</code></pre>
+    <p>The last command should print <code>accept</code>.</p>
+    <p><strong>Not the “bean” on the Arena leaderboard.</strong> That entry is a separate checker written in OCaml, from the <a href="https://github.com/paul-snively/mean-bean"
+    target="_blank"
+    rel="noopener noreferrer nofollow">mean-bean</a> repository. The Bend version was not on the leaderboard when we checked.</p>
+</section>

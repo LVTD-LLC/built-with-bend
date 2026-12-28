@@ -1,3 +1,8 @@
+## 2026-12-28
+
+- Show what happened when we ran them on six project listings: bean, bend-mem, Bend 2 Bank Ledger, bend-python, ezhttp and Quarter Prime Certificate. Each note is dated, says what passed, what failed and what we did not test, and gives code or commands to repeat it. The bean note also says that the "bean" on the Lean Kernel Arena leaderboard is a different project.
+- Update two descriptions: bend-mem now mentions its typed buffers, entity system and GPU demos, and Bend 2 Bank Ledger mentions the two browser games in the same repository.
+
 ## 2026-12-27
 
 - Publish a tested Bend 2 vs TLA+ guide: one small double-charge bug written in both tools, what each reports, how a TLA+ limit can hide the bug, and why a failed Bend proof is not always a bug. It also reruns the models, proofs and deliberately broken versions from the "Learn formal verification: TLA+ and Bend 2" project on Bend 2.0.41. That listing now shows what happened when we ran it, above its source links. The formal verification and proof workflow guides link to the new guide.

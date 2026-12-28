@@ -28,6 +28,7 @@ from .editorial import (
     PACKAGE_GUIDE_ADDED_AT,
     RENAMED_SOURCES_CORRECTED_AT,
     SOURCES_REFRESHED_AT,
+    TESTED_NOTES_ADDED_AT,
     TLA_GUIDE_ADDED_AT,
     VERIFICATION_GUIDE_CHECKED_AT,
     has_advent_guide,
@@ -44,6 +45,7 @@ from .editorial import (
     has_package_guide,
     has_refreshed_sources,
     has_renamed_source_correction,
+    has_tested_note,
     has_tla_guide,
     has_verification_guide,
 )
@@ -66,6 +68,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def content_lastmod(self, obj):
         for applies, checked_at in (
+            (has_tested_note, TESTED_NOTES_ADDED_AT),
             (has_refreshed_sources, SOURCES_REFRESHED_AT),
             (has_mylsm_correction, MYLSM_SOURCE_PATH_ADDED_AT),
             (has_ezmcp_first_use, EZMCP_FIRST_USE_ADDED_AT),

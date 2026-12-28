@@ -28,6 +28,7 @@ from .editorial import (
     has_tla_guide,
     has_verification_guide,
     pocket_workshop_metadata,
+    tested_note_template,
 )
 from .forms import SubmissionForm
 from .models import Category, Project, SourceKind, Sponsorship, SubmissionLimit
@@ -202,6 +203,7 @@ def detail(request, slug):
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),
             "show_editor_guide": project.slug in EDITOR_GUIDE_PROJECTS,
             "show_package_guide": has_package_guide(project),
+            "tested_note_template": tested_note_template(project),
             "show_tla_guide": has_tla_guide(project),
             "show_verification_guide": has_verification_guide(project),
             "show_javascript_guide": has_javascript_guide(project),

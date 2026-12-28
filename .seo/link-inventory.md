@@ -38,3 +38,5 @@ Full measured graph/evidence is private in Rowset, not maintained here.
 - 2026-12-26: `/blog/bend-2-json` owns reading, writing and choosing a library for JSON in Bend 2. `/blog/bend-2-file-io` keeps file handling and `/blog/bend-2-package-imports` keeps finding packages. Inbound: five JSON library listings, file I/O guide, HTTP server guide and the blog hub ("Build something").
 
 - 2026-12-27: `/blog/bend-2-vs-tla-plus` owns Bend 2 compared with TLA+/TLC, and model checking compared with Bend proofs. `/blog/bend-2-formal-verification` keeps what real projects prove, `/blog/bend-2-proof-workflow` keeps writing a first law, and `/projects/learn-formal-verification-tla-and-bend-2/` keeps the study itself. Inbound: that listing, both proof guides and the blog hub ("Write and check proofs").
+
+- 2026-12-28: six listings carry our own test results (`tested_notes/`). `/projects/bend-2-bank-ledger/` links to `/blog/bend-2-proof-workflow`; `/projects/ezhttp/` links to `/blog/bend-2-http-server` and `/blog/bend-2-json`.
