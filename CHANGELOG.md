@@ -1,3 +1,7 @@
+## 2026-12-29
+
+- Publish a tested guide to building a command-line tool in Bend 2: reading arguments, exit codes, standard input and compiling to a native program. It writes the same tool in plain Bend, with shake and with bend-cli, and compares 32 sets of arguments, build time and program size on Bend 2.0.41. The shake listing, the file I/O guide and the JSON guide link to it.
+
 ## 2026-12-28
 
 - Show what happened when we ran them on six project listings: bean, bend-mem, Bend 2 Bank Ledger, bend-python, ezhttp and Quarter Prime Certificate. Each note is dated, says what passed, what failed and what we did not test, and gives code or commands to repeat it. The bean note also says that the "bean" on the Lean Kernel Arena leaderboard is a different project.

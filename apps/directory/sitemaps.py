@@ -14,6 +14,7 @@ from .editorial import (
     ADVENT_GUIDE_ADDED_AT,
     BENDO_FIRST_USE_ADDED_AT,
     BROWSER_EXERCISE_ADDED_AT,
+    CLI_GUIDE_ADDED_AT,
     EDITOR_GUIDE_ADDED_AT,
     EDITOR_GUIDE_PROJECTS,
     EZMCP_FIRST_USE_ADDED_AT,
@@ -34,6 +35,7 @@ from .editorial import (
     has_advent_guide,
     has_bendo_first_use,
     has_browser_exercise,
+    has_cli_guide,
     has_ezmcp_first_use,
     has_http_server_note,
     has_javascript_guide,
@@ -80,6 +82,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
             (has_javascript_guide, JAVASCRIPT_GUIDE_ADDED_AT),
             (has_advent_guide, ADVENT_GUIDE_ADDED_AT),
             (has_json_guide, JSON_GUIDE_ADDED_AT),
+            (has_cli_guide, CLI_GUIDE_ADDED_AT),
             (has_renamed_source_correction, RENAMED_SOURCES_CORRECTED_AT),
         ):
             if applies(obj):
