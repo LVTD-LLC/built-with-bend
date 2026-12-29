@@ -87,6 +87,10 @@ ADVENT_GUIDE_ADDED_AT = datetime(2026, 12, 24, tzinfo=UTC)
 JSON_GUIDE_PROJECTS = frozenset({"bend-json", "bend-kit", "bend2-libs", "bend_json", "ezjson"})
 JSON_GUIDE_ADDED_AT = datetime(2026, 12, 26, tzinfo=UTC)
 
+# Listings compared in /blog/bend-2-command-line-tool (December 29, 2026 tests).
+CLI_GUIDE_PROJECTS = frozenset({"shake"})
+CLI_GUIDE_ADDED_AT = datetime(2026, 12, 29, tzinfo=UTC)
+
 # The study rerun in /blog/bend-2-vs-tla-plus (December 27, 2026 tests).
 TLA_GUIDE_PROJECT = "learn-formal-verification-tla-and-bend-2"
 TLA_GUIDE_REPOSITORY = "https://github.com/derangga/learn-fv"
@@ -159,6 +163,10 @@ def has_advent_guide(project):
 
 def has_json_guide(project):
     return project.slug in JSON_GUIDE_PROJECTS
+
+
+def has_cli_guide(project):
+    return project.slug in CLI_GUIDE_PROJECTS
 
 
 def has_tla_guide(project):

@@ -2,6 +2,7 @@
 title: "Bend 2 JSON: Five Parsers Tested on the Same Files"
 description: "Bend 2 has no built-in JSON. We ran five parser libraries on the same files: what each accepts, how fast it is, and a program to read your own JSON."
 published_at: 2026-12-26
+updated_at: 2026-12-29
 author: Built with Bend
 keywords: [Bend 2 JSON, Bend parse JSON, Bend 2 JSON parser, ezjson, bend-kit json]
 topics: [Bend 2, JSON, Libraries]
@@ -125,7 +126,7 @@ customer: Šárka
 items: 13
 ```
 
-For your own file, pass its path: `bend order.bend other.json`. To build a native program, use `bend order.bend -o order`.
+For your own file, pass its path: `bend order.bend other.json`. To build a native program, use `bend order.bend -o order`. To add options such as `--help`, see [how to build a command-line tool in Bend 2](/blog/bend-2-command-line-tool).
 
 ### How it handles bad data
 
