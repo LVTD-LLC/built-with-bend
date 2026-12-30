@@ -1,0 +1,60 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we used ezimg 1.6.0.0 to turn PNG files into JPEGs on Linux x64 with Bend 2.0.41.</p>
+    <ul>
+        <li><strong>All six test images converted.</strong> They were one screenshot saved as full-size and smaller RGB, with a colour palette, in greyscale, interlaced, and with 16 bits per channel. The JPEGs had the right size, and colours differed by less than 1 step out of 255 on average. Images with sharp patterns or gradients lose more, as in any JPEG.</li>
+        <li><strong>A 1440 × 1000 image took 2.5 seconds.</strong> The 640 × 444 versions took 0.2 to 1.2 seconds.</li>
+        <li><strong>Build your program first.</strong> Running it directly with <code>bend png2jpg.bend</code> stopped with a memory fault on a 200 × 150 image and on larger ones. Only tiny images worked, up to 64 × 48. The built program handled them all.</li>
+        <li><strong>The project’s proofs check</strong> in about 31 seconds (commit 3d45977).</li>
+    </ul>
+    <p>We did not test reading JPEGs or images with transparency.</p>
+    <h3>Convert a PNG to JPEG</h3>
+    <p>Save this as <code>png2jpg.bend</code> next to an image called <code>in.png</code>. Then run <code>bend png2jpg.bend -o png2jpg</code> and <code>./png2jpg</code>. It prints the image size and writes <code>out.jpg</code>, replacing any file with that name.</p>
+    <pre tabindex="0"><code>import Base
+import emerging-ezimg@1.6.0.0/main.bend as Img
+
+def wrote(p: File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, Unit&gt;) -&gt; IO(Unit):
+  (f, r) = p
+  do IO&lt;Unit&gt;:
+    done : Unit &lt;- IO.pass(Unit, r)
+    File.close(f)
+
+def save(path: String, jpg: Maybe&lt;&amp;2, List&lt;&amp;2, U32&gt;&gt;) -&gt; IO(Unit):
+  match jpg:
+    case None{}:
+      IO.die(Unit, 1, "could not write a JPEG for this image")
+    case Some{bytes}:
+      do IO&lt;Unit&gt;:
+        f : File &lt;- IO.try(File, File.open(path, "w"))
+        p : File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, Unit&gt; &lt;- File.write_bytes(f, bytes)
+        wrote(p)
+
+def convert(png: Maybe&lt;&amp;2, Img.Raster&gt;) -&gt; IO(Unit):
+  match png:
+    case None{}:
+      IO.die(Unit, 1, "ezimg does not read this PNG")
+    case Some{+img}:
+      do IO&lt;Unit&gt;:
+        said : Unit &lt;- IO.print(U32.show(Img.width(img)) ++ " x " ++ U32.show(Img.height(img)))
+        save("out.jpg", Img.encode_jpeg(img))
+
+def loaded(p: File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, List&lt;&amp;2, U32&gt;&gt;) -&gt; IO(Unit):
+  (f, r) = p
+  do IO&lt;Unit&gt;:
+    +bytes : List&lt;&amp;2, U32&gt; &lt;- IO.pass(List&lt;&amp;2, U32&gt;, r)
+    closed : Unit &lt;- File.close(f)
+    convert(Img.decode_png(bytes))
+
+def sized(p: File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, U32&gt;) -&gt; IO(Unit):
+  (f, r) = p
+  do IO&lt;Unit&gt;:
+    n : U32 &lt;- IO.pass(U32, r)
+    p : File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, List&lt;&amp;2, U32&gt;&gt; &lt;- File.read_bytes(f, n)
+    loaded(p)
+
+def main() -&gt; IO(Unit):
+  do IO&lt;Unit&gt;:
+    f : File &lt;- IO.try(File, File.open("in.png", "r"))
+    p : File &amp; Result&lt;&amp;1, &amp;1, U32 &amp; String, U32&gt; &lt;- File.size(f)
+    sized(p)</code></pre>
+</section>

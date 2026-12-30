@@ -1,0 +1,15 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we ran the example app on Linux x64 with Rust 1.100.1 and Bend 2.0.41 (commit c4b7454).</p>
+    <ul>
+        <li><strong>The example builds and its tests pass.</strong> <code>cargo test</code> took 5 seconds from scratch. It checked the Bend proofs, turned the functions into Rust and ran four tests, three of them made from the Bend laws.</li>
+        <li><strong>A broken rule stops the build and shows why.</strong> We changed <code>cancel_order</code> so that cancelling a paid order made it a draft. <code>cargo build</code> failed and named the law, the input that breaks it, <code>Paid(0)</code>, and the two results that should have matched.</li>
+        <li><strong>The stronger proof check was skipped,</strong> because it needs Lean and we did not have it installed. The build only prints a warning. Set <code>BEND_VERDICT=require</code> to make it fail instead.</li>
+    </ul>
+    <h3>Try it</h3>
+    <p>You need Rust and Bend on your PATH.</p>
+    <pre tabindex="0"><code>git clone https://github.com/Josephur/RustyBends.git
+cd RustyBends/example-app
+cargo test</code></pre>
+    <p>Then change a function in <code>verified/core.bend</code> and run it again. We only tried the example, not a larger crate.</p>
+</section>

@@ -116,8 +116,28 @@ TESTED_NOTE_REPOSITORIES = {
     "bend-python": "https://github.com/lucaswiman/bend-python",
     "ezhttp": "https://github.com/Emerging-Patterns/ezhttp",
     "quarter-prime-certificate": "https://github.com/Jaredcastorena/quarter-prime-certificate",
+    "belajar-fv": "https://github.com/algonacci/belajar-fv",
+    "bend-codec": "https://github.com/777genius/bend-codec",
+    "bend-net": "https://github.com/naoeosavio/bend-net",
+    "bend-parse": "https://github.com/777genius/bend-parse",
+    "ezimg": "https://github.com/Emerging-Patterns/ezimg",
+    "llamabend": "https://github.com/nuxyel/llama.bend",
+    "rustybends": "https://github.com/Josephur/RustyBends",
 }
 TESTED_NOTES_ADDED_AT = datetime(2026, 12, 28, tzinfo=UTC)
+# Notes written after the first batch, by listing slug.
+TESTED_NOTE_DATES = dict.fromkeys(
+    (
+        "belajar-fv",
+        "bend-codec",
+        "bend-net",
+        "bend-parse",
+        "ezimg",
+        "llamabend",
+        "rustybends",
+    ),
+    datetime(2026, 12, 30, tzinfo=UTC),
+)
 
 # Dated source correction; do not change the original publication/sort date.
 KNOT_RELEASE_CORRECTED_AT = datetime(2026, 10, 14, tzinfo=UTC)
@@ -200,6 +220,10 @@ def has_tested_note(project):
         project.repository_url
         and TESTED_NOTE_REPOSITORIES.get(project.slug) == project.repository_url
     )
+
+
+def tested_note_checked_at(project):
+    return TESTED_NOTE_DATES.get(project.slug, TESTED_NOTES_ADDED_AT)
 
 
 def tested_note_template(project):
