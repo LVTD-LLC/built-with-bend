@@ -1,0 +1,67 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we ran version 0.1.0.0 on Linux x64 with Bend 2.0.41. The README example prints <code>2026</code>, and the project’s proofs check (commit 7978ea2).</p>
+    <p>On BendHub the package is called <code>bend-scanner</code>. It reads text from left to right in small steps: this character, then exactly two digits, then the end. Each step returns either the next position or an error that says where the text went wrong. It has nothing for optional spaces, choices or repeated parts, and numbers must have a fixed number of digits.</p>
+    <h3>Read a time such as 09:30</h3>
+    <p>Save this as <code>time.bend</code> and run <code>bend time.bend</code>. Bend can’t match on the result of a call directly, so each step is its own function.</p>
+    <pre tabindex="0"><code>import Base
+import bend-scanner@0.1.0.0/parse.bend as P
+
+def why(e: P.Parse.Error) -&gt; String:
+  match e:
+    case P.Unexpected{at, _}:
+      "unexpected character at " ++ Nat.show(at)
+    case P.Eof{at}:
+      "text ended at " ++ Nat.show(at)
+    case P.Overflow{at}:
+      "number too large at " ++ Nat.show(at)
+    case P.Extra{at, _}:
+      "extra text at " ++ Nat.show(at)
+
+def finished(+h: U32, +m: U32, r: Result&lt;&amp;2, &amp;2, P.Parse.Error, Unit&gt;) -&gt; String:
+  match r:
+    case Fail{e}:
+      why(e)
+    case Done{_}:
+      U32.show(h) ++ " hours, " ++ U32.show(m) ++ " minutes"
+
+def minutes(+h: U32, r: Result&lt;&amp;2, &amp;2, P.Parse.Error, P.Parse.Dec&gt;) -&gt; String:
+  match r:
+    case Fail{e}:
+      why(e)
+    case Done{P.Dec{m, cur}}:
+      finished(h, m, P.Parse.finish(cur))
+
+def colon(+h: U32, r: Result&lt;&amp;2, &amp;2, P.Parse.Error, P.Parse.Cur&gt;) -&gt; String:
+  match r:
+    case Fail{e}:
+      why(e)
+    case Done{cur}:
+      minutes(h, P.Parse.read_fixed_decimal(cur, 2n, 59))
+
+def hours(r: Result&lt;&amp;2, &amp;2, P.Parse.Error, P.Parse.Dec&gt;) -&gt; String:
+  match r:
+    case Fail{e}:
+      why(e)
+    case Done{P.Dec{h, cur}}:
+      colon(h, P.Parse.expect_char(cur, ':'))
+
+def read_time(text: String) -&gt; String:
+  hours(P.Parse.read_fixed_decimal(P.Parse.start(text), 2n, 23))
+
+def main() -&gt; IO(Unit):
+  do IO&lt;Unit&gt;:
+    a : Unit &lt;- IO.print(read_time("09:30"))
+    b : Unit &lt;- IO.print(read_time("9:30"))
+    c : Unit &lt;- IO.print(read_time("09:75"))
+    d : Unit &lt;- IO.print(read_time("09:3"))
+    IO.print(read_time("09:30pm"))</code></pre>
+    <p>It prints:</p>
+    <pre tabindex="0"><code>9 hours, 30 minutes
+unexpected character at 2
+number too large at 5
+text ended at 4
+extra text at 5</code></pre>
+    <p>Positions start at 0. When a number has a wrong character or is too large, the error gives the position just after the one that caused it. In <code>9:30</code> the colon is at position 1, but the error says 2.</p>
+    <p>Reading JSON or command-line options? See <a href="{% url 'blog_post' slug='bend-2-json' %}">five Bend 2 JSON parsers tested</a> and <a href="{% url 'blog_post' slug='bend-2-command-line-tool' %}">how to read arguments in Bend 2</a>.</p>
+</section>

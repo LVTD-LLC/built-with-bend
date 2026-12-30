@@ -1,0 +1,28 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we ran the project’s examples on Linux x64 with Bend 2.0.41 (commit a057397, and version 0.2.0.0 from BendHub).</p>
+    <ul>
+        <li><strong>Hexadecimal and UTF-8 work.</strong> You can import both from BendHub, as in the program below.</li>
+        <li><strong>Base64 does not compile</strong>, from BendHub or from GitHub. Bend stops at a function called <code>B64.ch.62</code>, because part of a name can’t start with a digit. Bend 2.0.40 gives the same error.</li>
+        <li><strong>Renaming two functions fixes Base64.</strong> After that, the project’s example prints <code>AAH+/w==</code> as its README says, and its proofs check.</li>
+    </ul>
+    <h3>Turn text into hexadecimal</h3>
+    <p>Save this as <code>hex.bend</code> and run <code>bend hex.bend</code>. It prints <code>636166c3a9</code>.</p>
+    <pre tabindex="0"><code>import Base
+import bend-encoding@0.2.0.0/bytes.bend as B
+import bend-encoding@0.2.0.0/utf8.bend as U
+import bend-encoding@0.2.0.0/hex.bend as H
+
+def show(r: Result&lt;&amp;2, &amp;2, U.Utf8.Error, B.Bytes&gt;) -&gt; String:
+  match r:
+    case Fail{_}:
+      "not valid text"
+    case Done{b}:
+      H.Hex.encode(b, H.HexLower{})
+
+def main() -&gt; IO(Unit):
+  IO.print(show(U.Utf8.encode("café")))</code></pre>
+    <h3>Use Base64</h3>
+    <p>Clone the repository, run this in its folder (Linux), then import your local <code>base64.bend</code> instead of the BendHub package:</p>
+    <pre tabindex="0"><code>sed -i 's/B64.ch.62/B64.ch.c62/; s/B64.ch.63/B64.ch.c63/' base64.bend</code></pre>
+</section>

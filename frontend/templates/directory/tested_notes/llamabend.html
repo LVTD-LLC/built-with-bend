@@ -1,0 +1,20 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we ran SmolLM2-135M, the smallest model, on Linux x64 with a 2014 six-core Xeon and no GPU (commit 5784cdd).</p>
+    <ul>
+        <li><strong>It answers questions.</strong> We asked the instruct model for the capitals of France and Australia. It said Paris and Canberra.</li>
+        <li><strong>It matched PyTorch’s output.</strong> The project’s benchmark generates 128 tokens and compares them with a saved list from <code>transformers</code>. All 128 matched in each of three runs.</li>
+        <li><strong>It took 64 to 82 ms per token</strong> with 8 threads in those runs, or 12 to 16 tokens a second. Other programs were using the machine at the same time. Loading the weights took about half a second.</li>
+        <li><strong>The code on GitHub does not build with Bend 2.0.41.</strong> It is made for 2.0.40, which <code>make setup-bend</code> installs, and builds there without changes. The results above are from 2.0.41 after the edit below.</li>
+    </ul>
+    <h3>Try it</h3>
+    <p>You need Bend, make, clang and curl. The model is a 270 MB download.</p>
+    <pre tabindex="0"><code>git clone https://github.com/nuxyel/llama.bend.git
+cd llama.bend
+make fetch MODEL=smollm2-135m-instruct
+bend demo/gen.bend -o gen
+./gen data/smollm2-135m-instruct --chat "What is the capital of France?" 32</code></pre>
+    <p>If you use Bend 2.0.41, run this before the <code>bend</code> line. It changes three places in a proof, not the model’s calculations. <a href="{% url 'blog_post' slug='bend-2-formal-verification' %}#nat-div-fix">Why the proof broke</a>.</p>
+    <pre tabindex="0"><code>sed -i 's/Pair.fst(Nat, Nat, /Nat.div.go(/g' llama/main.bend</code></pre>
+    <p>We did not run the larger models or the GPU version.</p>
+</section>

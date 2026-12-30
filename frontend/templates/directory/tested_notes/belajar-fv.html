@@ -1,0 +1,13 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we ran <code>npm test</code> on Linux x64 with Node.js 24 (commit ec5f161).</p>
+    <ul>
+        <li><strong>With Bend 2.0.40, the version the author used, everything passes.</strong> Both lessons’ proofs check, the JavaScript programs match the Bend models on every input tried, and all 12 planted bugs are caught.</li>
+        <li><strong>With Bend 2.0.41, the discount lesson’s proof fails</strong> and <code>npm test</code> stops there. The withdrawal lesson’s proof still passes. Bend 2.0.41 defines <code>Nat.div</code> differently, so this is not a mistake in the lesson’s rules.</li>
+        <li><strong>One edit fixes it.</strong> After it, the whole test passes on 2.0.41.</li>
+    </ul>
+    <h3>The edit for Bend 2.0.41</h3>
+    <p>In <code>discount/fv/PROOF.bend</code>, replace every <code>Pair.fst(Nat, Nat,</code> with <code>Nat.div.go(</code> and every <code>Pair.snd(Nat, Nat,</code> with <code>Nat.mod.go(</code>. On Linux, run this from the repository folder:</p>
+    <pre tabindex="0"><code>sed -i 's/Pair.fst(Nat, Nat, /Nat.div.go(/; s/Pair.snd(Nat, Nat, /Nat.mod.go(/' discount/fv/PROOF.bend</code></pre>
+    <p>The edited file no longer checks on 2.0.40. <a href="{% url 'blog_post' slug='bend-2-formal-verification' %}#nat-div-fix">Why Nat.div proofs broke in 2.0.41</a>.</p>
+</section>

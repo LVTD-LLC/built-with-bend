@@ -14,8 +14,8 @@ class CategoryPage:
     name: str
     description: str
     intro: str
-    guide_slug: str
-    guide_text: str
+    # (blog slug, link text), most useful first.
+    guides: tuple[tuple[str, str], ...]
 
     @property
     def heading(self):
@@ -40,8 +40,11 @@ CATEGORY_PAGES = {
                 "Music players, window managers, browser workbenches, command-line apps and "
                 "web backends."
             ),
-            guide_slug="bend-2-http-server",
-            guide_text="Run a first Bend 2 HTTP server",
+            guides=(
+                ("bend-2-http-server", "Run a first HTTP server"),
+                ("bend-2-database", "Store data in SQLite or Postgres"),
+                ("bend-2-command-line-tool", "Build a command-line tool"),
+            ),
         ),
         CategoryPage(
             value=Category.GAME,
@@ -54,8 +57,10 @@ CATEGORY_PAGES = {
                 "A Doom level, voxel worlds, Minesweeper, Snake, chess and several takes on the "
                 "Game of Life."
             ),
-            guide_slug="bend-2-game",
-            guide_text="Make a small game in Bend 2",
+            guides=(
+                ("bend-2-game", "Make a small game"),
+                ("bendoom-random-table", "See how a Doom level picks random numbers"),
+            ),
         ),
         CategoryPage(
             value=Category.TOOL,
@@ -68,8 +73,11 @@ CATEGORY_PAGES = {
                 "Editor extensions, language servers, linters, formatters, compilers and Nix "
                 "packages, plus tools written in Bend."
             ),
-            guide_slug="bend-2-editor-tools",
-            guide_text="Choose a Bend 2 editor setup",
+            guides=(
+                ("bend-2-editor-tools", "Choose an editor setup"),
+                ("bend-2-command-line-tool", "Build a command-line tool"),
+                ("bend-2-package-imports", "Find and import packages"),
+            ),
         ),
         CategoryPage(
             value=Category.LIBRARY,
@@ -82,8 +90,12 @@ CATEGORY_PAGES = {
                 "Packages for HTTP, JSON, SQL, tensors, graphics, terminal interfaces, dates "
                 "and proofs."
             ),
-            guide_slug="bend-2-package-imports",
-            guide_text="Learn how Bend 2 package imports work",
+            guides=(
+                ("bend-2-package-imports", "Learn how package imports work"),
+                ("bend-2-json", "Compare five JSON libraries"),
+                ("bend-2-database", "Compare database libraries"),
+                ("bend-2-http-server", "Compare HTTP servers"),
+            ),
         ),
         CategoryPage(
             value=Category.RESEARCH,
@@ -96,8 +108,11 @@ CATEGORY_PAGES = {
                 "Formal verification, SAT solvers, benchmarks, compilers and machine-learning "
                 "prototypes."
             ),
-            guide_slug="bend-2-formal-verification",
-            guide_text="See what real Bend 2 projects prove",
+            guides=(
+                ("bend-2-formal-verification", "See what real projects prove"),
+                ("bend-2-vs-tla-plus", "Compare Bend 2 with TLA+"),
+                ("bend-2-proof-workflow", "Check your first law"),
+            ),
         ),
     )
 }

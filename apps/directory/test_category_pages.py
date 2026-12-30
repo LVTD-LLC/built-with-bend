@@ -54,8 +54,10 @@ def test_category_page_has_its_own_identity_and_only_its_projects(client, value)
     assert page.description.replace("'", "&#x27;") in html
     assert len(page.description) <= 170
     assert f'property="og:url" content="{SITE}/category/{value}/"' in " ".join(html.split())
-    assert page.guide_slug in {post.slug for post in list_blog_posts()}
-    assert reverse("blog_post", args=[page.guide_slug]) in html
+    posts = {post.slug for post in list_blog_posts()}
+    for slug, text in page.guides:
+        assert slug in posts
+        assert f'href="{reverse("blog_post", args=[slug])}">{text} →</a>' in html
 
 
 def test_unknown_and_mixed_categories_have_no_page(client):

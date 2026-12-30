@@ -1,0 +1,10 @@
+<section class="project-guide" aria-labelledby="tested-note-heading">
+    <h2 id="tested-note-heading">What happened when we ran it</h2>
+    <p>On <time datetime="2026-12-30">December 30, 2026</time> we tried to build a program that fetches a web page with bend-net, using that day’s code on Linux x64 (commit 912c30f).</p>
+    <ul>
+        <li><strong>It does not compile with Bend 2.0.40 or 2.0.41.</strong> Bend stops with <code>the alias TCP shadows TCP.recv_bytes</code>. bend-net calls one of its own files <code>TCP</code>, and Bend now has functions with that name. We saw the same error on December 16.</li>
+        <li><strong>Renaming it in bend-net is not enough.</strong> The names then check, but building a program fails in the library’s C code, with errors such as <code>undeclared identifier 'CID_UNIT'</code>. Running it without building stops with <code>no effect registers</code>.</li>
+    </ul>
+    <p>The README asks for Bend 2.0.21 or newer. We also tried 2.0.26, which stopped with a different error. We did not try the versions between 2.0.26 and 2.0.40.</p>
+    <p>Need HTTP today? <a href="{% url 'directory:project' slug='ezhttp' %}">ezhttp</a> fetched a page in our test on 2.0.41, and our <a href="{% url 'blog_post' slug='bend-2-http-server' %}">Bend 2 HTTP server guide</a> lists servers that ran.</p>
+</section>

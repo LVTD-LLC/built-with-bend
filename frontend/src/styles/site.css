@@ -18,7 +18,7 @@ html[data-theme=dark] .button.secondary{color:var(--accent)}html[data-theme=dark
 .project-monogram{position:relative;overflow:hidden}.project-monogram img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* Make the introductory guide discoverable without competing with the catalog. */
-.directory-hero .guide-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.directory-hero .guide-link:hover{color:var(--ink)}
+.directory-hero .guide-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.directory-hero .guide-link:hover{color:var(--ink)}.category-guides{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none;line-height:1.6}
 
 /* Blog content follows the same palette in both directory themes. */
 .blog-page{overflow-wrap:anywhere}.blog-page .blog-muted{color:var(--muted)}.blog-page .blog-heading{color:var(--ink)}.blog-page .blog-link{color:var(--accent)}.blog-page .blog-card:hover{background:var(--soft)}

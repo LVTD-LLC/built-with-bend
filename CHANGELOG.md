@@ -1,5 +1,8 @@
 ## 2026-12-30
 
+- Show what happened when we ran them on seven more project listings: belajar-fv, bend-codec, bend-net, bend-parse, ezimg, llama.bend and RustyBends. The notes give the edits that make belajar-fv, llama.bend and bend-codec's Base64 work on Bend 2.0.41, and short programs that read a time, print text as hexadecimal and turn a PNG into a JPEG.
+- Link each category page to two to four guides instead of one, so developer tools leads to the command-line guide and libraries leads to the JSON, database and HTTP guides.
+- Update three descriptions: llama.bend also runs Llama 3.2 1B, ezimg says which images it can't read, and Bend SVG Studio now uses separate BendHub packages.
 - Publish a tested guide to databases in Bend 2. It runs seven listed projects (Typed SQL, bend-kit, bend-pg, bend-orm, bend-data, MyLSM and BendKV), says what worked and what failed, and has a small notes app that works with SQLite and Postgres. Those seven listings and the file I/O, JSON and map lookup guides link to it.
 
 ## 2026-12-29
