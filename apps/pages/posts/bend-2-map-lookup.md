@@ -2,7 +2,7 @@
 title: "Bend 2 Map Lookup: Missing Key or Stored Zero?"
 description: "Test Map.get and Map.has on the same Bend 2 keys. Change the fallback to see which zero was stored, then compare Base with MyLSM’s durable lookup."
 published_at: 2026-12-02
-updated_at: 2026-12-24
+updated_at: 2026-12-30
 author: Built with Bend
 keywords: [Bend 2 Map.get, Bend 2 Map.has, Bend map lookup]
 topics: [Bend 2, Data structures, Testing]
@@ -71,6 +71,6 @@ Counting how often each line of a file appears is a common use for a map with a 
 
 ## When the value has to survive a restart
 
-This probe starts over on every run. If you need a saved key rather than a value inside one calculation, compare the [MyLSM directory entry](/projects/mylsm/) and its [durable API contract](https://github.com/FabianVegaA/mylsm/blob/be7f9066b5a2bec3ef13c4965a3031963e4fc32c/docs/features/durable-api.md). MyLSM documents a different lookup: open a database, pass its handle and a key, and inspect a result that distinguishes a value from absence. A handle-preserving operation hands the handle back for the next operation. There is no caller-supplied numeric fallback in that documented lookup. We checked the contract, not MyLSM’s persistence at runtime.
+This probe starts over on every run. If you need a saved key rather than a value inside one calculation, compare the [MyLSM directory entry](/projects/mylsm/) and its [durable API contract](https://github.com/FabianVegaA/mylsm/blob/be7f9066b5a2bec3ef13c4965a3031963e4fc32c/docs/features/durable-api.md). MyLSM documents a different lookup: open a database, pass its handle and a key, and inspect a result that distinguishes a value from absence. A handle-preserving operation hands the handle back for the next operation. There is no caller-supplied numeric fallback in that documented lookup. For this article we checked the contract only. Our later [Bend 2 database guide](/blog/bend-2-database) ran MyLSM and killed it during writes, next to SQLite and Postgres options.
 
 For another [Bend library](/category/libraries/), inspect the actual definition before reusing this test. [JendHub](/projects/jendhub/) is a directory starting point for definition search; the [package-import walkthrough](/blog/bend-2-package-imports) shows how to follow a definition to versioned source. Look for three things in the signature: who supplies the fallback, how absence is represented, and what you must carry into the next call.

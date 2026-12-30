@@ -2,7 +2,7 @@
 title: "Bend 2 JSON: Five Parsers Tested on the Same Files"
 description: "Bend 2 has no built-in JSON. We ran five parser libraries on the same files: what each accepts, how fast it is, and a program to read your own JSON."
 published_at: 2026-12-26
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 author: Built with Bend
 keywords: [Bend 2 JSON, Bend parse JSON, Bend 2 JSON parser, ezjson, bend-kit json]
 topics: [Bend 2, JSON, Libraries]
@@ -251,6 +251,7 @@ We did not run `--verdict`, Bend’s second check with a separate kernel.
 
 - [Bend 2 file I/O](/blog/bend-2-file-io) explains opening, reading and closing the file.
 - [Bend 2 HTTP server](/blog/bend-2-http-server) shows where a JSON request body would come from.
+- [Bend 2 databases](/blog/bend-2-database) compares SQLite, Postgres and key-value projects for keeping the data.
 - [Bend 2 packages](/blog/bend-2-package-imports) covers hub imports and how to pin a version.
 - [All Bend 2 libraries](/category/libraries/) lists parsers for other formats, such as [eztoml](/projects/eztoml/) for TOML.
 

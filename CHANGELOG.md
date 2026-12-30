@@ -1,3 +1,7 @@
+## 2026-12-30
+
+- Publish a tested guide to databases in Bend 2. It runs seven listed projects (Typed SQL, bend-kit, bend-pg, bend-orm, bend-data, MyLSM and BendKV), says what worked and what failed, and has a small notes app that works with SQLite and Postgres. Those seven listings and the file I/O, JSON and map lookup guides link to it.
+
 ## 2026-12-29
 
 - Publish a tested guide to building a command-line tool in Bend 2: reading arguments, exit codes, standard input and compiling to a native program. It writes the same tool in plain Bend, with shake and with bend-cli, and compares 32 sets of arguments, build time and program size on Bend 2.0.41. The shake listing, the file I/O guide and the JSON guide link to it.

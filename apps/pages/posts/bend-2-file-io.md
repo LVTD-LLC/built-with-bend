@@ -2,7 +2,7 @@
 title: "Bend 2 File I/O: Create, Read, Close"
 description: "Try Bend 2 file I/O with checked native examples, exclusive creation, read-back assertions and failure controls before exploring storage projects."
 published_at: 2026-11-18
-updated_at: 2026-12-29
+updated_at: 2026-12-30
 author: Built with Bend
 keywords: [Bend 2 file I/O, Bend File.open, Bend read file, Bend write file]
 topics: [Bend 2, File I/O, Developer tools]
@@ -210,6 +210,6 @@ Choose a next step by the problem you actually have:
 - **Piped input or a file name from the command line:** the [Bend 2 command-line tool guide](/blog/bend-2-command-line-tool) reads arguments and standard input, and returns exit codes.
 - **A JSON file:** import a parser, because Base has none. The [Bend 2 JSON guide](/blog/bend-2-json) has a program that reads one and compares five libraries.
 - **Binary representation or encoding:** inspect the exact byte type and conversion in a library before importing it. [JendHub](/projects/jendhub/) and the [community package catalog](/projects/bend-packages/) can help you find definitions; their presence is not compatibility certification.
-- **Persistent key/value data and snapshots:** inspect [MyLSM](/projects/mylsm/). Its listing provides a release-aware reading path through text, binary and snapshot examples. That is a different storage task from writing this file; this guide does not claim we ran MyLSM or verified its recovery guarantees.
+- **Persistent key/value data and snapshots:** inspect [MyLSM](/projects/mylsm/). Its listing provides a release-aware reading path through text, binary and snapshot examples. That is a different storage task from writing this file; this guide does not cover it. The [Bend 2 database guide](/blog/bend-2-database) runs MyLSM, SQLite and Postgres, and shows which writes survived when we killed the program.
 
 When evaluating a project, carry a small acceptance checklist with you: record the compiler and source revision; identify the effect's return type; follow the handle through success and failure; compare the external result independently; and name the behavior still untested. Start with the two programs above, then browse the [Bend library category](/category/libraries/) for a project that needs the next check you want to learn.
