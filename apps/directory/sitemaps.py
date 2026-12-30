@@ -15,6 +15,7 @@ from .editorial import (
     BENDO_FIRST_USE_ADDED_AT,
     BROWSER_EXERCISE_ADDED_AT,
     CLI_GUIDE_ADDED_AT,
+    DATABASE_GUIDE_ADDED_AT,
     EDITOR_GUIDE_ADDED_AT,
     EDITOR_GUIDE_PROJECTS,
     EZMCP_FIRST_USE_ADDED_AT,
@@ -36,6 +37,7 @@ from .editorial import (
     has_bendo_first_use,
     has_browser_exercise,
     has_cli_guide,
+    has_database_guide,
     has_ezmcp_first_use,
     has_http_server_note,
     has_javascript_guide,
@@ -70,6 +72,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def content_lastmod(self, obj):
         for applies, checked_at in (
+            (has_database_guide, DATABASE_GUIDE_ADDED_AT),
             (has_tested_note, TESTED_NOTES_ADDED_AT),
             (has_refreshed_sources, SOURCES_REFRESHED_AT),
             (has_mylsm_correction, MYLSM_SOURCE_PATH_ADDED_AT),

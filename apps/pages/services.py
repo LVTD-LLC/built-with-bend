@@ -56,7 +56,7 @@ GUIDE_GROUPS = (
     GuideGroup(
         anchor="build",
         heading="Build something",
-        intro="Make a game, a server or a command-line tool, read files, call JavaScript or C.",
+        intro="Make a game, a server or a command-line tool, store data, call JavaScript or C.",
         slugs=(
             "bend-2-game",
             "bend-2-http-server",
@@ -64,6 +64,7 @@ GUIDE_GROUPS = (
             "bend-2-advent-of-code",
             "bend-2-file-io",
             "bend-2-json",
+            "bend-2-database",
             "bend-2-javascript",
             "bend-2-custom-effects",
         ),

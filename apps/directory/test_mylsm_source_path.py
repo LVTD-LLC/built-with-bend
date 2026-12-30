@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 
 from django.test import TestCase
 
-from .editorial import MYLSM_REPOSITORY
+from .editorial import DATABASE_GUIDE_ADDED_AT, MYLSM_REPOSITORY
 from .models import Project
 from .sitemaps import ProjectSitemap
 
@@ -51,7 +51,7 @@ class MyLSMSourcePathTests(TestCase):
             self.assertEqual(link["data-posthog-outbound"], "source")
             self.assertTrue({"noopener", "noreferrer"}.issubset(link["rel"].split()))
         self.assertEqual(response.context["posthog_public_content_path"], "/projects/mylsm/")
-        self.assertEqual(ProjectSitemap().lastmod(project), datetime(2026, 11, 16, tzinfo=UTC))
+        self.assertEqual(ProjectSitemap().lastmod(project), DATABASE_GUIDE_ADDED_AT)
         project.refresh_from_db()
         self.assertEqual({field: getattr(project, field) for field in before}, before)
 

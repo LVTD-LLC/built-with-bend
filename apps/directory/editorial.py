@@ -91,6 +91,18 @@ JSON_GUIDE_ADDED_AT = datetime(2026, 12, 26, tzinfo=UTC)
 CLI_GUIDE_PROJECTS = frozenset({"shake"})
 CLI_GUIDE_ADDED_AT = datetime(2026, 12, 29, tzinfo=UTC)
 
+# Repositories run in /blog/bend-2-database (December 30, 2026 tests), by listing slug.
+DATABASE_GUIDE_REPOSITORIES = {
+    "bend-data": "https://github.com/robinmarin/bend-data",
+    "bend-kit": "https://github.com/paymog/bend-kit",
+    "bend-orm": "https://github.com/tryapparent/bend-orm",
+    "bend-pg": "https://github.com/hhefesto/bend-pg",
+    "bendkv": "https://github.com/littleBro/BendKV",
+    "mylsm": "https://github.com/FabianVegaA/mylsm",
+    "typed-sql-for-bend": "https://github.com/Cameron-Lyons/typed-sql",
+}
+DATABASE_GUIDE_ADDED_AT = datetime(2026, 12, 30, tzinfo=UTC)
+
 # The study rerun in /blog/bend-2-vs-tla-plus (December 27, 2026 tests).
 TLA_GUIDE_PROJECT = "learn-formal-verification-tla-and-bend-2"
 TLA_GUIDE_REPOSITORY = "https://github.com/derangga/learn-fv"
@@ -167,6 +179,14 @@ def has_json_guide(project):
 
 def has_cli_guide(project):
     return project.slug in CLI_GUIDE_PROJECTS
+
+
+def has_database_guide(project):
+    """The guide describes these repositories, so a repurposed listing loses the link."""
+    return bool(
+        project.repository_url
+        and DATABASE_GUIDE_REPOSITORIES.get(project.slug) == project.repository_url
+    )
 
 
 def has_tla_guide(project):

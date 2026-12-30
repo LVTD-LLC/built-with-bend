@@ -6,6 +6,7 @@ from django.apps import apps
 from django.db import connection
 from django.test import TestCase
 
+from .editorial import DATABASE_GUIDE_ADDED_AT
 from .models import Project
 from .sitemaps import ProjectSitemap
 
@@ -46,7 +47,7 @@ class MyLSMCorrectionTests(TestCase):
         for text in ("MyLSM.Bytes", "MyLSM.Utf8", "no automatic flush or levelled compaction"):
             self.assertContains(response, text)
         self.assertNotContains(response, "in-memory hub facade")
-        self.assertEqual(ProjectSitemap().lastmod(project), datetime(2026, 11, 16, tzinfo=UTC))
+        self.assertEqual(ProjectSitemap().lastmod(project), DATABASE_GUIDE_ADDED_AT)
         correction.backwards(apps, editor)
         correction.backwards(apps, editor)
         project.refresh_from_db()
@@ -73,5 +74,5 @@ class MyLSMCorrectionTests(TestCase):
         correction.forwards(apps, editor)
         correction.backwards(apps, editor)
         self.assertFalse(Project.objects.exists())
-        project = self.fixture(published_at=datetime(2026, 11, 20, tzinfo=UTC))
+        project = self.fixture(published_at=datetime(2027, 1, 5, tzinfo=UTC))
         self.assertEqual(ProjectSitemap().lastmod(project), project.published_at)
