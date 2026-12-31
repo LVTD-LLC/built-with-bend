@@ -25,6 +25,7 @@ urlpatterns = [
     ),
     path("", views.index, name="index"),
     path("category/<slug:category>/", views.category, name="category"),
+    path("compatibility/", views.compatibility, name="compatibility"),
     path("newsletter/", newsletter.subscribe, name="newsletter"),
     path("newsletter/thanks/", newsletter.thanks, name="newsletter_thanks"),
     path("sponsor/", sponsorship_views.sponsor, name="sponsor"),

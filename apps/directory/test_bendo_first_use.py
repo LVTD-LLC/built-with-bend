@@ -34,7 +34,8 @@ class BendoFirstUseTests(TestCase):
         self.assertEqual(
             response.context["posthog_public_content_path"], project.get_absolute_url()
         )
-        self.assertEqual(ProjectSitemap().lastmod(project), datetime(2026, 11, 17, tzinfo=UTC))
+        # The later Bend 2.0.41 result on this listing sets the date.
+        self.assertEqual(ProjectSitemap().lastmod(project), datetime(2026, 12, 15, tzinfo=UTC))
         project.refresh_from_db()
         self.assertEqual(project.published_at, published)
         for changes in (

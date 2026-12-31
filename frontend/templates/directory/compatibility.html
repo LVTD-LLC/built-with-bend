@@ -1,0 +1,128 @@
+{% extends "directory/base.html" %}
+{% block title %}Which Bend 2 Projects Work on Bend {{ bend_version }}? — Built with Bend{% endblock %}
+{% block description %}We tested {{ total }} Bend 2 projects on Bend {{ bend_version }}. See which ones work, which need a small edit, which no longer build, and how to fix the common errors.{% endblock %}
+{% block meta %}
+    <link rel="canonical"
+          href="{{ public_site_url }}{% url 'directory:compatibility' %}">
+{% endblock %}
+{% block content %}
+    <article class="project-detail compatibility">
+        <a class="back" href="{% url 'directory:index' %}">← Back to the collection</a>
+        <h1>Which Bend 2 projects work on Bend {{ bend_version }}?</h1>
+        <p class="detail-meta">
+            Last updated <time datetime="{{ updated_at|date:'Y-m-d' }}">{{ updated_at|date:"F j, Y" }}</time>
+        </p>
+        <div class="project-guide">
+            <p>
+                Bend 2 changes quickly, and a new release can stop older code from building. We tested {{ total }} projects from this directory on Bend {{ bend_version }}, the current release:
+            </p>
+            <ul>
+                {% for status, rows in groups %}
+                    {% if rows %}
+                        <li>
+                            <a href="#{{ status.value }}">{{ status.label }}</a>: {{ rows|length }}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            <p>
+                Many Bend projects come with proofs: rules about the code that Bend can confirm. When we write that proofs “check”, Bend accepted them. For some projects that is all we tested.
+            </p>
+            <p>
+                Did your own code break after an update? Go to <a href="#errors">the errors we saw most</a>.
+            </p>
+        </div>
+        {% for status, rows in groups %}
+            {% if rows %}
+                <section class="project-guide" aria-labelledby="{{ status.value }}">
+                    <h2 id="{{ status.value }}">{{ status.label }}{% if status.value == "fails" %} on {{ bend_version }}{% endif %}</h2>
+                    <div class="compatibility-table"
+                         role="region"
+                         aria-labelledby="{{ status.value }}"
+                         tabindex="0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">What we found</th>
+                                    <th scope="col">Tested</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for project, result in rows %}
+                                    <tr>
+                                        <th scope="row">
+                                            <a href="{{ project.get_absolute_url }}">{{ project.title }}</a>
+                                        </th>
+                                        <td>
+                                            {{ result.finding }}
+                                            {% if result.guide %}
+                                                <a href="{% url 'blog_post' slug=result.guide %}"
+                                                   aria-label="Full test of {{ project.title }}">Full test</a>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <time datetime="{{ result.checked_at|date:'Y-m-d' }}">{{ result.checked_at|date:"M j" }}</time>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+        {% endfor %}
+        <section class="project-guide" aria-labelledby="errors">
+            <h2 id="errors">The errors we saw most</h2>
+            <h3>A proof about division stops</h3>
+            <p>
+                The error shows <code>Nat.div.go</code> on one side and <code>Pair.fst(Nat, Nat, …)</code> on the other. Bend 2.0.41 defines <code>Nat.div</code> and <code>Nat.mod</code> in a new way, so proofs that spell out the old definition no longer match. llama.bend, belajar-fv, FlashProve, bendlib, lawful-words and the three libraries that import it all stopped here. <a href="{% url 'blog_post' slug='bend-2-formal-verification' %}#nat-div-fix">See the edit that fixes it</a>. Change only pairs that come from <code>Nat.divmod</code>. When we changed every pair in bendlib, another proof broke.
+            </p>
+            <h3>A name is already taken</h3>
+            <pre tabindex="0"><code>- expected : a fresh constructor name (duplicate declaration: Look)</code></pre>
+            <p>
+                Bend’s built-in library, Base, gets new names over time, and your code can’t reuse them. Portal Bend and Bendoom each have their own <code>Look</code>, BendKV has its own <code>Ready</code>, and ProofPack State has its own <code>U32.popcount</code>. Rename yours everywhere it is used, then build again.
+            </p>
+            <p>
+                Fixing one error can show the next. In Portal Bend it was mouse input, which works differently now. <code>bend base</code> finds functions such as <code>U32.popcount</code>, but it says there is no <code>Look</code>, because that name belongs to a value inside one of Base’s types.
+            </p>
+            <h3>Part of a name starts with a digit</h3>
+            <pre tabindex="0"><code>- expected : a name (words joined by dots, got 'Tables.finesine.0')</code></pre>
+            <p>
+                Bend 2.0.40 and 2.0.41 both refuse names like this. Put a letter before the digit, as in <code>Tables.finesine.t0</code>. That fixed <a href="{% url 'directory:project' slug='bend-codec' %}">bend-codec</a>’s Base64. In Bendoom it was one of several changes, and we have not built the whole game.
+            </p>
+            <p>
+                If the name is in a package you import, change the import instead. bend-time’s time-zone code imports an old copy of its own date files. Both examples ran after we pointed those imports at the files in the repository, such as <code>./date.bend</code>.
+            </p>
+        </section>
+        <section class="project-guide" aria-labelledby="own-check">
+            <h2 id="own-check">Check a project yourself</h2>
+            <p>Running a project runs its author’s code on your computer, so read it first.</p>
+            <ol>
+                <li>
+                    Run <code>bend version</code>. Then look for a Bend version in the project’s README, or in a file such as <code>.bend-version</code> or <code>toolchain.json</code>.
+                </li>
+                <li>
+                    Run <code>bend main.bend</code>, using the file name the README gives. If the project has a <code>PROOF.bend</code>, run <code>bend PROOF.bend --check-only</code> too.
+                </li>
+                <li>
+                    If the versions differ and it fails, try the version the project asks for before you change any code. Older versions are on <a href="https://github.com/bendlang/bend/releases"
+    target="_blank"
+    rel="noopener noreferrer">Bend’s releases page</a>.
+                </li>
+            </ol>
+        </section>
+        <section class="project-guide" aria-labelledby="method">
+            <h2 id="method">What these results mean</h2>
+            <p>
+                “Works” means that the part named in the table ran, or that its proofs passed Bend’s normal check. It does not mean that every feature works or that a project is safe to rely on. We used Linux x64, and did not test macOS or a GPU.
+            </p>
+            <p>
+                Each result is from the project’s code on the date shown in December 2026. Authors may have changed it since. We plan to test again when the next Bend version comes out.
+            </p>
+            <p>
+                A project that isn’t here has not been tested by us. That says nothing about whether it works. You can browse <a href="{% url 'directory:index' %}">all projects</a> or <a href="{% url 'directory:submit' %}">submit your own</a>.
+            </p>
+        </section>
+    </article>
+{% endblock %}
