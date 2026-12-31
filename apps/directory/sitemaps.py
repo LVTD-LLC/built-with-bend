@@ -5,6 +5,7 @@ from django.urls import reverse
 from built_with_bend.sitemaps import ConfiguredSitemapMixin
 
 from .categories import CATEGORY_PAGES
+from .compatibility import COMPATIBILITY_UPDATED_AT, compatibility_result
 from .discovery import (
     BEND2_DISCOVERY_ADDED_AT,
     BEND2_DISCOVERY_UPDATED_AT,
@@ -65,6 +66,9 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def lastmod(self, obj):
         content_date = self.content_lastmod(obj)
+        result = compatibility_result(obj)
+        if result:
+            content_date = max(filter(None, (content_date, result.checked_at)))
         if has_bend2_discovery(obj):
             checked_at = BEND2_DISCOVERY_UPDATED_AT.get(obj.slug, BEND2_DISCOVERY_ADDED_AT)
             return max(content_date, checked_at) if content_date else checked_at
@@ -134,10 +138,20 @@ class PageSitemap(ConfiguredSitemapMixin, Sitemap):
     changefreq = "weekly"
 
     def items(self):
-        return ["directory:index", "directory:submit", "directory:newsletter", "blog_posts"]
+        return [
+            "directory:index",
+            "directory:compatibility",
+            "directory:submit",
+            "directory:newsletter",
+            "blog_posts",
+        ]
 
     def location(self, item):
         return reverse(item)
+
+    def lastmod(self, item):
+        # The other pages have no content date of their own.
+        return COMPATIBILITY_UPDATED_AT if item == "directory:compatibility" else None
 
 
 class CategorySitemap(ConfiguredSitemapMixin, Sitemap):

@@ -2,7 +2,7 @@
 title: "Bend 2 Formal Verification: What Real Projects Prove"
 description: "We ran 17 proof files from real Bend 2 projects. 15 pass on Bend 2.0.40, nine on 2.0.41. See what each one proves and how to fix the Nat.div errors."
 published_at: 2026-12-07
-updated_at: 2026-12-25
+updated_at: 2026-12-31
 author: Built with Bend
 keywords: [Bend formal verification, Bend 2 formal verification, Bend 2 proofs, Bend verdict]
 topics: [Bend 2, Proofs, Formal verification]
@@ -70,6 +70,8 @@ We tried this on local copies and changed nothing in any `LAWS.bend`:
 - **Three import lawful-words from BendHub.** We edited our local copy of that package. lawful-arrays and lawful-bytes then passed both checks as they are, and lawful-fields needed one more line of its own. If your proof imports lawful-words, it needs a fixed release of the package.
 
 The edited files no longer check on 2.0.40, which has no `Nat.div.go`. So tell readers which compiler your proofs need. FlashProve already pins 2.0.40, and belajar-fv's README says it was tested on 2.0.40, so following their instructions still works.
+
+For projects that hit this or another version problem, see [which Bend 2 projects work on Bend 2.0.41](/compatibility/).
 
 This may change again. On December 25, [the report to Bend](https://github.com/bendlang/bend/issues/2420) and [a proposed change that would accept the old form](https://github.com/bendlang/bend/pull/2427) were both open. So was [the report to lawful-words](https://github.com/luiscleto/lawful-words/issues/1).
 

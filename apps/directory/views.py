@@ -11,6 +11,13 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_safe
 
 from .categories import CATEGORY_PAGES, listing_url
+from .compatibility import (
+    BEND_VERSION,
+    COMPATIBILITY_UPDATED_AT,
+    RESULTS_BY_SLUG,
+    compatibility_groups,
+    compatibility_result,
+)
 from .discovery import related_projects as select_related_projects
 from .editorial import (
     EDITOR_GUIDE_PROJECTS,
@@ -150,6 +157,7 @@ def catalog(request, category):
         "directory/index.html",
         {
             "page": page,
+            "bend_version": BEND_VERSION,
             "newsletter_enabled": enabled(),
             "newsletter_form": NewsletterForm(),
             "total": total,
@@ -180,6 +188,24 @@ def catalog(request, category):
 
 
 @require_GET
+def compatibility(request):
+    projects = Project.objects.filter(
+        status=Project.Status.PUBLISHED, slug__in=RESULTS_BY_SLUG
+    ).only("title", "slug", "repository_url")
+    groups = compatibility_groups(projects)
+    return render(
+        request,
+        "directory/compatibility.html",
+        {
+            "groups": groups,
+            "total": sum(len(rows) for _, rows in groups),
+            "bend_version": BEND_VERSION,
+            "updated_at": COMPATIBILITY_UPDATED_AT,
+        },
+    )
+
+
+@require_GET
 def detail(request, slug):
     from .newsletter import NewsletterForm, enabled
 
@@ -200,6 +226,8 @@ def detail(request, slug):
         "directory/detail.html",
         {
             "project": project,
+            "bend_version": BEND_VERSION,
+            "compatibility": compatibility_result(project),
             "related_projects": related_projects,
             "category_page": CATEGORY_PAGES.get(project.category),
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),

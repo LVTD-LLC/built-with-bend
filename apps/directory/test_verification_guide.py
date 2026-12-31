@@ -81,7 +81,7 @@ class VerificationGuideTests(TestCase):
 
     def test_guide_keeps_both_dated_checks_and_the_fix(self):
         post = Path(settings.BASE_DIR, "apps/pages/posts", f"{GUIDE_SLUG}.md").read_text()
-        self.assertIn("updated_at: 2026-12-25", post)
+        self.assertIn("updated_at: 2026-12-31", post)
         self.assertIn("ea65bba42cb3fbdc77e74b0739d2b3cc750cc219", post)
         self.assertIn("On Bend 2.0.40, 15 of the 17 files pass. On Bend 2.0.41, nine do.", post)
         guide = self.client.get(reverse("blog_post", kwargs={"slug": GUIDE_SLUG}))

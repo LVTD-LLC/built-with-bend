@@ -1,3 +1,7 @@
+## 2026-12-31
+
+- Publish a page that shows which listed projects work on Bend 2.0.41, with a dated result for each project we ran, the errors that stopped the others and how to fix them. Thirteen projects were tested for the first time: Bend DB, Bend 2 Life, Bend-UI, bend-algebra, bend-deck, bend-ml, bend-sat, bend-text, bend-time, bendlib, Bendoom, Portal Bend and Terrarium. Tested listings show their result, and the homepage, category pages, footer and llms.txt link to the page.
+
 ## 2026-12-30
 
 - Show what happened when we ran them on seven more project listings: belajar-fv, bend-codec, bend-net, bend-parse, ezimg, llama.bend and RustyBends. The notes give the edits that make belajar-fv, llama.bend and bend-codec's Base64 work on Bend 2.0.41, and short programs that read a time, print text as hexadecimal and turn a PNG into a JPEG.

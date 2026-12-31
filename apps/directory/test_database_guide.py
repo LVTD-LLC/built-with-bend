@@ -6,6 +6,7 @@ from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 
+from .compatibility import compatibility_result
 from .editorial import DATABASE_GUIDE_ADDED_AT, DATABASE_GUIDE_REPOSITORIES
 from .models import Category, Project
 from .sitemaps import ProjectSitemap
@@ -39,7 +40,9 @@ class DatabaseGuideTests(TestCase):
                 project = self.project(slug, repository_url)
                 response = self.client.get(project.get_absolute_url())
                 self.assertContains(response, f'href="{guide}"', count=1)
-                self.assertEqual(ProjectSitemap().lastmod(project), DATABASE_GUIDE_ADDED_AT)
+                # A later result for the current Bend release moves the date forward.
+                expected = max(DATABASE_GUIDE_ADDED_AT, compatibility_result(project).checked_at)
+                self.assertEqual(ProjectSitemap().lastmod(project), expected)
         other = self.project("stiff", "https://github.com/fraylabs/stiff")
         self.assertNotContains(self.client.get(other.get_absolute_url()), f'href="{guide}"')
 

@@ -90,6 +90,15 @@ The dedicated `/newsletter/` page puts signup above a quiet, date-led issue list
 Use the directory reading width, native links, visible keyboard focus and shared
 light/dark tokens. Preserve useful empty/error states and paginated archives.
 
+## Compatibility results
+
+`/compatibility/` groups our dated test results by status for one Bend release, in
+plain tables with quiet rules between rows. Tables scroll inside their own box on
+phones. Listings with a result show one line under the author that links to its
+group. State what was run and on which day; "works" never means the whole project.
+Results live in `apps/directory/compatibility.py`; rerun the projects before
+changing the Bend version there.
+
 ## Contextual guides
 
 Project listings covered by an editorial guide may link to it below the original

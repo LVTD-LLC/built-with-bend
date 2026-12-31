@@ -2,7 +2,7 @@
 title: "Bend 2 HTTP Server: Tested First Use"
 description: "Run a Bend 2 HTTP server locally, compare the official demo with Bendo, and test response contracts before choosing a project."
 published_at: 2026-11-04
-updated_at: 2026-12-26
+updated_at: 2026-12-31
 author: Built with Bend
 keywords: [Bend 2 HTTP server, Bendo, Bend web framework]
 topics: [Bend 2, HTTP, Developer tools]
@@ -261,7 +261,7 @@ BWF_PORT=18099 ./build/app
 
 `bwf doctor` reported that PostgreSQL was not required for the starter. `bwf check` passed, and `bwf build` produced a native binary. The starter declares only `GET /`, and its responses followed that. `/` returned 649 bytes of `text/html`, HEAD returned 200, and an unknown path returned 404. POST (with each of the three body sizes) and DELETE returned 405. A malformed request got 400. The server logged each request as a JSON line with its method and status. That is more structure than a hello example needs. It also means a running BWF app answers only the routes in its OpenAPI file.
 
-The listing pages keep each project's own description and sources. Before you choose one, rerun the build and request checks yourself on the compiler you plan to use. A version stated in a README, or a recent commit, does not show that the project builds.
+The listing pages keep each project's own description and sources. Our [test results for Bend 2.0.41](/compatibility/) cover more of the directory. Before you choose one, rerun the build and request checks yourself on the compiler you plan to use. A version stated in a README, or a recent commit, does not show that the project builds.
 
 <span id="troubleshoot"></span>
 

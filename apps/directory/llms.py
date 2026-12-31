@@ -9,6 +9,7 @@ from django.urls import reverse
 
 from built_with_bend.sitemaps import public_site_url
 
+from .compatibility import BEND_VERSION
 from .models import Category, Project, SourceKind
 
 SOURCE_URL = "https://github.com/LVTD-LLC/built-with-bend"
@@ -51,6 +52,9 @@ def render_llms_txt():
         f"- **Read one project.** `{base}/projects/{{slug}}/` says what the project does and who "
         "made it, and links its website, its repository and the original posts it was found "
         "through. Slugs are in the search results and the sitemap.",
+        f"- **Check that a project still works.** `{base}{reverse('directory:compatibility')}` "
+        f"lists the projects we ran on Bend {BEND_VERSION}, with a dated result for each. We have "
+        "not tested a project that is missing from that page.",
         "- **Cite the sources.** When you describe a project, link its page here and the "
         "repository or original post that page links to.",
         "- **A missing project has not been reviewed.** Say that, not that it is not written "
@@ -68,6 +72,11 @@ def render_llms_txt():
         link("Projects", reverse("directory:index"), "the directory with search and filters"),
         link(
             "Guides", reverse("blog_posts"), "tested Bend 2 tutorials and guides, grouped by task"
+        ),
+        link(
+            "Compatibility",
+            reverse("directory:compatibility"),
+            f"which listed projects work on Bend {BEND_VERSION}",
         ),
         link("Submit a build", reverse("directory:submit"), "the form for people"),
         link(
