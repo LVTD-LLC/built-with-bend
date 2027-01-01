@@ -1,3 +1,8 @@
+## 2027-01-01
+
+- Show when a project's repository was last updated and which license it has on project listings that link to a GitHub repository. Listings also say when the author has archived the repository or GitHub shows no license. The facts come from the hourly star refresh, which now also follows renamed repositories, and disappear if the repository can't be read for a week.
+- Archive Gaudium and ibeatkids reconstruction backend, whose authors removed their Bend code in December. Jonlib's listing links to its last Bend version by commit, because the tag that kept it is gone. Replace three source links on the Eukhe and Bend Bootstrap listings that opened a "not found" page because the files had moved.
+
 ## 2026-12-31
 
 - Publish a page that shows which listed projects work on Bend 2.0.41, with a dated result for each project we ran, the errors that stopped the others and how to fix them. Thirteen projects were tested for the first time: Bend DB, Bend 2 Life, Bend-UI, bend-algebra, bend-deck, bend-ml, bend-sat, bend-text, bend-time, bendlib, Bendoom, Portal Bend and Terrarium. Tested listings show their result, and the homepage, category pages, footer and llms.txt link to the page.

@@ -75,6 +75,10 @@ class Project(models.Model):
     slug = models.SlugField(max_length=160, unique=True, blank=True)
     github_stars = models.PositiveIntegerField(null=True, blank=True, db_index=True)
     github_stars_checked_at = models.DateTimeField(null=True, blank=True)
+    # Facts about the repository, saved by the hourly star refresh.
+    github_pushed_at = models.DateTimeField(null=True, blank=True)
+    github_license = models.CharField(max_length=60, blank=True)
+    github_archived = models.BooleanField(default=False)
     x_likes = models.PositiveIntegerField(null=True, blank=True, db_index=True)
     description = models.TextField(max_length=3000)
     author = models.CharField(max_length=120, blank=True)

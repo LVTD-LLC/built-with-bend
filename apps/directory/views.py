@@ -41,6 +41,7 @@ from .editorial import (
 )
 from .forms import SubmissionForm
 from .models import Category, Project, SourceKind, Sponsorship, SubmissionLimit
+from .popularity import UNRECOGNIZED_LICENSE, has_current_facts
 
 
 def source_filter(kind):
@@ -228,6 +229,8 @@ def detail(request, slug):
             "project": project,
             "bend_version": BEND_VERSION,
             "compatibility": compatibility_result(project),
+            "show_repository_facts": has_current_facts(project),
+            "unrecognized_license": UNRECOGNIZED_LICENSE,
             "related_projects": related_projects,
             "category_page": CATEGORY_PAGES.get(project.category),
             "pocket_workshop_metadata": pocket_workshop_metadata(project, settings.SITE_URL),
