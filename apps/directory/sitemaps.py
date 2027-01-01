@@ -26,6 +26,7 @@ from .editorial import (
     JSON_GUIDE_ADDED_AT,
     KNOT_FIRST_USE_ADDED_AT,
     KNOT_RELEASE_CORRECTED_AT,
+    MOVED_SOURCES_CORRECTED_AT,
     MYLSM_SOURCE_PATH_ADDED_AT,
     NEOVIM_FIRST_USE_ADDED_AT,
     PACKAGE_GUIDE_ADDED_AT,
@@ -44,6 +45,7 @@ from .editorial import (
     has_jendhub_destinations,
     has_json_guide,
     has_knot_first_use,
+    has_moved_sources,
     has_mylsm_correction,
     has_neovim_first_use,
     has_package_guide,
@@ -76,6 +78,7 @@ class ProjectSitemap(ConfiguredSitemapMixin, Sitemap):
 
     def content_lastmod(self, obj):
         for applies, checked_at in (
+            (has_moved_sources, MOVED_SOURCES_CORRECTED_AT),
             (has_database_guide, DATABASE_GUIDE_ADDED_AT),
             (has_tested_note, tested_note_checked_at(obj)),
             (has_refreshed_sources, SOURCES_REFRESHED_AT),

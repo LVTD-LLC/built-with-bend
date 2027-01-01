@@ -251,7 +251,11 @@ importer: no automatic X refresh or paid X API is enabled.
 `python manage.py refresh_github_stars` fetches public GitHub repository metadata
 without a token. Repository selection prefers `repository_url`, then the canonical
 GitHub link, then the first GitHub source. It reads `stargazers_count` from the
-fixed GitHub API host, never arbitrary submitted hosts, and does not follow redirects.
+fixed GitHub API host, never arbitrary submitted hosts. The only redirect it follows is
+GitHub's own for a renamed repository. The same response fills `github_pushed_at`,
+`github_license` (an SPDX id) and `github_archived`. A listing shows them only when its
+`repository_url` is a whole GitHub repository and the last successful check is under
+seven days old.
 Each run refreshes up to 30 records not successfully checked in 24 hours, uses
 8-second request timeouts, and preserves existing data on API failures. A shared
 cache lock prevents overlapping jobs; 403/429 stops the batch until the next run.

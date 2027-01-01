@@ -91,7 +91,7 @@ class CatalogTests(TestCase):
         with patch("apps.directory.popularity.httpx.Client") as client:
             client.return_value.__enter__.return_value.get.return_value = httpx.Response(
                 200,
-                json={"stargazers_count": 27},
+                json={"stargazers_count": 27, "pushed_at": "2026-12-30T15:57:07Z"},
                 request=httpx.Request("GET", "https://api.github.com"),
             )
             self.assertEqual(refresh_github_stars()["updated"], 1)

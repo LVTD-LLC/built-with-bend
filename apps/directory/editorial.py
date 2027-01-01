@@ -59,6 +59,10 @@ SOURCES_REFRESHED_PROJECTS = frozenset(
 )
 SOURCES_REFRESHED_AT = datetime(2026, 12, 25, tzinfo=UTC)
 
+# Listings whose text or source links were corrected by migration 0018.
+MOVED_SOURCES_PROJECTS = frozenset({"bend-bootstrap", "eukhe", "jonlib"})
+MOVED_SOURCES_CORRECTED_AT = datetime(2027, 1, 1, tzinfo=UTC)
+
 # Listings mapped in /blog/bend-2-javascript (December 9, 2026 tests).
 JAVASCRIPT_GUIDE_PROJECTS = frozenset(
     {
@@ -179,6 +183,10 @@ EZMCP_FIRST_USE_ADDED_AT = datetime(2026, 11, 5, tzinfo=UTC)
 
 def has_verification_guide(project):
     return project.slug in VERIFICATION_GUIDE_PROJECTS
+
+
+def has_moved_sources(project):
+    return project.slug in MOVED_SOURCES_PROJECTS
 
 
 def has_refreshed_sources(project):
