@@ -1,3 +1,7 @@
+## 2027-01-01 — Copyright year
+
+- Show the current year automatically in the directory footer.
+
 ## 2027-01-01
 
 - Show when a project's repository was last updated and which license it has on project listings that link to a GitHub repository. Listings also say when the author has archived the repository or GitHub shows no license. The facts come from the hourly star refresh, which now also follows renamed repositories, and disappear if the repository can't be read for a week.
